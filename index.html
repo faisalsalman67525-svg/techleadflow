@@ -74,11 +74,11 @@
   with 10x your reviews.</p>
   <div><span class="price-badge">16-page PDF &nbsp;·&nbsp; $9 one-time</span></div>
   <div class="buttons">
-    <!-- PADDLE CHECKOUT: when the Paddle checkout link is ready, replace the href="#" below with the checkout URL -->
-    <a class="btn btn-gold" href="#buy">Buy the Playbook — $9</a>
+    <!-- PADDLE CHECKOUT (live): Paddle.js overlay, price pri_01m87gac7713hwrhc4hpe4872b ($9) -->
+    <a class="btn btn-gold" href="#" onclick="buyPlaybook(); return false;">Buy the Playbook — $9</a>
     <a class="btn btn-outline" href="https://github.com/faisalsalman67525-svg/etsy-seo-tool">Get the Free SEO Tool</a>
   </div>
-  <p class="checkout-note" id="buy">Secure checkout (Paddle) opens here as soon as the store is verified — the $9 Playbook PDF is ready.</p>
+  <p class="checkout-note" id="buy">Secure checkout powered by Paddle. After payment, the 16-page PDF is emailed to you within 24 hours.</p>
 </div>
 
 <section id="playbook">
@@ -158,6 +158,16 @@
     <p style="margin-top:8px;">© 2026 Muhammad Faisal Salman. Prices and Etsy policies change — check Etsy’s current seller guidance before publishing.</p>
   </div>
 </footer>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  Paddle.Initialize({ token: 'live_10a4ea98fb13d12ac8f8c9a8870' });
+  function buyPlaybook() {
+    Paddle.Checkout.open({
+      items: [{ priceId: 'pri_01m87gac7713hwrhc4hpe4872b', quantity: 1 }]
+    });
+  }
+</script>
 
 </body>
 </html>
