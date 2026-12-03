@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epoxy Calculator — How Much Epoxy Resin Do I Need? | TechLeadFlow</title>
+<meta name="description" content="Free epoxy calculator: enter your pour size and depth to get exactly how much epoxy resin to mix — gallons, ounces, liters, resin/hardener split and layers. For river tables, tabletops and molds.">
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .grid2{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
+  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
+  .result table { margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  code, .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  ol.steps li { margin-bottom:6px; }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Epoxy Calculator</h1>
+  <p class="lead">How much epoxy resin do you need? Enter your pour size and depth — get the exact amount to mix, split into resin and hardener, with layers and cost.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Calculate your epoxy</h2>
+    <p class="sub">Works for river tables, tabletop flood coats, bar tops, molds and castings. All results update from the exact volume of your pour.</p>
+    <div class="tool">
+      <div class="grid3">
+        <div>
+          <label for="shape">Pour shape</label>
+          <select id="shape">
+            <option value="rectangle">Rectangle / tabletop</option>
+            <option value="river">River table (channel)</option>
+            <option value="circle">Circle / round mold</option>
+          </select>
+        </div>
+        <div>
+          <label for="unit">Unit</label>
+          <select id="unit">
+            <option value="in">Inches</option>
+            <option value="cm">Centimeters</option>
+          </select>
+        </div>
+        <div>
+          <label for="ratio">Mix ratio (resin : hardener)</label>
+          <select id="ratio">
+            <option value="2:1">2 : 1 (deep pour)</option>
+            <option value="1:1">1 : 1 (tabletop / art)</option>
+            <option value="3:1">3 : 1</option>
+            <option value="4:1">4 : 1</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px;">
+        <div>
+          <label for="length" id="lengthLabel">Length</label>
+          <input type="number" id="length" value="72" min="0" step="any">
+        </div>
+        <div>
+          <label for="width" id="widthLabel">Width</label>
+          <input type="number" id="width" value="36" min="0" step="any">
+        </div>
+        <div>
+          <label for="depth">Pour depth / thickness</label>
+          <input type="number" id="depth" value="0.125" min="0" step="any">
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px;">
+        <div>
+          <label for="waste">Extra for waste (%)</label>
+          <input type="number" id="waste" value="10" min="0" step="any">
+        </div>
+        <div>
+          <label for="maxDepth">Max depth per layer (optional)</label>
+          <input type="number" id="maxDepth" value="" min="0" step="any" placeholder="e.g. 1">
+        </div>
+        <div>
+          <label for="price">Epoxy price per gallon $ (optional)</label>
+          <input type="number" id="price" value="" min="0" step="any" placeholder="e.g. 90">
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="calcBtn" type="button">Calculate</button>
+      </div>
+      <div class="result" id="result">
+        <div class="big" id="resultBig"></div>
+        <table id="resultTable"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt body">
+  <div class="wrap">
+    <h2>How the epoxy calculator works</h2>
+    <p>Epoxy is sold by volume, so the whole job is to find the volume of the space you are filling. Measure in inches, multiply out the cubic inches, then convert: one US gallon holds 231 cubic inches.</p>
+    <span class="formula">Rectangle / river:  Volume (in³) = length × width × depth
+Circle:             Volume (in³) = π × (diameter ÷ 2)² × depth
+With waste:         Total = Volume × (1 + waste% ÷ 100)
+Gallons  = Total ÷ 231
+Fluid ounces = Total ÷ 1.8047
+Liters   = Total × 0.016387
+Resin    = Total × A ÷ (A + B)     Hardener = Total × B ÷ (A + B)</span>
+    <h2 style="margin-top:28px;">Worked example: a river table</h2>
+    <p>Say your river runs the full 72 inches of the table, averages 8 inches wide, and the slabs are 1.5 inches thick. The river volume is 72 × 8 × 1.5 = 864 cubic inches. Add 10% for waste and soak-in: 950 cubic inches. Divide by 231 → <strong>4.11 gallons</strong> of mixed epoxy (15.6 liters, about 527 fl oz). With a 2:1 deep-pour resin, that splits into 2.74 gallons of resin and 1.37 gallons of hardener.</p>
+    <h2 style="margin-top:28px;">How to use it</h2>
+    <ol class="steps">
+      <li><strong>Pick the shape.</strong> Rectangle for tabletops and flood coats, River for the channel between two slabs, Circle for round molds.</li>
+      <li><strong>Measure carefully.</strong> For a river, measure the width in five or six places and use the average. Depth is the most common mistake: a flood coat is about 1/8 inch (0.125), a seal coat 1/16 inch (0.0625) — not the thickness of the slab.</li>
+      <li><strong>Add waste.</strong> 10% suits most small projects; use 15% for large floods, thirsty wood, or leaky molds. Running short mid-pour is far worse than a little leftover.</li>
+      <li><strong>Check your mix ratio.</strong> Use the ratio printed on your kit, by volume. If your product is mixed by weight, weigh the parts instead — a 2:1 volume ratio is not 2:1 by weight.</li>
+      <li><strong>Respect max pour depth.</strong> Epoxy heats up as it cures; pouring deeper than your product's limit can crack, cloud or yellow it. Enter the limit and the calculator splits the job into layers.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <h3>How much epoxy do I need for a river table?</h3>
+    <p>Multiply the river's length by its average width by its depth (all in inches), divide by 231 to get gallons, then add about 10% for waste. A typical 72 × 8 × 1.5 inch river needs about 4.1 gallons of mixed epoxy.</p>
+    <h3>How much area does one gallon of epoxy cover?</h3>
+    <p>One gallon is 231 cubic inches. At a 1/8-inch flood-coat thickness that covers about 12.8 square feet; at 1/4 inch, about 6.4 square feet. Coverage drops fast as depth grows — which is why deep pours need gallons, not ounces.</p>
+    <h3>What is the difference between tabletop and deep-pour epoxy?</h3>
+    <p>Tabletop epoxy is made for thin coats (about 1/8–1/4 inch per layer) and usually mixes 1:1. Deep-pour epoxy cures slowly so it can be poured 1–2 inches thick without overheating, and usually mixes 2:1. Using tabletop resin for a deep river is the most common beginner mistake.</p>
+    <h3>How do I split resin and hardener?</h3>
+    <p>By the ratio on the label. At 2:1, two thirds of the mixed volume is resin and one third is hardener; at 1:1, half and half. The calculator above does this split for you. Always follow your product's data sheet — some kits are measured by weight, not volume.</p>
+    <h3>How much does epoxy cost?</h3>
+    <p>Budget roughly $60–$120 for a 1-gallon kit (resin plus hardener) in 2026, with deep-pour kits at the higher end. Enter your price per gallon above and the calculator estimates the material cost of your pour.</p>
+    <h3>Is epoxy safe to work with?</h3>
+    <p>Wear nitrile gloves and eye protection, work with ventilation, and keep uncured epoxy off your skin — repeated contact can cause lasting sensitization. Never pour deeper than your product's rated layer depth: the curing reaction gives off heat, and an over-deep pour can overheat, smoke or crack. Always follow the safety data sheet (SDS) for your product.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toInches(v, unit) { return unit === "cm" ? v / 2.54 : v; }
+
+function calculate() {
+  var shape = document.getElementById("shape").value;
+  var unit = document.getElementById("unit").value;
+  var L = parseFloat(document.getElementById("length").value) || 0;
+  var W = parseFloat(document.getElementById("width").value) || 0;
+  var D = parseFloat(document.getElementById("depth").value) || 0;
+  var waste = parseFloat(document.getElementById("waste").value) || 0;
+  var maxDepthRaw = document.getElementById("maxDepth").value;
+  var priceRaw = document.getElementById("price").value;
+  var ratioParts = document.getElementById("ratio").value.split(":");
+  var A = parseFloat(ratioParts[0]), B = parseFloat(ratioParts[1]);
+
+  var Li = toInches(L, unit), Wi = toInches(W, unit), Di = toInches(D, unit);
+  var vol;
+  if (shape === "circle") {
+    vol = Math.PI * Math.pow(Li / 2, 2) * Di; // length field = diameter
+  } else {
+    vol = Li * Wi * Di; // rectangle or river (width = avg river width)
+  }
+  var total = vol * (1 + waste / 100);
+  var gallons = total / 231;
+  var floz = total / 1.8047;
+  var liters = total * 0.016387;
+  var resin = total * A / (A + B);
+  var hardener = total * B / (A + B);
+
+  var rows = [
+    ["Pour volume", vol.toFixed(1) + " in³"],
+    ["With " + waste + "% waste", total.toFixed(1) + " in³"],
+    ["Total epoxy to mix", gallons.toFixed(2) + " gal · " + floz.toFixed(0) + " fl oz · " + liters.toFixed(2) + " L"],
+    ["Resin (Part A)", (resin / 231).toFixed(2) + " gal · " + (resin / 1.8047).toFixed(0) + " fl oz"],
+    ["Hardener (Part B)", (hardener / 231).toFixed(2) + " gal · " + (hardener / 1.8047).toFixed(0) + " fl oz"]
+  ];
+
+  if (maxDepthRaw !== "" && parseFloat(maxDepthRaw) > 0) {
+    var maxDi = toInches(parseFloat(maxDepthRaw), unit);
+    var layers = Math.max(1, Math.ceil(Di / maxDi));
+    rows.push(["Layers needed", layers + " layer" + (layers > 1 ? "s" : "") + " of about " + (Di / layers).toFixed(3) + " in each"]);
+    if (layers > 1) {
+      rows.push(["Mix per layer", (gallons / layers).toFixed(2) + " gal"]);
+    }
+  }
+  if (priceRaw !== "" && parseFloat(priceRaw) > 0) {
+    rows.push(["Estimated cost", "$" + (gallons * parseFloat(priceRaw)).toFixed(2)]);
+  }
+
+  document.getElementById("resultBig").textContent = "Mix " + gallons.toFixed(2) + " gallons (" + liters.toFixed(1) + " L)";
+  var html = "";
+  rows.forEach(function(r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+  document.getElementById("resultTable").innerHTML = html;
+  document.getElementById("result").style.display = "block";
+}
+
+function syncLabels() {
+  var shape = document.getElementById("shape").value;
+  var ll = document.getElementById("lengthLabel"), wl = document.getElementById("widthLabel");
+  if (shape === "circle") { ll.textContent = "Diameter"; wl.textContent = "Width (not used)"; }
+  else if (shape === "river") { ll.textContent = "River length"; wl.textContent = "Average river width"; }
+  else { ll.textContent = "Length"; wl.textContent = "Width"; }
+}
+
+document.getElementById("calcBtn").addEventListener("click", calculate);
+document.getElementById("shape").addEventListener("change", function() { syncLabels(); calculate(); });
+["unit","ratio","length","width","depth","waste","maxDepth","price"].forEach(function(id) {
+  document.getElementById(id).addEventListener("input", calculate);
+  document.getElementById(id).addEventListener("change", calculate);
+});
+syncLabels();
+calculate();
+</script>
+</body>
+</html>
