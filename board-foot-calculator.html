@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board Foot Calculator — Lumber Board Feet & Cost | TechLeadFlow</title>
+<meta name="description" content="Free board foot calculator: enter board thickness, width and length to get board feet per board, total board feet and lumber cost — with nominal vs actual sizes explained.">
+<link rel="canonical" href="https://techleadflow.net/board-foot-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechLeadFlow">
+<meta property="og:title" content="Board Foot Calculator — Lumber Board Feet & Cost | TechLeadFlow">
+<meta property="og:description" content="Free board foot calculator: enter board thickness, width and length to get board feet per board, total board feet and lumber cost — with nominal vs actual sizes explained.">
+<meta property="og:url" content="https://techleadflow.net/board-foot-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Board Foot Calculator","url":"https://techleadflow.net/board-foot-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a board foot?","acceptedAnswer":{"@type":"Answer","text":"A board foot is a unit of lumber volume: a board 1 inch thick, 12 inches wide and 12 inches long. Any board with the same volume (144 cubic inches) is one board foot."}},{"@type":"Question","name":"How do you calculate board feet?","acceptedAnswer":{"@type":"Answer","text":"Board feet = thickness (inches) x width (inches) x length (feet) divided by 12. A 2x6 board 8 feet long is 2 x 6 x 8 / 12 = 8 board feet."}},{"@type":"Question","name":"Why is a 2x4 not actually 2 inches by 4 inches?","acceptedAnswer":{"@type":"Answer","text":"Lumber is named by its rough-sawn (nominal) size before drying and planing. A nominal 2x4 is actually 1.5 x 3.5 inches. Hardwood is usually sold by the board foot using nominal thickness in quarters (4/4 = 1 inch)."}},{"@type":"Question","name":"How much does lumber cost per board foot?","acceptedAnswer":{"@type":"Answer","text":"It varies widely by species and grade: common pine often runs $2-5 per board foot, oak $5-9, walnut $8-15 or more. Enter your yard's price in the calculator to get your project cost."}}]}
+</script>
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
+  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
+  .result table { margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  ol.steps li { margin-bottom:6px; }
+  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
+  .guides li { margin-bottom:8px; }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/resin-calculator.html">Resin Calculator</a>
+      <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Board Foot Calculator</h1>
+  <p class="lead">How many board feet in your lumber — and what will it cost? Enter thickness, width and length for board feet per board, totals, and price.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Calculate board feet</h2>
+    <p class="sub">Use the board's nominal (named) size for hardwood pricing, or switch to actual size for a true volume. A nominal 2×4 is actually 1.5 × 3.5 inches.</p>
+    <div class="tool">
+      <div class="grid3">
+        <div>
+          <label for="preset">Common size preset</label>
+          <select id="preset">
+            <option value="custom">Custom size</option>
+            <option value="2x4">2×4 (actual 1.5 × 3.5)</option>
+            <option value="2x6">2×6 (actual 1.5 × 5.5)</option>
+            <option value="2x8">2×8 (actual 1.5 × 7.25)</option>
+            <option value="2x10">2×10 (actual 1.5 × 9.25)</option>
+            <option value="2x12">2×12 (actual 1.5 × 11.25)</option>
+            <option value="1x6">1×6 (actual 0.75 × 5.5)</option>
+            <option value="4/4">4/4 hardwood (1 in)</option>
+            <option value="8/4">8/4 hardwood (2 in)</option>
+          </select>
+        </div>
+        <div>
+          <label for="mode">Size used</label>
+          <select id="mode">
+            <option value="nominal">Nominal (pricing)</option>
+            <option value="actual">Actual (true volume)</option>
+          </select>
+        </div>
+        <div>
+          <label for="qty">Number of boards</label>
+          <input type="number" id="qty" value="10" min="1" step="1">
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px;">
+        <div>
+          <label for="thickness">Thickness (inches)</label>
+          <input type="number" id="thickness" value="2" min="0" step="any">
+        </div>
+        <div>
+          <label for="width">Width (inches)</label>
+          <input type="number" id="width" value="6" min="0" step="any">
+        </div>
+        <div>
+          <label for="length">Length (feet)</label>
+          <input type="number" id="length" value="8" min="0" step="any">
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px;">
+        <div>
+          <label for="price">Price per board foot $ (optional)</label>
+          <input type="number" id="price" value="" min="0" step="any" placeholder="e.g. 6.50">
+        </div>
+        <div>
+          <label for="waste">Extra for waste (%)</label>
+          <input type="number" id="waste" value="15" min="0" step="any">
+        </div>
+        <div></div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="calcBtn" type="button">Calculate</button>
+      </div>
+      <div class="result" id="result">
+        <div class="big" id="resultBig"></div>
+        <table id="resultTable"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt body">
+  <div class="wrap">
+    <h2>How the board foot calculator works</h2>
+    <p>One board foot is 144 cubic inches of wood — a board 1 inch thick, 12 inches wide, 12 inches long. The formula uses thickness and width in inches and length in feet:</p>
+    <span class="formula">Board feet = thickness (in) × width (in) × length (ft) ÷ 12
+Total cost = total board feet × price per board foot</span>
+    <h2 style="margin-top:28px;">Worked example</h2>
+    <p>A 2×6 board, 8 feet long: 2 × 6 × 8 ÷ 12 = <strong>8 board feet</strong>. Ten of them = 80 board feet. At $6.50 per board foot, that is $520 of lumber — before waste. Woodworkers typically add 15–20% extra for defects, cut-offs and mistakes.</p>
+    <h2 style="margin-top:28px;">Nominal vs actual size</h2>
+    <p>Lumber is named by its rough-sawn size before drying and planing. A "2×4" is really 1.5 × 3.5 inches; a "2×6" is 1.5 × 5.5. Hardwood is priced by nominal thickness in quarters: 4/4 ("four-quarter") = 1 inch nominal, 8/4 = 2 inches. Use nominal size when comparing lumber-yard prices, actual size when you need true volume (for example, for weight or finishing).</p>
+    <h2 style="margin-top:28px;">Guides for this tool</h2>
+    <ul class="guides">
+      <li><a href="/guides/what-is-a-board-foot.html">What Is a Board Foot? The Woodworker's Guide to Lumber Pricing</a></li>
+      <li><a href="/guides/how-much-epoxy-for-river-table.html">How Much Epoxy Do You Need for a River Table?</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <h3>What is a board foot?</h3>
+    <p>A board foot is a unit of lumber volume: a board 1 inch thick, 12 inches wide and 12 inches long. Any board with the same volume (144 cubic inches) is one board foot.</p>
+    <h3>How do you calculate board feet?</h3>
+    <p>Board feet = thickness (inches) × width (inches) × length (feet) ÷ 12. A 2×6 board 8 feet long is 2 × 6 × 8 ÷ 12 = 8 board feet.</p>
+    <h3>Why is a 2×4 not actually 2 inches by 4 inches?</h3>
+    <p>Lumber is named by its rough-sawn (nominal) size before drying and planing. A nominal 2×4 is actually 1.5 × 3.5 inches. Hardwood is usually sold by the board foot using nominal thickness in quarters (4/4 = 1 inch).</p>
+    <h3>How much does lumber cost per board foot?</h3>
+    <p>It varies widely by species and grade: common pine often runs $2–5 per board foot, oak $5–9, walnut $8–15 or more. Enter your yard's price in the calculator to get your project cost.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/resin-calculator.html">Resin Calculator</a>
+      <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+var PRESETS = {
+  "2x4":  { nt:2, nw:4,  at:1.5,  aw:3.5 },
+  "2x6":  { nt:2, nw:6,  at:1.5,  aw:5.5 },
+  "2x8":  { nt:2, nw:8,  at:1.5,  aw:7.25 },
+  "2x10": { nt:2, nw:10, at:1.5,  aw:9.25 },
+  "2x12": { nt:2, nw:12, at:1.5,  aw:11.25 },
+  "1x6":  { nt:1, nw:6,  at:0.75, aw:5.5 },
+  "4/4":  { nt:1, nw:6,  at:0.8125, aw:6 },
+  "8/4":  { nt:2, nw:6,  at:1.75, aw:6 }
+};
+
+function applyPreset() {
+  var p = document.getElementById("preset").value;
+  var mode = document.getElementById("mode").value;
+  if (PRESETS[p]) {
+    var d = PRESETS[p];
+    document.getElementById("thickness").value = mode === "actual" ? d.at : d.nt;
+    document.getElementById("width").value = mode === "actual" ? d.aw : d.nw;
+  }
+  calculate();
+}
+
+function calculate() {
+  var t = parseFloat(document.getElementById("thickness").value) || 0;
+  var w = parseFloat(document.getElementById("width").value) || 0;
+  var l = parseFloat(document.getElementById("length").value) || 0;
+  var qty = Math.max(1, parseInt(document.getElementById("qty").value) || 1);
+  var waste = parseFloat(document.getElementById("waste").value) || 0;
+  var priceRaw = document.getElementById("price").value;
+
+  var bfEach = t * w * l / 12;
+  var bfTotal = bfEach * qty;
+  var bfWithWaste = bfTotal * (1 + waste / 100);
+
+  var rows = [
+    ["Board feet per board", bfEach.toFixed(2) + " BF"],
+    ["Total for " + qty + " boards", bfTotal.toFixed(2) + " BF"],
+    ["With " + waste + "% waste allowance", bfWithWaste.toFixed(2) + " BF (buy this much)"]
+  ];
+  if (priceRaw !== "" && parseFloat(priceRaw) > 0) {
+    var price = parseFloat(priceRaw);
+    rows.push(["Cost per board", "$" + (bfEach * price).toFixed(2)]);
+    rows.push(["Total cost", "$" + (bfTotal * price).toFixed(2)]);
+    rows.push(["Cost with waste allowance", "$" + (bfWithWaste * price).toFixed(2)]);
+  }
+  document.getElementById("resultBig").textContent = bfTotal.toFixed(1) + " board feet total";
+  var html = "";
+  rows.forEach(function(r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+  document.getElementById("resultTable").innerHTML = html;
+  document.getElementById("result").style.display = "block";
+}
+
+document.getElementById("calcBtn").addEventListener("click", calculate);
+document.getElementById("preset").addEventListener("change", applyPreset);
+document.getElementById("mode").addEventListener("change", applyPreset);
+["qty","thickness","width","length","price","waste"].forEach(function(id) {
+  document.getElementById(id).addEventListener("input", calculate);
+  document.getElementById(id).addEventListener("change", calculate);
+});
+calculate();
+</script>
+</body>
+</html>

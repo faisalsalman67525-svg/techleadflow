@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candle Wax Calculator — How Much Wax & Fragrance Oil? | TechLeadFlow</title>
+<meta name="description" content="Free candle wax calculator: enter your jar's water weight and fragrance load to get exactly how much wax and fragrance oil you need — per candle and per batch.">
+<link rel="canonical" href="https://techleadflow.net/candle-wax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechLeadFlow">
+<meta property="og:title" content="Candle Wax Calculator — How Much Wax & Fragrance Oil? | TechLeadFlow">
+<meta property="og:description" content="Free candle wax calculator: enter your jar's water weight and fragrance load to get exactly how much wax and fragrance oil you need — per candle and per batch.">
+<meta property="og:url" content="https://techleadflow.net/candle-wax-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Candle Wax Calculator","url":"https://techleadflow.net/candle-wax-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much wax do I need for a candle?","acceptedAnswer":{"@type":"Answer","text":"Weigh the water your empty jar holds, then multiply by 0.86 — wax is lighter than water. An 8 oz jar (by water weight) needs about 6.9 oz of wax, plus fragrance oil on top."}},{"@type":"Question","name":"How much fragrance oil should I add?","acceptedAnswer":{"@type":"Answer","text":"Most soy waxes take 6-10% fragrance by weight. At 8% load, a candle with 6.9 oz of wax needs about 0.6 oz of fragrance oil. Always check the maximum load for your wax and the IFRA limit for the oil."}},{"@type":"Question","name":"What is fragrance load?","acceptedAnswer":{"@type":"Answer","text":"Fragrance load is the percentage of fragrance oil relative to the wax weight. 8% load means 8 g of fragrance oil for every 100 g of wax."}},{"@type":"Question","name":"Why is my candle sweating or not throwing scent?","acceptedAnswer":{"@type":"Answer","text":"Too much fragrance oil (over the wax's max load) causes sweating and poor burn. Too little, the wrong wick size, or burning before the cure time (about 2 weeks for soy) weakens scent throw."}}]}
+</script>
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
+  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
+  .result table { margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  ol.steps li { margin-bottom:6px; }
+  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
+  .guides li { margin-bottom:8px; }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/resin-calculator.html">Resin Calculator</a>
+      <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Candle Wax Calculator</h1>
+  <p class="lead">How much wax and fragrance oil do you need? Enter your jar size and fragrance load — get exact amounts per candle and per batch, in ounces, pounds and grams.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Calculate your wax &amp; fragrance</h2>
+    <p class="sub">First weigh your empty jar filled with water — that "water weight" is the jar's true volume. Wax is lighter than water, so we multiply by 0.86.</p>
+    <div class="tool">
+      <div class="grid3">
+        <div>
+          <label for="unit">Unit</label>
+          <select id="unit">
+            <option value="oz">Ounces (oz)</option>
+            <option value="g">Grams (g)</option>
+          </select>
+        </div>
+        <div>
+          <label for="water">Water weight of one jar</label>
+          <input type="number" id="water" value="8" min="0" step="any">
+        </div>
+        <div>
+          <label for="count">Number of candles</label>
+          <input type="number" id="count" value="12" min="1" step="1">
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px;">
+        <div>
+          <label for="load">Fragrance load (%)</label>
+          <input type="number" id="load" value="8" min="0" step="any">
+        </div>
+        <div>
+          <label for="factor">Wax factor (water → wax)</label>
+          <input type="number" id="factor" value="0.86" min="0" step="any">
+        </div>
+        <div>
+          <label for="waxPrice">Wax price per lb $ (optional)</label>
+          <input type="number" id="waxPrice" value="" min="0" step="any" placeholder="e.g. 3.50">
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="calcBtn" type="button">Calculate</button>
+      </div>
+      <div class="result" id="result">
+        <div class="big" id="resultBig"></div>
+        <table id="resultTable"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt body">
+  <div class="wrap">
+    <h2>How the candle wax calculator works</h2>
+    <p>Candle jars are sold by volume, but wax is bought by weight — and wax weighs less than water. The standard method: fill your jar with water, weigh the water, multiply by 0.86 to get the wax weight that fills the same jar. Fragrance oil is then a percentage of the wax weight.</p>
+    <span class="formula">Wax per candle   = water weight × 0.86
+Fragrance oil    = wax × (fragrance load % ÷ 100)
+Total fill       = wax + fragrance oil
+Batch amounts    = per-candle amounts × number of candles</span>
+    <h2 style="margin-top:28px;">Worked example: twelve 8 oz jars at 8% load</h2>
+    <p>One jar holds 8 oz of water → wax = 8 × 0.86 = 6.88 oz. Fragrance at 8% = 6.88 × 0.08 = 0.55 oz. Total fill per candle ≈ 7.43 oz. For 12 candles: 82.6 oz of wax (5.16 lb) and 6.6 oz of fragrance oil.</p>
+    <h2 style="margin-top:28px;">Guides for this tool</h2>
+    <ul class="guides">
+      <li><a href="/guides/candle-making-for-beginners.html">Candle Making for Beginners: Your First Batch, Step by Step</a></li>
+      <li><a href="/guides/candle-fragrance-load-guide.html">Candle Fragrance Load: How Much Fragrance Oil Is Too Much?</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <h3>How much wax do I need for a candle?</h3>
+    <p>Weigh the water your empty jar holds, then multiply by 0.86 — wax is lighter than water. An 8 oz jar (by water weight) needs about 6.9 oz of wax, plus fragrance oil on top.</p>
+    <h3>How much fragrance oil should I add?</h3>
+    <p>Most soy waxes take 6–10% fragrance by weight. At 8% load, a candle with 6.9 oz of wax needs about 0.6 oz of fragrance oil. Always check the maximum load for your wax and the IFRA limit for the oil.</p>
+    <h3>What is fragrance load?</h3>
+    <p>Fragrance load is the percentage of fragrance oil relative to the wax weight. An 8% load means 8 g of fragrance oil for every 100 g of wax.</p>
+    <h3>Why is my candle sweating or not throwing scent?</h3>
+    <p>Too much fragrance oil (over the wax's max load) causes sweating and poor burn. Too little, the wrong wick size, or burning before the cure time (about 2 weeks for soy) weakens scent throw.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/resin-calculator.html">Resin Calculator</a>
+      <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function calculate() {
+  var unit = document.getElementById("unit").value;
+  var water = parseFloat(document.getElementById("water").value) || 0;
+  var count = Math.max(1, parseInt(document.getElementById("count").value) || 1);
+  var load = parseFloat(document.getElementById("load").value) || 0;
+  var factor = parseFloat(document.getElementById("factor").value) || 0.86;
+  var priceRaw = document.getElementById("waxPrice").value;
+
+  // work in ounces internally
+  var waterOz = unit === "g" ? water / 28.3495 : water;
+  var waxOz = waterOz * factor;
+  var fragOz = waxOz * load / 100;
+  var fillOz = waxOz + fragOz;
+  var batchWaxOz = waxOz * count;
+  var batchFragOz = fragOz * count;
+
+  function fmt(oz) {
+    if (unit === "g") return (oz * 28.3495).toFixed(0) + " g";
+    return oz.toFixed(2) + " oz";
+  }
+  var rows = [
+    ["Wax per candle", fmt(waxOz)],
+    ["Fragrance oil per candle (" + load + "% load)", fmt(fragOz)],
+    ["Total fill per candle", fmt(fillOz)],
+    ["Batch wax (×" + count + ")", fmt(batchWaxOz) + " (" + (batchWaxOz / 16).toFixed(2) + " lb)"],
+    ["Batch fragrance oil (×" + count + ")", fmt(batchFragOz)]
+  ];
+  if (priceRaw !== "" && parseFloat(priceRaw) > 0) {
+    rows.push(["Wax cost for batch", "$" + (batchWaxOz / 16 * parseFloat(priceRaw)).toFixed(2)]);
+    rows.push(["Wax cost per candle", "$" + (waxOz / 16 * parseFloat(priceRaw)).toFixed(2)]);
+  }
+  document.getElementById("resultBig").textContent = "Batch: " + (batchWaxOz / 16).toFixed(2) + " lb wax + " + fmt(batchFragOz) + " fragrance";
+  var html = "";
+  rows.forEach(function(r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+  document.getElementById("resultTable").innerHTML = html;
+  document.getElementById("result").style.display = "block";
+}
+
+document.getElementById("calcBtn").addEventListener("click", calculate);
+["unit","water","count","load","factor","waxPrice"].forEach(function(id) {
+  document.getElementById(id).addEventListener("input", calculate);
+  document.getElementById(id).addEventListener("change", calculate);
+});
+calculate();
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resin Calculator — How Much Resin for My Mold? | TechLeadFlow</title>
+<meta name="description" content="Free resin calculator for molds and crafts: enter your mold size to get exactly how much resin to mix in ml, ounces and grams — with the resin/hardener split for any ratio.">
+<link rel="canonical" href="https://techleadflow.net/resin-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechLeadFlow">
+<meta property="og:title" content="Resin Calculator — How Much Resin for My Mold? | TechLeadFlow">
+<meta property="og:description" content="Free resin calculator for molds and crafts: enter your mold size to get exactly how much resin to mix in ml, ounces and grams — with the resin/hardener split for any ratio.">
+<meta property="og:url" content="https://techleadflow.net/resin-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Resin Calculator","url":"https://techleadflow.net/resin-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate how much resin I need for a mold?","acceptedAnswer":{"@type":"Answer","text":"Find the mold volume: length x width x depth for a rectangle, pi x radius squared x height for a cylinder. Convert to milliliters (1 cubic inch = 16.387 ml), add about 5-10% for waste, then split by your mix ratio."}},{"@type":"Question","name":"How much resin does a coaster mold take?","acceptedAnswer":{"@type":"Answer","text":"A typical 4-inch round coaster mold poured 3/8 inch deep holds about 4.7 cubic inches, roughly 77 ml (2.6 fl oz) of mixed resin."}},{"@type":"Question","name":"Should I measure resin by weight or volume?","acceptedAnswer":{"@type":"Answer","text":"Use whatever your product label says. Many craft resins are 1:1 by volume; some are 100:45 or similar by weight. Mixing by the wrong method is the top cause of soft, sticky cures."}},{"@type":"Question","name":"What is the water method for measuring a mold?","acceptedAnswer":{"@type":"Answer","text":"Fill the mold with water, pour it into a measuring cup, and read the volume. Water and resin take the same space, so that reading is exactly how much mixed resin the mold holds."}}]}
+</script>
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
+  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
+  .result table { margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  ol.steps li { margin-bottom:6px; }
+  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
+  .guides li { margin-bottom:8px; }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/resin-calculator.html">Resin Calculator</a>
+      <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Resin Calculator</h1>
+  <p class="lead">How much resin does your mold need? Enter the mold size and get the exact amount to mix — in milliliters, ounces and grams, split into resin and hardener.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Calculate your resin</h2>
+    <p class="sub">For silicone molds, coasters, jewelry, trays and small castings. For furniture-size pours in gallons, use the <a href="/epoxy-calculator.html">Epoxy Calculator</a> instead.</p>
+    <div class="tool">
+      <div class="grid3">
+        <div>
+          <label for="shape">Mold shape</label>
+          <select id="shape">
+            <option value="rectangle">Rectangle / tray</option>
+            <option value="cylinder">Cylinder / round</option>
+            <option value="sphere">Sphere</option>
+          </select>
+        </div>
+        <div>
+          <label for="unit">Unit</label>
+          <select id="unit">
+            <option value="in">Inches</option>
+            <option value="cm">Centimeters</option>
+          </select>
+        </div>
+        <div>
+          <label for="ratio">Mix ratio (resin : hardener)</label>
+          <select id="ratio">
+            <option value="1:1">1 : 1</option>
+            <option value="2:1">2 : 1</option>
+            <option value="3:1">3 : 1</option>
+            <option value="100:45">100 : 45 (by weight)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px;">
+        <div>
+          <label for="length" id="lengthLabel">Length</label>
+          <input type="number" id="length" value="4" min="0" step="any">
+        </div>
+        <div>
+          <label for="width" id="widthLabel">Width</label>
+          <input type="number" id="width" value="4" min="0" step="any">
+        </div>
+        <div>
+          <label for="depth" id="depthLabel">Depth / thickness</label>
+          <input type="number" id="depth" value="0.375" min="0" step="any">
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:14px;">
+        <div>
+          <label for="count">Number of molds / pieces</label>
+          <input type="number" id="count" value="1" min="1" step="1">
+        </div>
+        <div>
+          <label for="waste">Extra for waste (%)</label>
+          <input type="number" id="waste" value="10" min="0" step="any">
+        </div>
+        <div>
+          <label for="density">Resin density (g/ml)</label>
+          <input type="number" id="density" value="1.1" min="0" step="any">
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="calcBtn" type="button">Calculate</button>
+      </div>
+      <div class="result" id="result">
+        <div class="big" id="resultBig"></div>
+        <table id="resultTable"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt body">
+  <div class="wrap">
+    <h2>How the resin calculator works</h2>
+    <p>A mold holds a fixed volume. Measure it, convert to milliliters, add a little extra for what sticks to the cup and stir stick, then split the total by your mix ratio.</p>
+    <span class="formula">Rectangle:  Volume = length × width × depth
+Cylinder:   Volume = π × (diameter ÷ 2)² × height
+Sphere:     Volume = 4/3 × π × (diameter ÷ 2)³
+Milliliters = cubic inches × 16.387
+Grams       = milliliters × density (about 1.1 g/ml)
+Resin = Total × A ÷ (A + B)     Hardener = Total × B ÷ (A + B)</span>
+    <h2 style="margin-top:28px;">Worked example: a round coaster</h2>
+    <p>A 4-inch round coaster mold poured 3/8 inch (0.375) deep: volume = π × 2² × 0.375 ≈ 4.71 cubic inches ≈ 77 ml. With 10% waste that is about 85 ml of mixed resin (2.9 fl oz, roughly 94 g). At 1:1, mix about 42 ml of resin and 42 ml of hardener.</p>
+    <h2 style="margin-top:28px;">Guides for this tool</h2>
+    <ul class="guides">
+      <li><a href="/guides/resin-casting-for-beginners.html">Resin Casting for Beginners: Your First Mold, Step by Step</a></li>
+      <li><a href="/guides/resin-vs-epoxy.html">Resin vs Epoxy: What Is the Difference?</a></li>
+      <li><a href="/guides/how-much-epoxy-for-river-table.html">How Much Epoxy Do You Need for a River Table?</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <h3>How do I calculate how much resin I need for a mold?</h3>
+    <p>Find the mold volume — length × width × depth for a rectangle, π × radius² × height for a cylinder — convert to milliliters (1 cubic inch = 16.387 ml), add 5–10% for waste, then split by your mix ratio. The calculator above does all of this.</p>
+    <h3>How much resin does a coaster mold take?</h3>
+    <p>A typical 4-inch round coaster mold poured 3/8 inch deep holds about 77 ml (2.6 fl oz) of mixed resin.</p>
+    <h3>Should I measure resin by weight or volume?</h3>
+    <p>Use whatever your product label says. Many craft resins are 1:1 by volume; some are 100:45 or similar by weight. Mixing by the wrong method is the top cause of soft, sticky cures.</p>
+    <h3>What is the water method for measuring a mold?</h3>
+    <p>Fill the mold with water, pour it into a measuring cup, and read the volume. Water and resin take the same space, so that reading is exactly how much mixed resin the mold holds. It is the most accurate method for oddly shaped molds.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/resin-calculator.html">Resin Calculator</a>
+      <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toInches(v, unit) { return unit === "cm" ? v / 2.54 : v; }
+
+function calculate() {
+  var shape = document.getElementById("shape").value;
+  var unit = document.getElementById("unit").value;
+  var L = toInches(parseFloat(document.getElementById("length").value) || 0, unit);
+  var W = toInches(parseFloat(document.getElementById("width").value) || 0, unit);
+  var D = toInches(parseFloat(document.getElementById("depth").value) || 0, unit);
+  var count = Math.max(1, parseInt(document.getElementById("count").value) || 1);
+  var waste = parseFloat(document.getElementById("waste").value) || 0;
+  var density = parseFloat(document.getElementById("density").value) || 1.1;
+  var rp = document.getElementById("ratio").value.split(":");
+  var A = parseFloat(rp[0]), B = parseFloat(rp[1]);
+
+  var vol;
+  if (shape === "cylinder") vol = Math.PI * Math.pow(L / 2, 2) * D;
+  else if (shape === "sphere") vol = 4 / 3 * Math.PI * Math.pow(L / 2, 3);
+  else vol = L * W * D;
+
+  var totalIn3 = vol * count * (1 + waste / 100);
+  var ml = totalIn3 * 16.387;
+  var floz = ml / 29.5735;
+  var grams = ml * density;
+  var resinMl = ml * A / (A + B), hardMl = ml * B / (A + B);
+
+  var rows = [
+    ["One mold volume", vol.toFixed(2) + " in³ (" + (vol * 16.387).toFixed(0) + " ml)"],
+    ["Total to mix (×" + count + ", +" + waste + "% waste)", ml.toFixed(0) + " ml · " + floz.toFixed(1) + " fl oz · " + grams.toFixed(0) + " g"],
+    ["Resin (Part A)", resinMl.toFixed(0) + " ml · " + (resinMl * density).toFixed(0) + " g"],
+    ["Hardener (Part B)", hardMl.toFixed(0) + " ml · " + (hardMl * density).toFixed(0) + " g"]
+  ];
+  document.getElementById("resultBig").textContent = "Mix " + ml.toFixed(0) + " ml (" + floz.toFixed(1) + " fl oz)";
+  var html = "";
+  rows.forEach(function(r) { html += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+  document.getElementById("resultTable").innerHTML = html;
+  document.getElementById("result").style.display = "block";
+}
+
+function syncLabels() {
+  var shape = document.getElementById("shape").value;
+  var ll = document.getElementById("lengthLabel"), wl = document.getElementById("widthLabel"), dl = document.getElementById("depthLabel");
+  if (shape === "cylinder") { ll.textContent = "Diameter"; wl.textContent = "Width (not used)"; dl.textContent = "Height / depth"; }
+  else if (shape === "sphere") { ll.textContent = "Diameter"; wl.textContent = "Width (not used)"; dl.textContent = "Depth (not used)"; }
+  else { ll.textContent = "Length"; wl.textContent = "Width"; dl.textContent = "Depth / thickness"; }
+}
+
+document.getElementById("calcBtn").addEventListener("click", calculate);
+document.getElementById("shape").addEventListener("change", function() { syncLabels(); calculate(); });
+["unit","ratio","length","width","depth","count","waste","density"].forEach(function(id) {
+  document.getElementById(id).addEventListener("input", calculate);
+  document.getElementById(id).addEventListener("change", calculate);
+});
+syncLabels();
+calculate();
+</script>
+</body>
+</html>
