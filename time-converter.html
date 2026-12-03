@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EST to PKT Time Converter — Eastern Time to Pakistan Time | TechLeadFlow</title>
+<meta name="description" content="Free EST to PKT time converter. Convert Eastern Time (New York) to Pakistan Time (Karachi) instantly, with a live world clock for major US cities. No sign-up.">
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid2 { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:end; }
+  .grid2b { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .grid2{grid-template-columns:1fr;} .grid2b{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .swap { background:var(--burgundy); color:#fff; border:none; border-radius:50%; width:42px; height:42px; font-size:18px; cursor:pointer; }
+  .swap:hover { background:#5f1721; }
+  .btns { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .btn-plain { background:var(--cream); color:var(--burgundy); border:1px solid var(--line); }
+  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; text-align:center; display:none; }
+  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; }
+  .result .small { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--grey); margin-top:4px; }
+  .clocks { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .clock { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; text-align:center; }
+  .clock .city { font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); text-transform:uppercase; letter-spacing:1px; }
+  .clock .time { font-size:24px; color:var(--burgundy); font-weight:bold; margin-top:4px; }
+  .clock .date { font-family:Arial,Helvetica,sans-serif; font-size:12px; color:var(--grey); }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>EST to PKT Time Converter</h1>
+  <p class="lead">Convert Eastern Time (New York) to Pakistan Time (Karachi) — or any two time zones — instantly. Daylight saving is handled automatically.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Convert a time</h2>
+    <p class="sub">Pick a date and time, choose the two time zones, and press Convert. Times are exact for the date you choose, including daylight saving changes.</p>
+    <div class="tool">
+      <div class="grid2">
+        <div>
+          <label for="fromZone">From</label>
+          <select id="fromZone"></select>
+        </div>
+        <button class="swap" id="swapBtn" title="Swap time zones" type="button">&#8646;</button>
+        <div>
+          <label for="toZone">To</label>
+          <select id="toZone"></select>
+        </div>
+      </div>
+      <div class="grid2b">
+        <div>
+          <label for="dateInput">Date</label>
+          <input type="date" id="dateInput">
+        </div>
+        <div>
+          <label for="timeInput">Time</label>
+          <input type="time" id="timeInput">
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="convertBtn" type="button">Convert</button>
+        <button class="btn btn-plain" id="nowBtn" type="button">Use current time</button>
+      </div>
+      <div class="result" id="result">
+        <div class="big" id="resultBig"></div>
+        <div class="small" id="resultSmall"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Live world clock</h2>
+    <p class="sub">Current time in major US cities, London, Dubai and Karachi — updated every second.</p>
+    <div class="clocks" id="clocks"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>EST to PKT quick reference</h2>
+    <p class="sub">Pakistan Time (PKT) is UTC+5 all year. Eastern Time is UTC&minus;5 in winter (EST) and UTC&minus;4 in summer (EDT), so the difference is 10 hours in winter and 9 hours in summer.</p>
+    <table>
+      <tr><th>Eastern Time</th><th>Pakistan Time (winter, EST)</th><th>Pakistan Time (summer, EDT)</th></tr>
+      <tr><td>8:00 AM</td><td>6:00 PM</td><td>5:00 PM</td></tr>
+      <tr><td>9:00 AM</td><td>7:00 PM</td><td>6:00 PM</td></tr>
+      <tr><td>12:00 PM (noon)</td><td>10:00 PM</td><td>9:00 PM</td></tr>
+      <tr><td>5:00 PM</td><td>3:00 AM (next day)</td><td>2:00 AM (next day)</td></tr>
+      <tr><td>8:00 PM</td><td>6:00 AM (next day)</td><td>5:00 AM (next day)</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="alt faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <h3>How many hours ahead is Pakistan from EST?</h3>
+    <p>Pakistan is 10 hours ahead of Eastern Standard Time (EST, UTC&minus;5) and 9 hours ahead of Eastern Daylight Time (EDT, UTC&minus;4). So when it is 9:00 AM in New York in winter, it is 7:00 PM the same day in Karachi.</p>
+    <h3>Does Pakistan observe daylight saving time?</h3>
+    <p>No. Pakistan stays on PKT (UTC+5) all year, which is why the gap with the US changes twice a year when US clocks move.</p>
+    <h3>When does Eastern Time switch between EST and EDT?</h3>
+    <p>In the United States, clocks move forward on the second Sunday of March (EDT begins) and back on the first Sunday of November (EST returns). This converter applies those rules automatically for any date you pick.</p>
+    <h3>What is the best time to call between the US East Coast and Pakistan?</h3>
+    <p>US morning (8–11 AM Eastern) is evening in Pakistan (6–9 PM PKT in winter) — the most practical window for calls and meetings between the two.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+var ZONES = [
+  ["America/New_York", "Eastern Time — New York (EST/EDT)"],
+  ["America/Chicago", "Central Time — Chicago (CST/CDT)"],
+  ["America/Denver", "Mountain Time — Denver (MST/MDT)"],
+  ["America/Los_Angeles", "Pacific Time — Los Angeles (PST/PDT)"],
+  ["America/Anchorage", "Alaska Time — Anchorage"],
+  ["Pacific/Honolulu", "Hawaii Time — Honolulu"],
+  ["Asia/Karachi", "Pakistan Time — Karachi (PKT)"],
+  ["Asia/Dubai", "Gulf Time — Dubai (GST)"],
+  ["Asia/Kolkata", "India Time — Delhi (IST)"],
+  ["Asia/Dhaka", "Bangladesh Time — Dhaka"],
+  ["Europe/London", "UK Time — London (GMT/BST)"],
+  ["Europe/Berlin", "Central European — Berlin"],
+  ["Asia/Riyadh", "Arabia Time — Riyadh"],
+  ["Asia/Singapore", "Singapore Time"],
+  ["Asia/Tokyo", "Japan Time — Tokyo"],
+  ["Australia/Sydney", "Sydney Time"],
+  ["UTC", "UTC (Coordinated Universal Time)"]
+];
+
+function fillZones() {
+  var from = document.getElementById("fromZone");
+  var to = document.getElementById("toZone");
+  ZONES.forEach(function(z) {
+    from.add(new Option(z[1], z[0]));
+    to.add(new Option(z[1], z[0]));
+  });
+  from.value = "America/New_York";
+  to.value = "Asia/Karachi";
+}
+
+function zonedToUtc(y, mo, d, h, mi, tz) {
+  var target = Date.UTC(y, mo - 1, d, h, mi);
+  var utc = target;
+  for (var i = 0; i < 3; i++) {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date(utc));
+    var p = {};
+    parts.forEach(function(x) { p[x.type] = x.value; });
+    var asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute);
+    var diff = target - asUtc;
+    if (diff === 0) break;
+    utc += diff;
+  }
+  return new Date(utc);
+}
+
+function fmt(date, tz) {
+  return new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(date);
+}
+
+function zoneName(tz) {
+  for (var i = 0; i < ZONES.length; i++) if (ZONES[i][0] === tz) return ZONES[i][1];
+  return tz;
+}
+
+function convert() {
+  var from = document.getElementById("fromZone").value;
+  var to = document.getElementById("toZone").value;
+  var dateVal = document.getElementById("dateInput").value;
+  var timeVal = document.getElementById("timeInput").value || "09:00";
+  if (!dateVal) { alert("Please pick a date."); return; }
+  var dp = dateVal.split("-"), tp = timeVal.split(":");
+  var utcDate = zonedToUtc(+dp[0], +dp[1], +dp[2], +tp[0], +tp[1], from);
+  var fromStr = fmt(utcDate, from);
+  var toStr = fmt(utcDate, to);
+  document.getElementById("resultBig").textContent = toStr;
+  document.getElementById("resultSmall").textContent = fromStr + " (" + zoneName(from) + ") = " + toStr + " (" + zoneName(to) + ")";
+  document.getElementById("result").style.display = "block";
+}
+
+function setNow() {
+  var now = new Date();
+  var from = document.getElementById("fromZone").value;
+  var parts = new Intl.DateTimeFormat("en-CA", { timeZone: from, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+  var p = {};
+  parts.forEach(function(x) { p[x.type] = x.value; });
+  document.getElementById("dateInput").value = p.year + "-" + p.month + "-" + p.day;
+  document.getElementById("timeInput").value = ("0" + ((+p.hour) % 24)).slice(-2) + ":" + p.minute;
+  convert();
+}
+
+var CLOCKS = [
+  ["New York", "America/New_York"],
+  ["Chicago", "America/Chicago"],
+  ["Denver", "America/Denver"],
+  ["Los Angeles", "America/Los_Angeles"],
+  ["London", "Europe/London"],
+  ["Dubai", "Asia/Dubai"],
+  ["Karachi", "Asia/Karachi"]
+];
+
+function tickClocks() {
+  var now = new Date();
+  var html = "";
+  CLOCKS.forEach(function(c) {
+    var t = new Intl.DateTimeFormat("en-US", { timeZone: c[1], hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).format(now);
+    var d = new Intl.DateTimeFormat("en-US", { timeZone: c[1], weekday: "short", month: "short", day: "numeric" }).format(now);
+    html += '<div class="clock"><div class="city">' + c[0] + '</div><div class="time">' + t + '</div><div class="date">' + d + "</div></div>";
+  });
+  document.getElementById("clocks").innerHTML = html;
+}
+
+fillZones();
+setNow();
+tickClocks();
+setInterval(tickClocks, 1000);
+document.getElementById("convertBtn").addEventListener("click", convert);
+document.getElementById("nowBtn").addEventListener("click", setNow);
+document.getElementById("swapBtn").addEventListener("click", function() {
+  var f = document.getElementById("fromZone"), t = document.getElementById("toZone");
+  var tmp = f.value; f.value = t.value; t.value = tmp;
+  convert();
+});
+</script>
+</body>
+</html>
