@@ -33,7 +33,9 @@
   header { background:var(--burgundy); color:#fff; padding:14px 0; }
   header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
   header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
+  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav .sep { color:#c9a86a; }
   header nav a:hover { color:#fff; }
   .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
   .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
@@ -88,6 +90,7 @@
   footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
   footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
   @media (max-width:640px){ .hero h1{font-size:28px;} }
+  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Extract Text from PDF Free", "url": "https://techleadflow.net/extract-text-pdf.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my PDF uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Extraction happens entirely in your browser. Your file never leaves your computer, and no account or sign-up is needed."}}, {"@type": "Question", "name": "Why is the extracted text empty?", "acceptedAnswer": {"@type": "Answer", "text": "Most likely the PDF is a scanned image \u2014 a photo of pages with no selectable text inside. This tool cannot read text from images; scanned PDFs need OCR (optical character recognition) first."}}, {"@type": "Question", "name": "Can I extract text from only one page?", "acceptedAnswer": {"@type": "Answer", "text": "This tool extracts the whole document at once, with a page marker between pages. Copy the part you need from the text box, or use the Split PDF tool first to make a one-page PDF, then extract from that."}}]}</script>

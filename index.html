@@ -32,7 +32,9 @@
   header { background:var(--burgundy); color:#fff; padding:14px 0; }
   header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
   header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
+  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav .sep { color:#c9a86a; }
   header nav a:hover { color:#fff; }
   .hero { background:var(--burgundy); color:#fff; text-align:center; padding:56px 20px 60px; }
   .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
@@ -67,6 +69,7 @@
   .book .cover .p { color:#d9c48f; margin-top:10px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
   footer { background:#221f1f; color:#b7aea4; padding:28px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
   footer a { color:#e8d9b0; }
+  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"TechLeadFlow — DIY & Craft Calculators","url":"https://techleadflow.net/","description":"Free DIY and craft calculators: epoxy, resin, candle wax and board foot calculators plus step-by-step guides for river tables, resin casting, candle making and lumber.","publisher":{"@type":"Person","name":"Muhammad Faisal Salman"}}
@@ -84,7 +87,7 @@
       <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
       <a href="/board-foot-calculator.html">Board Foot Calculator</a>
       <a href="/time-converter.html">Time Converter</a>
-      <a href="/shop.html">Shop</a> &nbsp;·&nbsp; <a href="/pdf-to-excel.html">PDF to Excel</a> &nbsp;·&nbsp; <a href="/merge-pdf.html">Merge PDF</a> &nbsp;·&nbsp; <a href="/split-pdf.html">Split PDF</a> &nbsp;·&nbsp; <a href="/pdf-to-jpg.html">PDF to JPG</a> &nbsp;·&nbsp; <a href="/extract-text-pdf.html">Extract Text</a>
+      <a href="/shop.html">Shop</a>  <span class="sep">·</span>  <a href="/pdf-to-excel.html">PDF to Excel</a>  <span class="sep">·</span>  <a href="/merge-pdf.html">Merge PDF</a>  <span class="sep">·</span>  <a href="/split-pdf.html">Split PDF</a>  <span class="sep">·</span>  <a href="/pdf-to-jpg.html">PDF to JPG</a>  <span class="sep">·</span>  <a href="/extract-text-pdf.html">Extract Text</a>
     </nav>
   </div>
 </header>
@@ -209,7 +212,7 @@
 <footer>
   <div class="wrap">
     <p><strong style="color:#fff;">TechLeadFlow</strong> — DIY &amp; Craft Calculators: epoxy, resin, candle wax and board foot tools with step-by-step guides.</p>
-    <p style="margin-top:8px;"><a href="/">Home</a> &nbsp;·&nbsp; <a href="/epoxy-calculator.html">Epoxy Calculator</a> &nbsp;·&nbsp; <a href="/resin-calculator.html">Resin Calculator</a> &nbsp;·&nbsp; <a href="/candle-wax-calculator.html">Candle Wax Calculator</a> &nbsp;·&nbsp; <a href="/board-foot-calculator.html">Board Foot Calculator</a> &nbsp;·&nbsp; <a href="/time-converter.html">Time Converter</a> &nbsp;·&nbsp; <a href="/shop.html">Shop</a> &nbsp;·&nbsp; <a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/contact.html">Contact</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms of Service</a> &nbsp;·&nbsp; <a href="/refund.html">Refund Policy</a></p>
+    <p style="margin-top:8px;"><a href="/">Home</a>  <span class="sep">·</span>  <a href="/epoxy-calculator.html">Epoxy Calculator</a>  <span class="sep">·</span>  <a href="/resin-calculator.html">Resin Calculator</a>  <span class="sep">·</span>  <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>  <span class="sep">·</span>  <a href="/board-foot-calculator.html">Board Foot Calculator</a>  <span class="sep">·</span>  <a href="/time-converter.html">Time Converter</a>  <span class="sep">·</span>  <a href="/shop.html">Shop</a>  <span class="sep">·</span>  <a href="/about.html">About</a>  <span class="sep">·</span>  <a href="/contact.html">Contact</a>  <span class="sep">·</span>  <a href="/privacy.html">Privacy Policy</a>  <span class="sep">·</span>  <a href="/terms.html">Terms of Service</a>  <span class="sep">·</span>  <a href="/refund.html">Refund Policy</a></p>
     <p style="margin-top:8px;">By Muhammad Faisal Salman · Contact: <a href="mailto:Faisalsalman67525@gmail.com">Faisalsalman67525@gmail.com</a></p>
     <p style="margin-top:8px;">© 2026 Muhammad Faisal Salman. Calculator results are estimates — always follow your product&rsquo;s data sheet and safety guidance.</p>
   </div>
