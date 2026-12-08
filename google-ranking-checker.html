@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQL5R9WFE7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQL5R9WFE7');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Google Ranking Checker — Check Your Keyword Position | TechLeadFlow</title>
+<link rel="canonical" href="https://techleadflow.net/google-ranking-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechLeadFlow">
+<meta property="og:title" content="Free Google Ranking Checker — Check Your Keyword Position">
+<meta property="og:description" content="Free Google ranking checker and position tracker. Check where your site ranks for a keyword, track positions over time, and preview your Google search result. No sign-up, no API key — your data stays in your browser.">
+<meta property="og:url" content="https://techleadflow.net/google-ranking-checker.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Free Google ranking checker and position tracker. Check where your site ranks for a keyword, track positions over time, and preview your Google search result. No sign-up, no API key — your data stays in your browser.">
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool input, .tool select, .tool textarea { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .tool textarea { resize:vertical; min-height:64px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .grid2b { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:14px; }
+  .grid2c { display:grid; grid-template-columns:2fr 2fr 1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .grid2{grid-template-columns:1fr;} .grid2b{grid-template-columns:1fr;} .grid2c{grid-template-columns:1fr 1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .btn-plain { background:var(--cream); color:var(--burgundy); border:1px solid var(--line); }
+  .btn-danger { background:#fff; color:#a11; border:1px solid #d8a8a8; }
+  .note { margin-top:16px; background:var(--cream); border-left:4px solid var(--gold); padding:14px 18px; font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
+  .note strong { color:var(--dark); }
+  .hint { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--grey); margin-top:4px; }
+  .hint.over { color:#a11; font-weight:bold; }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; margin-top:8px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  .up { color:#1a7a1a; font-weight:bold; }
+  .down { color:#a11; font-weight:bold; }
+  .same { color:var(--grey); }
+  .empty { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); padding:14px 0 4px; }
+  .del { background:none; border:none; color:#a11; cursor:pointer; font-size:16px; padding:2px 6px; }
+  .chart-wrap { margin-top:16px; overflow-x:auto; }
+  #rankChart { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .preview-box { margin-top:16px; border:1px solid var(--line); border-radius:8px; background:#fff; padding:18px; }
+  .preview-box.mobile { max-width:380px; margin-left:auto; margin-right:auto; }
+  .preview-url { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#202124; }
+  .preview-url .crumb { color:#5f6368; }
+  .preview-title { font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:1.3; color:#1a0dab; margin:4px 0; word-wrap:break-word; }
+  .preview-box.mobile .preview-title { font-size:17px; }
+  .preview-desc { font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:1.5; color:#4d5156; word-wrap:break-word; }
+  .toggle { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .toggle button { font-family:Arial,Helvetica,sans-serif; font-size:14px; font-weight:bold; padding:8px 16px; border:none; background:#fff; color:var(--burgundy); cursor:pointer; }
+  .toggle button.active { background:var(--burgundy); color:#fff; }
+  ol.steps, ul.tips { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); padding-left:22px; }
+  ol.steps li, ul.tips li { margin-bottom:8px; }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free Google Ranking Checker","url":"https://techleadflow.net/google-ranking-checker.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this tool fetch live Google rankings automatically?","acceptedAnswer":{"@type":"Answer","text":"No. There is no free, reliable Google search API, and scraping Google breaks its terms of service. This tool opens a real Google search in a new tab so you can see your true position yourself, then lets you save that position and track it over time in your browser."}},{"@type":"Question","name":"Where is my ranking data stored?","acceptedAnswer":{"@type":"Answer","text":"Only in your own browser, using localStorage. Nothing is sent to a server, no account is needed, and clearing your browser data removes it. You can export your history as a CSV file any time."}},{"@type":"Question","name":"Why do Google rankings change from day to day?","acceptedAnswer":{"@type":"Answer","text":"Google personalises results by location, device and search history, and it updates its index constantly. A position can move a few places without you changing anything. That is why tracking the same keyword over weeks matters more than one single check."}},{"@type":"Question","name":"What is a good position on Google?","acceptedAnswer":{"@type":"Answer","text":"Positions 1 to 3 on the first page get most of the clicks. Anything on page one (positions 1 to 10) is a good start; positions 11 to 30 usually mean the page is close and may climb with better content and internal links."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/resin-calculator.html">Resin Calculator</a>
+      <a href="/candle-wax-calculator.html">Candle Wax Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Free Google Ranking Checker</h1>
+  <p class="lead">Check where your site ranks for a keyword, save the position, and watch it move over time. No sign-up, no API key, no fake data.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>1. Check your ranking</h2>
+    <p class="sub">Enter a keyword and your domain. The tool opens a real Google search in a new tab — find your site in the results, count its position, then save it in step 2.</p>
+    <div class="tool">
+      <div class="grid2">
+        <div>
+          <label for="keyword">Keyword</label>
+          <input type="text" id="keyword" placeholder="e.g. epoxy calculator" autocomplete="off">
+        </div>
+        <div>
+          <label for="domain">Your domain</label>
+          <input type="text" id="domain" placeholder="e.g. techleadflow.net" autocomplete="off">
+          <div class="hint">Without https:// or www — just the domain, e.g. example.com</div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="searchBtn" type="button">Search on Google</button>
+        <button class="btn btn-plain" id="siteSearchBtn" type="button">Check indexing (site: search)</button>
+      </div>
+      <div class="note"><strong>Honest note:</strong> this tool does <strong>not</strong> fetch live rankings by itself — no free tool can do that reliably, and scraping Google breaks its terms of service. It opens a real Google search for you, so you see the same results a visitor sees. Google results are personalised by location and device, so the position you see is an estimate, not an exact number.</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>2. Track your position over time</h2>
+    <p class="sub">Save the position you found. Your history is stored only in your browser (localStorage) — nothing is sent anywhere. Lower is better: position 1 is the top of Google.</p>
+    <div class="tool">
+      <div class="grid2c">
+        <div>
+          <label for="tKeyword">Keyword</label>
+          <input type="text" id="tKeyword" placeholder="e.g. epoxy calculator" autocomplete="off">
+        </div>
+        <div>
+          <label for="tDomain">Domain</label>
+          <input type="text" id="tDomain" placeholder="e.g. techleadflow.net" autocomplete="off">
+        </div>
+        <div>
+          <label for="tPosition">Position (1–100)</label>
+          <input type="number" id="tPosition" min="1" max="100" placeholder="e.g. 12">
+        </div>
+        <div>
+          <label for="tDate">Date</label>
+          <input type="date" id="tDate">
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-gold" id="saveBtn" type="button">Save position</button>
+        <button class="btn btn-plain" id="exportBtn" type="button">Export CSV</button>
+        <button class="btn btn-danger" id="clearBtn" type="button">Clear all entries</button>
+      </div>
+      <div id="historyWrap" style="margin-top:18px;">
+        <div class="empty" id="historyEmpty">No entries yet. Check a keyword above, then save its position here.</div>
+        <div style="overflow-x:auto;">
+          <table id="historyTable" style="display:none;">
+            <thead><tr><th>Date</th><th>Keyword</th><th>Domain</th><th>Position</th><th>Change</th><th></th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="chartWrap" style="margin-top:22px; display:none;">
+        <label for="chartKeyword">Chart for keyword</label>
+        <select id="chartKeyword" style="max-width:320px;"></select>
+        <div class="chart-wrap">
+          <canvas id="rankChart" width="780" height="320"></canvas>
+        </div>
+        <div class="hint">Position 1 is at the top. A line going up means your ranking is improving.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>3. Preview your Google search result</h2>
+    <p class="sub">Type your page title and meta description to see how your result would look on Google. A clear, honest title and description can improve your click-through rate.</p>
+    <div class="tool">
+      <div>
+        <label for="pTitle">Page title</label>
+        <input type="text" id="pTitle" placeholder="e.g. Epoxy Calculator — Free, Fast &amp; Accurate | TechLeadFlow" autocomplete="off" maxlength="120">
+        <div class="hint" id="pTitleCount">0 / 60 characters (Google usually shows about 50–60)</div>
+      </div>
+      <div style="margin-top:14px;">
+        <label for="pUrl">Page URL</label>
+        <input type="text" id="pUrl" placeholder="e.g. https://techleadflow.net/epoxy-calculator.html" autocomplete="off">
+      </div>
+      <div style="margin-top:14px;">
+        <label for="pDesc">Meta description</label>
+        <textarea id="pDesc" placeholder="e.g. Free epoxy calculator: enter your pour size and depth for exact gallons, ounces and resin/hardener split." maxlength="320"></textarea>
+        <div class="hint" id="pDescCount">0 / 160 characters (Google usually shows about 150–160)</div>
+      </div>
+      <div class="btns">
+        <div class="toggle">
+          <button type="button" id="deskBtn" class="active">Desktop</button>
+          <button type="button" id="mobBtn">Mobile</button>
+        </div>
+      </div>
+      <div class="preview-box" id="previewBox">
+        <div class="preview-url"><span id="pvDomain">techleadflow.net</span> <span class="crumb" id="pvPath">› epoxy-calculator.html</span></div>
+        <div class="preview-title" id="pvTitle">Epoxy Calculator — Free, Fast &amp; Accurate | TechLeadFlow</div>
+        <div class="preview-desc" id="pvDesc">Free epoxy calculator: enter your pour size and depth for exact gallons, ounces and resin/hardener split.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><strong>Check:</strong> enter a keyword and your domain, then press "Search on Google". Google opens in a new tab.</li>
+      <li><strong>Count:</strong> scroll the results and count where your page appears (position 1 is the very top). Use the "site:" button to check whether Google has indexed your page at all.</li>
+      <li><strong>Save:</strong> enter the keyword, domain, position and date in step 2 and press "Save position". Check again every week or two and save the new position.</li>
+      <li><strong>Watch the chart:</strong> pick a keyword to see its line chart. A line moving up means the page is climbing.</li>
+      <li><strong>Improve the preview:</strong> use step 3 to write a clear title and description, then update them on your real page.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ranking tips that actually help</h2>
+    <p class="sub">No tool can guarantee a #1 ranking. These basics are what search engines reward over time:</p>
+    <ul class="tips">
+      <li><strong>Write original, useful content</strong> that fully answers the searcher's question — thin or copied pages rarely rank.</li>
+      <li><strong>Put the keyword in your title and first paragraph</strong> naturally, and write a meta description that tells people why to click.</li>
+      <li><strong>Link your pages together</strong> — related pages should link to each other with descriptive anchor text.</li>
+      <li><strong>Make the page fast and mobile-friendly</strong> — most Google searches now happen on phones.</li>
+      <li><strong>Keep the page updated</strong> when facts change, and fix broken links.</li>
+      <li><strong>Be patient:</strong> new pages often take weeks or months to reach their real position. Track weekly, judge monthly.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <h3>Does this tool fetch live Google rankings automatically?</h3>
+    <p>No. There is no free, reliable Google search API, and scraping Google breaks its terms of service. This tool opens a real Google search in a new tab so you can see your true position yourself, then lets you save that position and track it over time in your browser.</p>
+    <h3>Where is my ranking data stored?</h3>
+    <p>Only in your own browser, using localStorage. Nothing is sent to a server, no account is needed, and clearing your browser data removes it. You can export your history as a CSV file any time.</p>
+    <h3>Why do Google rankings change from day to day?</h3>
+    <p>Google personalises results by location, device and search history, and it updates its index constantly. A position can move a few places without you changing anything. That is why tracking the same keyword over weeks matters more than one single check.</p>
+    <h3>What is a good position on Google?</h3>
+    <p>Positions 1 to 3 on the first page get most of the clicks. Anything on page one (positions 1 to 10) is a good start; positions 11 to 30 usually mean the page is close and may climb with better content and internal links.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/google-ranking-checker.html">Ranking Checker</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+  var LS_KEY = "tlf_rank_entries_v1";
+
+  function $(id) { return document.getElementById(id); }
+  function cleanDomain(d) {
+    return (d || "").trim().toLowerCase()
+      .replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+  }
+
+  /* ---------- Step 1: open real Google searches ---------- */
+  function needInputs() {
+    var kw = $("keyword").value.trim();
+    var dom = cleanDomain($("domain").value);
+    if (!kw) { alert("Please enter a keyword first."); return null; }
+    if (!dom) { alert("Please enter your domain first (e.g. example.com)."); return null; }
+    return { kw: kw, dom: dom };
+  }
+  $("searchBtn").addEventListener("click", function() {
+    var v = needInputs(); if (!v) return;
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(v.kw), "_blank", "noopener");
+  });
+  $("siteSearchBtn").addEventListener("click", function() {
+    var v = needInputs(); if (!v) return;
+    window.open("https://www.google.com/search?q=" + encodeURIComponent("site:" + v.dom + " " + v.kw), "_blank", "noopener");
+  });
+
+  /* ---------- Step 2: localStorage tracker ---------- */
+  function loadEntries() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function saveEntries(list) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch (e) { alert("Could not save — your browser storage may be full or disabled."); }
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  var __seq = 0;
+  function newId() { return Date.now() * 1000 + (++__seq); } // unique even for rapid saves
+  $("tDate").value = todayStr();
+
+  function changeFor(entries, e) {
+    // previous entry for same keyword+domain, latest date before this one
+    var prev = null;
+    entries.forEach(function(x) {
+      if (x.id === e.id) return;
+      if (x.keyword.toLowerCase() === e.keyword.toLowerCase() && x.domain.toLowerCase() === e.domain.toLowerCase()) {
+        if (x.date < e.date || (x.date === e.date && x.id < e.id)) {
+          if (!prev || x.date > prev.date || (x.date === prev.date && x.id > prev.id)) prev = x;
+        }
+      }
+    });
+    if (!prev) return { text: "—", cls: "same" };
+    var diff = prev.position - e.position; // positive = improved (moved up)
+    if (diff > 0) return { text: "▲ " + diff, cls: "up" };
+    if (diff < 0) return { text: "▼ " + (-diff), cls: "down" };
+    return { text: "— 0", cls: "same" };
+  }
+
+  function render() {
+    var entries = loadEntries();
+    entries.sort(function(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id; });
+    var table = $("historyTable"), empty = $("historyEmpty"), body = $("historyBody");
+    if (!entries.length) {
+      table.style.display = "none"; empty.style.display = "block";
+      $("chartWrap").style.display = "none";
+      return;
+    }
+    empty.style.display = "none"; table.style.display = "table";
+    var html = "";
+    entries.forEach(function(e) {
+      var ch = changeFor(entries, e);
+      html += "<tr><td>" + esc(e.date) + "</td><td>" + esc(e.keyword) + "</td><td>" + esc(e.domain) + "</td><td>" + e.position + "</td><td class=\"" + ch.cls + "\">" + ch.text + "</td><td><button class=\"del\" data-id=\"" + e.id + "\" title=\"Delete this entry\" type=\"button\">✕</button></td></tr>";
+    });
+    body.innerHTML = html;
+    body.querySelectorAll(".del").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var id = +btn.getAttribute("data-id");
+        saveEntries(loadEntries().filter(function(x) { return x.id !== id; }));
+        render();
+      });
+    });
+    // chart keyword list
+    var kws = [];
+    entries.forEach(function(e) { if (kws.indexOf(e.keyword) === -1) kws.push(e.keyword); });
+    var sel = $("chartKeyword");
+    var prevSel = sel.value;
+    sel.innerHTML = "";
+    kws.forEach(function(k) { sel.add(new Option(k, k)); });
+    if (kws.indexOf(prevSel) !== -1) sel.value = prevSel;
+    $("chartWrap").style.display = "block";
+    drawChart();
+  }
+
+  $("saveBtn").addEventListener("click", function() {
+    var kw = $("tKeyword").value.trim();
+    var dom = cleanDomain($("tDomain").value);
+    var pos = parseInt($("tPosition").value, 10);
+    var date = $("tDate").value || todayStr();
+    if (!kw) { alert("Please enter a keyword."); return; }
+    if (!dom) { alert("Please enter a domain (e.g. example.com)."); return; }
+    if (!pos || pos < 1 || pos > 100) { alert("Please enter a position between 1 and 100."); return; }
+    var entries = loadEntries();
+    entries.push({ id: newId(), keyword: kw, domain: dom, position: pos, date: date });
+    saveEntries(entries);
+    $("tPosition").value = "";
+    render();
+  });
+
+  $("clearBtn").addEventListener("click", function() {
+    if (!loadEntries().length) return;
+    if (confirm("Delete ALL saved ranking entries? This cannot be undone.")) {
+      saveEntries([]);
+      render();
+    }
+  });
+
+  $("exportBtn").addEventListener("click", function() {
+    var entries = loadEntries();
+    if (!entries.length) { alert("No entries to export yet."); return; }
+    entries.sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
+    var csv = "date,keyword,domain,position\n" + entries.map(function(e) {
+      return [e.date, '"' + e.keyword.replace(/"/g, '""') + '"', e.domain, e.position].join(",");
+    }).join("\n");
+    var blob = new Blob([csv], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ranking-history.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  $("chartKeyword").addEventListener("change", drawChart);
+
+  function drawChart() {
+    var canvas = $("rankChart");
+    var ctx = canvas.getContext("2d");
+    var kw = $("chartKeyword").value;
+    var entries = loadEntries().filter(function(e) { return e.keyword === kw; });
+    entries.sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    if (!entries.length) { ctx.fillStyle = "#5a5550"; ctx.font = "15px Arial"; ctx.fillText("No data for this keyword yet.", 20, 40); return; }
+    var padL = 44, padR = 16, padT = 24, padB = 34;
+    var maxPos = Math.max.apply(null, entries.map(function(e) { return e.position; }));
+    maxPos = Math.max(maxPos, 10);
+    // round up to a nice step
+    maxPos = Math.ceil(maxPos / 10) * 10;
+    function x(i) { return padL + (entries.length === 1 ? (W - padL - padR) / 2 : i * (W - padL - padR) / (entries.length - 1)); }
+    function y(p) { return padT + (p / maxPos) * (H - padT - padB); } // 1 at top
+    // gridlines + labels
+    ctx.strokeStyle = "#e8e0d0"; ctx.fillStyle = "#5a5550"; ctx.font = "12px Arial"; ctx.lineWidth = 1;
+    for (var g = 1; g <= maxPos; g += Math.max(1, Math.round(maxPos / 5))) {
+      ctx.beginPath(); ctx.moveTo(padL, y(g)); ctx.lineTo(W - padR, y(g)); ctx.stroke();
+      ctx.fillText("#" + g, 8, y(g) + 4);
+    }
+    // line
+    ctx.strokeStyle = "#7a1f2b"; ctx.lineWidth = 2.5; ctx.beginPath();
+    entries.forEach(function(e, i) { if (i === 0) ctx.moveTo(x(i), y(e.position)); else ctx.lineTo(x(i), y(e.position)); });
+    ctx.stroke();
+    // points + labels
+    entries.forEach(function(e, i) {
+      ctx.fillStyle = "#a67c00";
+      ctx.beginPath(); ctx.arc(x(i), y(e.position), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#232020"; ctx.font = "bold 12px Arial";
+      ctx.fillText("#" + e.position, x(i) - 8, y(e.position) - 10);
+      ctx.fillStyle = "#5a5550"; ctx.font = "12px Arial";
+      var d = e.date.slice(5);
+      ctx.fillText(d, x(i) - 12, H - 10);
+    });
+    ctx.fillStyle = "#7a1f2b"; ctx.font = "bold 14px Arial";
+    ctx.fillText(kw + " — position over time (1 = top)", padL, 16);
+  }
+
+  /* ---------- Step 3: SERP preview ---------- */
+  function updatePreview() {
+    var t = $("pTitle").value.trim() || "Epoxy Calculator — Free, Fast & Accurate | TechLeadFlow";
+    var u = $("pUrl").value.trim() || "https://techleadflow.net/epoxy-calculator.html";
+    var d = $("pDesc").value.trim() || "Free epoxy calculator: enter your pour size and depth for exact gallons, ounces and resin/hardener split.";
+    var dom = cleanDomain(u) || "techleadflow.net";
+    var path = u.replace(/^https?:\/\//, "").replace(/^[^\/]+/, "");
+    $("pvDomain").textContent = dom;
+    $("pvPath").textContent = path ? " › " + path.replace(/^\//, "").replace(/\//g, " › ") : "";
+    $("pvTitle").textContent = t;
+    $("pvDesc").textContent = d;
+    var tc = $("pTitle").value.length, dc = $("pDesc").value.length;
+    var tHint = $("pTitleCount"), dHint = $("pDescCount");
+    tHint.textContent = tc + " / 60 characters (Google usually shows about 50–60)";
+    dHint.textContent = dc + " / 160 characters (Google usually shows about 150–160)";
+    tHint.className = "hint" + (tc > 60 ? " over" : "");
+    dHint.className = "hint" + (dc > 160 ? " over" : "");
+  }
+  ["pTitle", "pUrl", "pDesc"].forEach(function(id) {
+    $(id).addEventListener("input", updatePreview);
+  });
+  $("deskBtn").addEventListener("click", function() {
+    $("previewBox").classList.remove("mobile");
+    $("deskBtn").classList.add("active"); $("mobBtn").classList.remove("active");
+  });
+  $("mobBtn").addEventListener("click", function() {
+    $("previewBox").classList.add("mobile");
+    $("mobBtn").classList.add("active"); $("deskBtn").classList.remove("active");
+  });
+
+  render();
+  updatePreview();
+})();
+</script>
+</body>
+</html>
