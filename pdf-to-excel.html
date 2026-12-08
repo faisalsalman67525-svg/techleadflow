@@ -33,7 +33,9 @@
   header { background:var(--burgundy); color:#fff; padding:14px 0; }
   header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
   header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav a { color:#e8d9b0; text-decoration:none; margin-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
+  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav .sep { color:#c9a86a; }
   header nav a:hover { color:#fff; }
   .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
   .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
@@ -46,7 +48,7 @@
   .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
   .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
   .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
-  .tool input[type=text], .tool input[type=number], .tool select, .tool textarea { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .tool input[type=text], .tool input[type=password], .tool input[type=number], .tool select, .tool textarea { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
   .tool textarea { resize:vertical; }
   .btns { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
   .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; text-decoration:none; display:inline-block; }
@@ -79,6 +81,12 @@
   textarea.result { width:100%; min-height:220px; font-family:Arial,Helvetica,sans-serif; font-size:14px; padding:11px; border:1px solid var(--line); border-radius:6px; margin-top:12px; }
   .radio-row { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--dark); margin:6px 0; }
   .radio-row input { margin-right:6px; }
+  .pwbox { display:none; margin-top:14px; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:6px; background:var(--cream); padding:14px 16px; }
+  .pwbox p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  .pwbox p strong { color:var(--dark); }
+  .pw-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .pw-row input[type=password] { flex:1; min-width:180px; }
+  .pw-err { color:#a11; font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-top:8px; min-height:18px; }
   ol.steps, ul.tips { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); padding-left:22px; }
   ol.steps li, ul.tips li { margin-bottom:8px; }
   .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
@@ -88,6 +96,7 @@
   footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
   footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
   @media (max-width:640px){ .hero h1{font-size:28px;} }
+  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free PDF to Excel Converter", "url": "https://techleadflow.net/pdf-to-excel.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my PDF uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and converted entirely in your browser. It never leaves your computer, and no account or sign-up is needed."}}, {"@type": "Question", "name": "Why does my spreadsheet look messy?", "acceptedAnswer": {"@type": "Answer", "text": "PDFs store text as positioned fragments, not as a real table. This tool rebuilds rows from the text positions, which works well for simple tables but can misplace cells in complex or multi-column layouts. Very wide tables may also need column widths adjusted in Excel."}}, {"@type": "Question", "name": "Can it convert a scanned PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. A scanned PDF is a photo of a page with no selectable text, so there is nothing to extract. Scanned PDFs need OCR (optical character recognition) first \u2014 this tool does not include OCR."}}]}</script>
@@ -128,6 +137,16 @@
       </div>
       <input type="file" id="fileInput" accept="application/pdf,.pdf" style="display:none;">
       <ul class="filelist" id="fileList"></ul>
+      <div class="pwbox" id="pwBox">
+        <p><strong>This PDF is password-protected.</strong><br>Enter the password below to open it. Your password is used only in your browser to open this file — it never leaves your computer and is never saved or sent anywhere.</p>
+        <form id="pwForm">
+          <div class="pw-row">
+            <input type="password" id="pwInput" placeholder="PDF password" autocomplete="off" aria-label="PDF password">
+            <button class="btn btn-gold" type="submit" id="pwBtn">Unlock PDF</button>
+          </div>
+        </form>
+        <div class="pw-err" id="pwErr"></div>
+      </div>
       <div style="margin-top:16px;">
         <label>Spreadsheet layout</label>
         <div class="radio-row"><label style="display:inline;font-weight:normal;text-transform:none;letter-spacing:0;"><input type="radio" name="layout" value="per-page" checked> One sheet per PDF page (like iLovePDF)</label></div>
@@ -218,6 +237,7 @@
   function setProgress(p) { var w = $('progress'); if (p === null) { w.style.display = 'none'; return; } w.style.display = 'block'; $('progressBar').style.width = Math.round(p * 100) + '%'; }
 
   var currentFile = null, resultBlob = null, resultName = '';
+  var currentData = null, pendingPasswordUpdate = null; // the PDF password itself is never stored — it is only passed to pdf.js to open the file in this browser
 
   var dz = $('dropzone'), fi = $('fileInput');
   dz.addEventListener('click', function() { fi.click(); });
@@ -231,7 +251,8 @@
   fi.addEventListener('change', function() { if (fi.files.length) handleFile(fi.files[0]); fi.value = ''; });
 
   function handleFile(file) {
-    resultBlob = null; $('downloadBtn').style.display = 'none'; $('resultInfo').textContent = '';
+    resultBlob = null; currentData = null; $('downloadBtn').style.display = 'none'; $('resultInfo').textContent = '';
+    hidePwBox();
     if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
       setStatus('That does not look like a PDF file. Please choose a .pdf file.', 'err'); return;
     }
@@ -243,6 +264,37 @@
     setProgress(null);
   }
   function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function showPwBox(wrong) {
+    $('pwBox').style.display = 'block';
+    $('pwErr').textContent = wrong ? 'Wrong password — please try again.' : '';
+    $('pwInput').value = '';
+    $('pwInput').focus();
+  }
+  function hidePwBox() {
+    $('pwBox').style.display = 'none';
+    $('pwErr').textContent = '';
+    $('pwInput').value = '';
+    pendingPasswordUpdate = null;
+  }
+  $('pwForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var pw = $('pwInput').value;
+    if (!pw) { $('pwErr').textContent = 'Please enter the password.'; $('pwInput').focus(); return; }
+    $('pwInput').value = '';
+    $('pwErr').textContent = '';
+    if (pendingPasswordUpdate) {
+      var update = pendingPasswordUpdate;
+      pendingPasswordUpdate = null;
+      setStatus('Checking password…');
+      update(pw); // used only to open the file in this browser; never stored or sent anywhere
+    } else if (currentData) {
+      setStatus('Checking password…');
+      openPdf(currentData, pw); // used only to open the file in this browser; never stored or sent anywhere
+    } else {
+      $('pwErr').textContent = 'No file is loaded. Press "Convert to Excel" again.';
+    }
+  });
 
   function pageRows(textContent) {
     // Group text items into lines by y position, then split lines into cells on wide x-gaps.
@@ -274,16 +326,24 @@
     return rows;
   }
 
-  $('convertBtn').addEventListener('click', function() {
-    if (!currentFile) return;
+  function openPdf(data, password) {
     $('convertBtn').disabled = true;
     setStatus('Reading your PDF…');
     setProgress(0);
-    var reader = new FileReader();
-    reader.onerror = function() { setStatus('Could not read the file. Please try again.', 'err'); $('convertBtn').disabled = false; setProgress(null); };
-    reader.onload = function() {
-      var data = reader.result;
-      pdfjsLib.getDocument({ data: data, standardFontDataUrl: STD_FONTS }).promise.then(function(pdf) {
+    var PR = pdfjsLib.PasswordResponses || { NEED_PASSWORD: 1, INCORRECT_PASSWORD: 2 };
+    var params = { data: data, standardFontDataUrl: STD_FONTS };
+    if (password) params.password = password;
+    var loadingTask = pdfjsLib.getDocument(params);
+    // NOTE: in pdf.js 3.11 onPassword is a property on the loading task, NOT a
+    // getDocument parameter — passing it in params is silently ignored.
+    loadingTask.onPassword = function(updatePassword, reason) {
+      pendingPasswordUpdate = updatePassword;
+      showPwBox(reason === PR.INCORRECT_PASSWORD);
+      setStatus('This PDF is password-protected. Enter the password below.');
+      setProgress(null);
+    };
+    loadingTask.promise.then(function(pdf) {
+      hidePwBox();
         var total = pdf.numPages, allPages = [], done = 0;
         var layout = (document.querySelector('input[name="layout"]:checked') || {}).value || 'per-page';
         function readPage(n) {
@@ -298,10 +358,13 @@
           }, function(err) { fail(err); });
         }
         function fail(err) {
-          var msg = 'Could not convert this PDF. ';
-          if (err && err.name === 'PasswordException') msg += 'It is password-protected — please remove the password first.';
-          else msg += 'It may be damaged or in a format this tool cannot read.';
-          setStatus(msg, 'err'); $('convertBtn').disabled = false; setProgress(null);
+          if (err && err.name === 'PasswordException') {
+            showPwBox(false);
+            setStatus('This PDF is password-protected. Enter the password below.', 'err');
+            $('convertBtn').disabled = false; setProgress(null); return;
+          }
+          setStatus('Could not convert this PDF. It may be damaged or in a format this tool cannot read.', 'err');
+          $('convertBtn').disabled = false; setProgress(null);
         }
         function finish(pages, layout, total) {
           var totalRows = 0;
@@ -330,13 +393,25 @@
           $('convertBtn').disabled = false;
         }
         readPage(1);
-      }, function(err) {
-        var msg = 'Could not open this PDF. ';
-        if (err && err.name === 'PasswordException') msg += 'It is password-protected — please remove the password first.';
-        else msg += 'It may be damaged or not a real PDF file.';
-        setStatus(msg, 'err'); $('convertBtn').disabled = false; setProgress(null);
-      });
-    };
+    }, function(err) {
+      if (err && err.name === 'PasswordException') {
+        showPwBox(false);
+        setStatus('This PDF is password-protected. Enter the password below.', 'err');
+      } else {
+        setStatus('Could not open this PDF. It may be damaged or not a real PDF file.', 'err');
+      }
+      $('convertBtn').disabled = false; setProgress(null);
+    });
+  }
+
+  $('convertBtn').addEventListener('click', function() {
+    if (!currentFile) return;
+    if (pendingPasswordUpdate) { $('pwInput').focus(); setStatus('This PDF is password-protected. Enter the password below.'); return; }
+    setStatus('Reading your PDF…');
+    setProgress(0);
+    var reader = new FileReader();
+    reader.onerror = function() { setStatus('Could not read the file. Please try again.', 'err'); $('convertBtn').disabled = false; setProgress(null); };
+    reader.onload = function() { currentData = reader.result; openPdf(currentData, null); };
     reader.readAsArrayBuffer(currentFile);
   });
 
@@ -349,7 +424,8 @@
   });
 
   $('clearBtn').addEventListener('click', function() {
-    currentFile = null; resultBlob = null;
+    currentFile = null; resultBlob = null; currentData = null;
+    hidePwBox();
     $('fileList').innerHTML = ''; $('resultInfo').textContent = '';
     $('convertBtn').disabled = true; $('downloadBtn').style.display = 'none'; $('clearBtn').style.display = 'none';
     setStatus(''); setProgress(null);
