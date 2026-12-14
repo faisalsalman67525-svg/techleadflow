@@ -177,6 +177,35 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>When this converter works well — and when it will not</h2>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">A PDF usually contains no hidden table — only pieces of text placed at exact positions on the page. This converter groups pieces on the same horizontal line into a row and starts a new cell at each wide gap. A plain bank statement, price list or invoice table therefore converts cleanly, while a magazine-style page with sidebars and two columns can come out jumbled.</p>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Test first: try to select a number in the table with your mouse. If it highlights, the PDF contains real text. If the whole page selects as one picture, it is a scanned PDF — a photograph of paper with no text inside — and the converter will report that no selectable text was found. Scans need OCR software first; this page does not do OCR.</p>
+    <h3 style="margin:18px 0 6px;">Choosing the layout</h3>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Leave the default, "One combined sheet for the whole PDF", when one table continues over several pages — a blank row marks where each page ended. Choose "One sheet per PDF page" when each page is a separate document, such as one invoice per page. The status line reports how many rows were extracted, a quick sanity check.</p>
+    <h3 style="margin:18px 0 6px;">Real jobs people use it for</h3>
+    <ul class="tips">
+      <li><strong>Freelance bookkeeping:</strong> a client sends a PDF bank or supplier statement; converting it gives you rows you can total, filter by date and paste into your own workbook instead of typing 200 lines by hand.</li>
+      <li><strong>Price comparisons:</strong> a wholesaler's PDF price list becomes a sheet where you can sort by price, add your margin column and delete products you do not sell.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Cleaning up the spreadsheet afterwards</h2>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Expect a few minutes of tidying — that is normal. Check these before trusting any totals:</p>
+    <ul class="tips">
+      <li><strong>Numbers stored as text:</strong> amounts with commas, currency symbols or brackets, like (1,250.00), may arrive as text that SUM ignores. Use Data &gt; Text to Columns on the column, then re-check the total against the PDF.</li>
+      <li><strong>Merged and wrapped cells:</strong> a heading that spanned three columns lands in one cell, and a wrapped product name may become two rows. Fix both before sorting, or the sort will scatter them.</li>
+      <li><strong>Dates:</strong> 03/04/2026 can be read as 3 April or March 4 depending on your Excel locale. Check a date you know, and if the day and month are swapped, fix the column format before doing any date maths.</li>
+      <li><strong>Repeated headers and footers:</strong> page numbers, company names and column headings repeat on every page of the PDF, so they repeat in the sheet too. Delete those rows, or filter them out, before using formulas.</li>
+    </ul>
+    <div class="note"><strong>Common mistake:</strong> converting a scanned statement and assuming the tool is broken when it returns nothing. If you cannot highlight the numbers, you need OCR first.</div>
+  </div>
+</section>
+
 <section class="faq">
   <div class="wrap">
     <h2>Frequently asked questions</h2>
@@ -186,6 +215,13 @@
     <p>PDFs store text as positioned fragments, not as a real table. This tool rebuilds rows from the text positions, which works well for simple tables but can misplace cells in complex or multi-column layouts. Very wide tables may also need column widths adjusted in Excel.</p>
     <h3>Can it convert a scanned PDF?</h3>
     <p>No. A scanned PDF is a photo of a page with no selectable text, so there is nothing to extract. Scanned PDFs need OCR (optical character recognition) first — this tool does not include OCR.</p>
+
+    <h3>What if the PDF is password-protected?</h3>
+    <p>If the file asks for a password, a password box appears on this page. Type the password and press "Unlock PDF"; it is used only to open the file in your browser. A wrong password simply asks you to try again — the conversion does not start until the file opens.</p>
+    <h3>Will formulas, colours and formatting carry over?</h3>
+    <p>No. The spreadsheet contains the text and numbers arranged in rows and cells, without the PDF's fonts, colours, borders or any formulas. Totals printed in the PDF arrive as plain values, so add your own SUM formulas if you want the sheet to recalculate.</p>
+    <h3>One table is split across two columns on the page. What happens?</h3>
+    <p>Rows are rebuilt across the full page width, so side-by-side tables can merge into the same rows and need manual rearrangement afterwards.</p>
   </div>
 </section>
 
@@ -198,6 +234,7 @@
       <a href="/split-pdf.html">Split PDF</a>
       <a href="/pdf-to-jpg.html">PDF to JPG</a>
       <a href="/extract-text-pdf.html">Extract Text from PDF</a>
+      <a href="/guides/how-to-convert-pdf-to-excel.html">Guide: Convert PDF to Excel</a>
     </p>
     <p class="sub" style="margin-top:10px;">Every tool on this page runs fully in your browser. Your files are never uploaded to a server.</p>
   </div>

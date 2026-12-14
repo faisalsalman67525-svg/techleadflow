@@ -170,6 +170,31 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>Which splitting option do you need?</h2>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">After you choose a file, the page shows its page count and offers three ways to take pages out. They suit different jobs, and picking the right one saves re-doing the work:</p>
+    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px">
+    <tr><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Option</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">You get</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Good for</th></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px">Page range</td><td style="border:1px solid var(--line);padding:8px 10px">One new PDF with the pages you listed</td><td style="border:1px solid var(--line);padding:8px 10px">Sending pages 4–6 of a report to a client without the rest</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px">One single page</td><td style="border:1px solid var(--line);padding:8px 10px">One new PDF with just that page</td><td style="border:1px solid var(--line);padding:8px 10px">Pulling out a signed page, certificate or invoice</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px">Every page as its own file</td><td style="border:1px solid var(--line);padding:8px 10px">Separate one-page PDFs, downloaded one after another</td><td style="border:1px solid var(--line);padding:8px 10px">Filing each scanned receipt or form separately</td></tr>
+    </table>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">A common office example: a 40-page supplier catalogue arrives, but a customer only asked about the products on pages 12 to 15. Extracting that range gives a small, relevant file instead of a heavy attachment they must search through. The opposite case is a bundle of scanned receipts in one PDF, where "every page" turns it into individual files you can name and file by date.</p>
+    <h3 style="margin:18px 0 6px;">Writing a page range</h3>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Pages are numbered from 1, in the order they appear in the file — which may not match the numbers printed at the bottom of the pages if the document has a cover. Use a dash for a run of pages and commas to combine parts: 1-3, 5, 7-9 gives you pages 1, 2, 3, 5, 7, 8 and 9 in one PDF. Spaces are fine. Pages appear in the order you type them, so 5, 1-2 puts page 5 first — occasionally useful, usually a typo worth double-checking. If you list the same page twice it is included only once. A range written backwards, like 9-7, or a page number beyond the end of the document, is rejected with a message showing the valid range, and nothing is downloaded until you fix it.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>File sizes, names and large scans</h2>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Splitting copies pages without compressing them, so the size of the result depends on what is on the pages you kept. Extracting 3 typed pages from a 50-page report produces a tiny file; extracting 3 photographed pages from a scan can still produce several megabytes. If an extracted file is too large to email, the pages themselves are heavy — splitting further or re-scanning at a lower quality are the honest fixes, because this tool does not shrink pages.</p>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Downloaded names tell you where they came from: a range is saved as your-file-split.pdf, a single page as your-file-page-7.pdf, and the every-page option produces your-file-page-1.pdf, your-file-page-2.pdf and so on. Rename them before sending if the original name means nothing to the recipient — "Ahmed-invoice-march.pdf" beats "scan0042-page-3.pdf". With the every-page option on a long document, expect a stream of downloads; if some are missing, your browser blocked the extra downloads, so allow multiple downloads for this site and run it again.</p>
+    <div class="note"><strong>Check the printed page numbers:</strong> if page 1 of the file is a cover sheet, the page printed "1" inside is file page 2. Open the PDF, note the position of the page you want in the viewer's page box, and use that number here.</div>
+  </div>
+</section>
+
 <section class="faq">
   <div class="wrap">
     <h2>Frequently asked questions</h2>
@@ -179,6 +204,13 @@
     <p>No. Your original PDF is untouched — the tool builds a brand-new PDF from copies of the pages you chose.</p>
     <h3>Why did my browser block the downloads?</h3>
     <p>When you split every page into its own file, the tool downloads many files at once. Browsers treat that as multiple downloads and may ask for permission first — click "Allow" and the files will download.</p>
+
+    <h3>Can I split a password-protected PDF?</h3>
+    <p>No. A locked file cannot be opened here and will be reported as damaged or password-protected. Save an unlocked copy from your PDF reader first, then split that copy.</p>
+    <h3>Will the extracted pages look exactly like the original?</h3>
+    <p>Yes. Pages are copied as they are, keeping their size, orientation, text and images. Bookmarks and fillable form fields from the original are not carried into the new file.</p>
+    <h3>Can I remove pages instead of extracting them?</h3>
+    <p>Yes, by extracting everything except the pages you want to drop. To remove page 4 from a 10-page file, extract the range 1-3, 5-10 and use that as your cleaned-up copy.</p>
   </div>
 </section>
 
@@ -191,6 +223,7 @@
       <a href="/split-pdf.html">Split PDF</a>
       <a href="/pdf-to-jpg.html">PDF to JPG</a>
       <a href="/extract-text-pdf.html">Extract Text from PDF</a>
+      <a href="/guides/how-to-merge-pdf-files.html">Guide: Merge PDF Files</a>
     </p>
     <p class="sub" style="margin-top:10px;">Every tool on this page runs fully in your browser. Your files are never uploaded to a server.</p>
   </div>

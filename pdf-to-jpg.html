@@ -162,6 +162,35 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>Standard or High quality? Understanding DPI</h2>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">A PDF page has a physical size but no fixed number of pixels, so converting it to JPG means choosing how finely to render it. That fineness is measured in DPI, dots per inch: higher DPI means more pixels describing the same page, sharper small text, and a larger file. This tool offers two settings — Standard, about 150 DPI, and High, about 300 DPI. The table shows what those settings mean in pixels for the two common page sizes, with 72 DPI included because that is the screen-resolution baseline many people compare against:</p>
+    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px">
+    <tr><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Resolution</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">US Letter page (8.5 × 11 in)</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">A4 page (8.27 × 11.69 in)</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Suitable for</th></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px">72 DPI</td><td style="border:1px solid var(--line);padding:8px 10px">612 × 792 px</td><td style="border:1px solid var(--line);padding:8px 10px">595 × 842 px</td><td style="border:1px solid var(--line);padding:8px 10px">Quick screen preview; text looks soft when zoomed</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px">About 150 DPI (Standard)</td><td style="border:1px solid var(--line);padding:8px 10px">1,275 × 1,650 px</td><td style="border:1px solid var(--line);padding:8px 10px">1,240 × 1,754 px</td><td style="border:1px solid var(--line);padding:8px 10px">Sharing in chat, email, slides and listings</td></tr>
+    <tr><td style="border:1px solid var(--line);padding:8px 10px">About 300 DPI (High)</td><td style="border:1px solid var(--line);padding:8px 10px">2,550 × 3,300 px</td><td style="border:1px solid var(--line);padding:8px 10px">2,480 × 3,508 px</td><td style="border:1px solid var(--line);padding:8px 10px">Printing, cropping a small area, archiving</td></tr>
+    </table>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Exact pixel counts vary slightly with the page's true dimensions — many PDFs are not precisely A4 or Letter — so check the downloaded image's properties if a website demands an exact size. As a rule, choose Standard when the image will be viewed on a screen and High when it will be printed or cropped. Rendering a 30-page document at High just to send it in a chat wastes storage and your recipient's data; the thumbnails on this page show each page's file size before you download, so you can judge the cost first.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What page images are good for</h2>
+    <ul class="tips">
+      <li><strong>Slides and documents:</strong> drop a chart page, certificate or signed letter into a presentation as a picture, exactly as it looked in the PDF.</li>
+      <li><strong>Listings and social posts:</strong> marketplaces and social apps accept JPG but often reject PDF, so a flyer or menu page becomes postable. Standard quality is plenty and uploads faster.</li>
+      <li><strong>Sharing one page in chat:</strong> sending page 3 as an image means the other person sees it instantly, without opening a PDF reader or scrolling to the right page.</li>
+      <li><strong>Printing a single page:</strong> High quality keeps small print and fine lines crisp on paper.</li>
+    </ul>
+    <h3 style="margin:18px 0 6px;">JPG limits worth knowing</h3>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">JPG was built for photographs. It has no transparency, so pages are rendered on a white background, and its compression can leave faint smudges around sharp black text on white — most visible at Standard quality on dense pages. If a page is mostly text and the smudging bothers you, High quality reduces it, but a format like PNG would suit line art better; this tool produces JPG only. Remember too that the words become part of the picture: they cannot be selected, searched or edited afterwards, and converting the JPG back will not restore the original text. Keep your PDF as the master copy.</p>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Downloads are named after your file, for example report-page-1.jpg, report-page-2.jpg. "Download all pages" sends them one after another; if your browser asks about multiple downloads, allow them, or download the pages individually from their thumbnails. For a long PDF where you only need two pages, splitting those pages out first with the <a href="/split-pdf.html">Split PDF</a> tool avoids rendering the whole document.</p>
+  </div>
+</section>
+
 <section class="faq">
   <div class="wrap">
     <h2>Frequently asked questions</h2>
@@ -171,6 +200,13 @@
     <p>Not with this tool — it downloads each page as its own JPG file. You can select the downloaded images and compress them into a ZIP on your own computer if you need one file.</p>
     <h3>Why are the JPG files large at High quality?</h3>
     <p>High quality renders each page at about 300 DPI, which makes sharp print images but bigger files. Use Standard quality if you only need to share the pages online.</p>
+
+    <h3>Can I convert a password-protected PDF?</h3>
+    <p>No. A locked file will be refused with a message asking you to remove the password first. Save an unlocked copy from your PDF reader, then convert that copy.</p>
+    <h3>Why does the text look slightly fuzzy?</h3>
+    <p>That is JPG compression around sharp edges, and it is more noticeable at Standard quality. Re-convert at High quality for crisper text, accepting the larger file size shown under each thumbnail.</p>
+    <h3>Can I convert only one page?</h3>
+    <p>The tool renders every page, but you only have to download the page you need from its thumbnail. For a very long PDF, extracting the page first with the Split PDF tool is faster.</p>
   </div>
 </section>
 

@@ -162,6 +162,35 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>What "extracting text" actually does</h2>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">Many PDFs already contain their words as real, selectable text — anything exported from Word, Excel, a browser or accounting software usually does. This tool reads that built-in text page by page, rebuilds the lines in reading order, and shows the result in a box with a marker such as --- Page 3 --- between pages, plus a character count so you can judge how much came out. From there you can copy everything to the clipboard or download it as a .txt file named after your PDF.</p>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">The catch is the other kind of PDF: a scan or phone photo of paper, where each page is one big picture and there are no words stored inside at all. Extraction from such a file returns empty page markers and a message saying no selectable text was found. That is not a failure you can fix with settings here — reading words out of a picture needs OCR software, which this tool does not include. A quick check before you start: open the PDF and try to highlight one sentence. If it highlights, extraction will work; if the whole page selects as an image, it will not.</p>
+    <h3 style="margin:18px 0 6px;">Jobs this is genuinely handy for</h3>
+    <ul class="tips">
+      <li><strong>Quotes and citations:</strong> pull an exact paragraph from a report into your own document instead of retyping it and introducing errors.</li>
+      <li><strong>Data entry:</strong> extract names, addresses or reference numbers from a PDF list, then paste them into a spreadsheet or form. For a proper table with columns, the <a href="/pdf-to-excel.html">PDF to Excel</a> tool keeps the structure better.</li>
+      <li><strong>Translation prep:</strong> plain text pastes cleanly into translation tools, without the line breaks and layout boxes a PDF viewer adds when you copy by hand.</li>
+      <li><strong>Searching and counting:</strong> once text is in a .txt file you can search the whole document at once, count words, or feed it to other software.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Cleaning up extracted text</h2>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--grey);margin-bottom:12px">A PDF stores where words sit, not how paragraphs flow, so expect small repairs. Lines are rebuilt from the vertical position of the text, which works well for ordinary single-column documents. Multi-column pages, such as newsletters or academic papers, may interleave: a line from the left column followed by a line from the right. Tables come out as lines of separated words rather than neat columns. Headers, footers and page numbers repeat on every page and are extracted along with the body text.</p>
+    <ul class="tips">
+      <li><strong>Join broken lines:</strong> a sentence that wrapped in the PDF may arrive as several short lines. In Word, Find and Replace can swap paragraph marks for spaces — but do it on a copy, and restore real paragraph breaks afterwards.</li>
+      <li><strong>Fix hyphenated words:</strong> words split across lines, like "informa- tion", need the hyphen and space removed before the text reads properly or translates well.</li>
+      <li><strong>Delete repeated furniture:</strong> search for the document title or page footer that appears on every page and remove all copies in one go.</li>
+      <li><strong>Watch special characters:</strong> ligatures such as "fi", bullet points and currency symbols occasionally extract as odd characters. A quick visual scan of the first page tells you whether the rest is trustworthy.</li>
+    </ul>
+    <div class="note"><strong>Empty result?</strong> First confirm the PDF has selectable text by highlighting a sentence in your reader. If it does and extraction still returns little, the text may be stored as outlined shapes rather than characters — common in design files — and only OCR or the original source document will help.</div>
+  </div>
+</section>
+
 <section class="faq">
   <div class="wrap">
     <h2>Frequently asked questions</h2>
@@ -171,6 +200,13 @@
     <p>Most likely the PDF is a scanned image — a photo of pages with no selectable text inside. This tool cannot read text from images; scanned PDFs need OCR (optical character recognition) first.</p>
     <h3>Can I extract text from only one page?</h3>
     <p>This tool extracts the whole document at once, with a page marker between pages. Copy the part you need from the text box, or use the <a href="/split-pdf.html">Split PDF</a> tool first to make a one-page PDF, then extract from that.</p>
+
+    <h3>Can I extract text from a password-protected PDF?</h3>
+    <p>No. A locked file will be refused with a message asking you to remove the password first. Save an unlocked copy from your PDF reader, then extract from that copy.</p>
+    <h3>Does the .txt file keep bold, headings and layout?</h3>
+    <p>No. Plain text carries words and line breaks only — no fonts, bold, colours, images or columns. That simplicity is the point: it pastes cleanly anywhere, but you must re-apply formatting yourself.</p>
+    <h3>Why are the columns mixed together?</h3>
+    <p>Lines are rebuilt by their position on the page, reading across the full width. On a two-column page that can alternate between columns. Single-column documents extract in natural order; for columns, expect to separate the text manually.</p>
   </div>
 </section>
 
