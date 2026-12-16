@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#7a1f2b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="description" content="Free Google ranking checker and position tracker. Check where your site ranks for a keyword, track positions over time, and preview your Google search result. No sign-up, no API key — your data stays in your browser.">
+<meta name="description" content="Free Google ranking checker: check your keyword position on Google, track it over time with a chart, and preview your search result. No sign-up, no API key.">
 <style>
   :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -96,7 +96,7 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"Free Google Ranking Checker","url":"https://techleadflow.net/google-ranking-checker.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this tool fetch live Google rankings automatically?","acceptedAnswer":{"@type":"Answer","text":"No. There is no free, reliable Google search API, and scraping Google breaks its terms of service. This tool opens a real Google search in a new tab so you can see your true position yourself, then lets you save that position and track it over time in your browser."}},{"@type":"Question","name":"Where is my ranking data stored?","acceptedAnswer":{"@type":"Answer","text":"Only in your own browser, using localStorage. Nothing is sent to a server, no account is needed, and clearing your browser data removes it. You can export your history as a CSV file any time."}},{"@type":"Question","name":"Why do Google rankings change from day to day?","acceptedAnswer":{"@type":"Answer","text":"Google personalises results by location, device and search history, and it updates its index constantly. A position can move a few places without you changing anything. That is why tracking the same keyword over weeks matters more than one single check."}},{"@type":"Question","name":"What is a good position on Google?","acceptedAnswer":{"@type":"Answer","text":"Positions 1 to 3 on the first page get most of the clicks. Anything on page one (positions 1 to 10) is a good start; positions 11 to 30 usually mean the page is close and may climb with better content and internal links."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool fetch live Google rankings automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no free, reliable Google search API, and scraping Google breaks its terms of service. This tool opens a real Google search in a new tab so you can see your true position yourself, then lets you save that position and track it over time in your browser."}}, {"@type": "Question", "name": "Where is my ranking data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your own browser, using localStorage. Nothing is sent to a server, no account is needed, and clearing your browser data removes it. You can export your history as a CSV file any time."}}, {"@type": "Question", "name": "Why do Google rankings change from day to day?", "acceptedAnswer": {"@type": "Answer", "text": "Google personalises results by location, device and search history, and it updates its index constantly. A position can move a few places without you changing anything. That is why tracking the same keyword over weeks matters more than one single check."}}, {"@type": "Question", "name": "What is a good position on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Positions 1 to 3 on the first page get most of the clicks. Anything on page one (positions 1 to 10) is a good start; positions 11 to 30 usually mean the page is close and may climb with better content and internal links."}}, {"@type": "Question", "name": "How do I check my Google ranking for free?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your keyword and domain in step 1 and press Search on Google. Find your page in the results and count its position, ignoring sponsored listings. Save the position in step 2 and repeat weekly to build a history. It costs nothing and needs no account."}}, {"@type": "Question", "name": "What is a keyword rank checker?", "acceptedAnswer": {"@type": "Answer", "text": "A keyword rank checker (also called a position checker or ranking tool) reports where a page appears in Google's results for a specific search phrase. Paid tools automate this with their own data; this free checker opens the real Google search so you see the actual result, then helps you record and chart it."}}, {"@type": "Question", "name": "Why can't I find my site in the results at all?", "acceptedAnswer": {"@type": "Answer", "text": "Either the page is not indexed yet or it ranks below position 100 for that phrase. Use the site: button in step 1: if your page appears there, it is indexed and simply ranks low; if it does not appear, check Google Search Console for indexing problems before worrying about position."}}, {"@type": "Question", "name": "How often should I check my rankings?", "acceptedAnswer": {"@type": "Answer", "text": "Weekly or every two weeks is enough for most small sites. Positions wobble daily, so daily checking mostly measures noise. Judge the trend over a month, and check sooner only after a big change to the page."}}]}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
 </head>
@@ -277,6 +277,38 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>What affects your Google position?</h2>
+    <p class="sub">Google weighs hundreds of signals, but for a small site these are the ones that move a page most:</p>
+    <ul class="tips">
+      <li><strong>Relevance:</strong> does your page actually answer what the searcher typed? A page about epoxy calculators will not rank for "resin calculator" just because both involve resin — match the page to one clear topic and one main keyword.</li>
+      <li><strong>Content quality and depth:</strong> original, complete answers beat thin pages. If competing pages explain more, show examples, or include a working tool, they usually sit above a short page on the same topic.</li>
+      <li><strong>Links:</strong> internal links from your own related pages tell Google which pages matter; links from other relevant websites are still one of the strongest signals, which is why new sites climb slowly.</li>
+      <li><strong>Page experience:</strong> fast loading, readable text on a phone, and no intrusive pop-ups. Most searches happen on mobile, so test your page there first.</li>
+      <li><strong>Freshness and accuracy:</strong> outdated facts, broken links and stale prices drag a page down over time. Review important pages every few months.</li>
+      <li><strong>Competition:</strong> position is relative. For a phrase like "google rank checker", big SEO companies compete for the same spots, so a small site reaching page two or three is normal progress, not failure.</li>
+    </ul>
+    <p class="sub">None of these work overnight. The realistic pattern for a new page is: indexed within days or weeks, first impressions at a low position, then a slow climb as content improves and links accumulate. Tracking weekly with the tool above shows whether that climb is actually happening.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Ranking checker vs Google Search Console</h2>
+    <p class="sub">Both tell you about positions, but they answer different questions. This free checker shows what a searcher sees right now for one keyword, and lets you save a simple history. <strong>Google Search Console</strong> (free, from Google) shows your site's real data: every query your pages appeared for, impressions, clicks, and average position over 28 days or more.</p>
+    <p class="sub">Use them together: Search Console tells you which keywords already bring impressions — those are the ones worth tracking here — and which pages sit just below page one, where a better title or extra internal links can pay off fastest. If a page gets impressions but no clicks, its position or its title and description need work; use the preview tool in step 3 to fix the wording before you change the page.</p>
+    <p class="sub">One caution: Search Console average position mixes all locations and devices, so it rarely matches the single position you count manually. Neither number is "wrong" — they measure different things. Judge progress by the trend in both, not by one day's figure.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Checking a competitor's position</h2>
+    <p class="sub">The same method works for any site, not just your own. Enter the keyword, open the Google search, and note which domains hold positions 1–10 and what their pages offer: a tool, a long guide, a video, a price table? That tells you what Google currently rewards for that phrase and what your page must match or beat. Save competitor positions in step 2 with their domain — the tracker accepts any domain — and you can see whether the whole first page is stable or shifting.</p>
+  </div>
+</section>
+
 <section class="alt faq">
   <div class="wrap">
     <h2>Frequently asked questions</h2>
@@ -288,13 +320,28 @@
     <p>Google personalises results by location, device and search history, and it updates its index constantly. A position can move a few places without you changing anything. That is why tracking the same keyword over weeks matters more than one single check.</p>
     <h3>What is a good position on Google?</h3>
     <p>Positions 1 to 3 on the first page get most of the clicks. Anything on page one (positions 1 to 10) is a good start; positions 11 to 30 usually mean the page is close and may climb with better content and internal links.</p>
+    <h3>How do I check my Google ranking for free?</h3>
+    <p>Enter your keyword and domain in step 1 and press "Search on Google". Find your page in the results and count its position, ignoring sponsored listings. Save the position in step 2 and repeat weekly to build a history. It costs nothing and needs no account.</p>
+    <h3>What is a keyword rank checker?</h3>
+    <p>A keyword rank checker (also called a position checker or ranking tool) reports where a page appears in Google's results for a specific search phrase. Paid tools automate this with their own data; this free checker opens the real Google search so you see the actual result, then helps you record and chart it.</p>
+    <h3>Why can't I find my site in the results at all?</h3>
+    <p>Either the page is not indexed yet or it ranks below position 100 for that phrase. Use the "site:" button in step 1: if your page appears there, it is indexed and simply ranks low; if it does not appear, check Google Search Console for indexing problems before worrying about position.</p>
+    <h3>How often should I check my rankings?</h3>
+    <p>Weekly or every two weeks is enough for most small sites. Positions wobble daily, so daily checking mostly measures noise. Judge the trend over a month, and check sooner only after a big change to the page.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Related guide</h2>
-    <p>New to tracking positions? Read <a href="/guides/how-to-check-google-rankings.html">How to Check Your Google Rankings</a> for how location, device and personalisation change what you see, what to track, and how often checking actually helps.</p>
+    <h2>Related tools and guides</h2>
+    <p class="sub">More free tools from TechLeadFlow — all run in your browser, no sign-up:</p>
+    <ul class="tips">
+      <li><a href="/guides/how-to-check-google-rankings.html">How to Check Your Google Rankings</a> — the full guide behind this tool.</li>
+      <li><a href="/time-converter.html">EST to PKT Time Converter</a> — convert US Eastern time to Pakistan time.</li>
+      <li><a href="/pdf-to-excel.html">PDF to Excel Converter</a> and <a href="/guides/how-to-convert-pdf-to-excel.html">how to convert PDF to Excel</a>.</li>
+      <li><a href="/merge-pdf.html">Merge PDF</a> and <a href="/split-pdf.html">Split PDF</a> — combine or separate PDF pages free.</li>
+      <li><a href="/epoxy-calculator.html">Epoxy Calculator</a>, <a href="/resin-calculator.html">Resin Calculator</a>, <a href="/candle-wax-calculator.html">Candle Wax Calculator</a> and <a href="/board-foot-calculator.html">Board Foot Calculator</a>.</li>
+    </ul>
   </div>
 </section>
 
