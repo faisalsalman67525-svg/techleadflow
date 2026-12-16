@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><script>/* TechLeadFlow local save shim: no Playgama SDK/ads on own site */
+window.bridge={initialize:async()=>{},setGameLoadingProgress:()=>{},
+EVENT_NAME:{AUDIO_STATE_CHANGED:"audio",PAUSE_STATE_CHANGED:"pause",REWARDED_STATE_CHANGED:"rewarded"},
+platform:{language:"en",isAudioEnabled:true,on:()=>{},sendMessage:()=>{}},
+device:{type:matchMedia("(pointer:coarse)").matches?"mobile":"desktop"},
+advertisement:{isInterstitialSupported:false,isRewardedSupported:false,on:()=>{},showInterstitial:()=>{},showRewarded:()=>{}},
+storage:{get:async ks=>ks.map(k=>{try{return localStorage.getItem("tlf_"+k)}catch(e){return null}}),
+set:async(ks,vs)=>{ks.forEach((k,i)=>{try{localStorage.setItem("tlf_"+k,String(vs[i]))}catch(e){}})}}};
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Harbor Merge — Free Online Game | TechLeadFlow</title><meta name="description" content="Play Harbor Merge free in your browser. No download, works on phone and desktop."><meta name="robots" content="noindex,follow"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-family:system-ui,Arial;background:linear-gradient(#123a5c,#0e6a7a 60%,#0a8a7d);color:#fff;min-height:100vh;overflow-x:hidden}
+#app{max-width:520px;margin:auto;padding:10px;text-align:center}
+h1{margin:2px 0;font-size:27px}.sub{opacity:.88;font-size:13px;margin-bottom:7px}
+#hud{display:flex;justify-content:space-between;gap:5px;font-weight:700;font-size:13px;flex-wrap:wrap}
+.pill{background:#ffffff22;border-radius:999px;padding:5px 9px}
+#order{background:#fff3d6;color:#5b3a12;border-radius:14px;padding:8px;margin:8px 0;font-weight:800;box-shadow:0 5px 14px #0006}
+#order .big{font-size:24px}
+#bar{height:11px;background:#ffffff2b;border-radius:99px;overflow:hidden;margin:6px 0}#fill{height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff8c42);transition:width .25s}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;background:#06283d66;padding:9px;border-radius:18px;box-shadow:inset 0 0 0 2px #ffffff22}
+.cell{aspect-ratio:1;border:0;border-radius:14px;background:#ffffff1d;font-size:clamp(28px,9vw,44px);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .1s,background .15s;color:#fff}
+.cell:active{transform:scale(.94)}.cell.sel{background:#ffd23f;box-shadow:0 0 0 3px #fff,0 8px 18px #0007;transform:scale(1.06)}
+.cell.hint{background:#7bf1a8aa}.cell.cursor{box-shadow:0 0 0 3px #7bf1a8}
+.cell small{position:absolute;right:5px;bottom:3px;font-size:11px;font-weight:900;background:#0007;border-radius:99px;padding:1px 5px}
+.cell.pop{animation:pop .32s}@keyframes pop{40%{transform:scale(1.22) rotate(-3deg)}}
+#msg{min-height:28px;font-size:18px;font-weight:900;color:#ffd23f;text-shadow:0 2px 4px #0009;margin-top:7px}
+.btn{background:#ffd23f;color:#17324a;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:900;cursor:pointer;margin:4px;box-shadow:0 6px 14px #0006}
+.btn.alt{background:#ffffff2b;color:#fff}.btn:disabled{opacity:.45}
+#chain{font-size:15px;background:#ffffff18;border-radius:12px;padding:7px;margin-top:7px;line-height:1.5}
+#overlay{position:fixed;inset:0;background:#06283dcc;display:none;align-items:center;justify-content:center;z-index:5}
+.card{background:#0d4668;border-radius:20px;padding:24px;max-width:410px;width:92%;text-align:center;box-shadow:0 18px 50px #000a}
+.stars{font-size:38px;letter-spacing:6px;color:#ffd23f}
+.confetti{position:fixed;width:9px;height:14px;top:-20px;z-index:6;animation:fall 1.5s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+</style></head><body><div id="app">
+<h1>⚓ Harbor Merge</h1><div class="sub">Merge bakery goods, fill harbor orders, earn coins!</div>
+<div id="hud"><div class="pill">⭐ <span id="score">0</span></div><div class="pill">Level <span id="level">1</span></div><div class="pill">🪙 <span id="coins">0</span></div><div class="pill">👣 Moves <span id="moves">30</span></div></div>
+<div id="order"></div><div id="bar"><div id="fill"></div></div>
+<div id="board"></div><div id="msg"></div>
+<div><button class="btn" id="spawnBtn">➕ New Item</button><button class="btn alt" id="hintBtn">💡 Hint</button><button class="btn alt" id="soundBtn">🔊 Sound</button></div>
+<div id="chain"></div><div class="sub" id="best"></div></div>
+<div id="overlay"><div class="card" id="card"></div></div>
+<script>
+"use strict";
+const ITEMS=[{e:"🌾",n:"Wheat"},{e:"🥚",n:"Egg"},{e:"🧈",n:"Butter"},{e:"🍞",n:"Bread"},{e:"🥐",n:"Croissant"},{e:"🥧",n:"Pie"},{e:"🎂",n:"Cake"},{e:"👑",n:"Royal Cake"}];
+const N=5;let board=Array(N*N).fill(-1),sel=-1,cursor=12,level=1,score=0,coins=0,moves=30,orderTier=3,orderNeed=2,orderDone=0,playing=false,sound=true,reviveUsed=false;
+let bridgeReady=false,platformPaused=false,platformAudio=true,bestToday=0,bestAll=0,bestDate="";
+const $=id=>document.getElementById(id);let AC=null;
+function beep(f,d=.09,type="sine",g=.12){if(!sound||!platformAudio||platformPaused)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,AC.currentTime);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function maxTier(){return Math.min(ITEMS.length-1,3+level)} // unlocks rise with level
+function isTouch(){try{return bridgeReady&&window.bridge&&bridge.device&&bridge.device.type?bridge.device.type!=="desktop":matchMedia("(pointer:coarse)").matches}catch(e){return false}}
+function showBest(){$("best").textContent=`🏆 Today's best: ${bestToday} • All-time best: ${bestAll}`+(isTouch()?"":" • Arrows + Enter, Space = new item")}
+function updateBest(){if(bestDate!==todayKey()){bestDate=todayKey();bestToday=0}bestToday=Math.max(bestToday,score);bestAll=Math.max(bestAll,score);showBest()}
+function persist(){updateBest();if(bridgeReady&&window.bridge&&bridge.storage){try{bridge.storage.set(["hm_best","hm_best_day","hm_best_date","hm_sound","hm_coins"],[String(bestAll),String(bestToday),bestDate,sound?"1":"0",String(coins)]).catch(()=>{})}catch(e){}}}
+function sendMsg(m,p){if(bridgeReady&&window.bridge&&bridge.platform){try{bridge.platform.sendMessage(m,p)}catch(e){}}}
+function showInterstitial(p){if(bridgeReady&&window.bridge&&bridge.advertisement&&bridge.advertisement.isInterstitialSupported){try{bridge.advertisement.showInterstitial(p)}catch(e){}}}
+function msg(t){$("msg").textContent=t}
+function hud(){$("score").textContent=score;$("level").textContent=level;$("coins").textContent=coins;$("moves").textContent=moves;
+ $("order").innerHTML=`🚢 Harbor order: deliver <span class="big">${ITEMS[orderTier].e}</span> ${ITEMS[orderTier].n} × ${orderNeed} &nbsp;(${orderDone}/${orderNeed})<br><small>Tap a matching item, then tap the order item again to deliver — or merge two equal items!</small>`;
+ $("fill").style.width=Math.min(100,orderDone/orderNeed*100)+"%";
+ $("chain").innerHTML=ITEMS.slice(0,maxTier()+1).map(i=>i.e).join(" ➜ ")+(maxTier()<ITEMS.length-1?` ➜ 🔒 Lv${maxTier()-2}`:"")}
+function render(popIdx=-1){const b=$("board");b.innerHTML="";board.forEach((t,i)=>{const c=document.createElement("button");c.className="cell"+(i===sel?" sel":"")+(i===cursor&&!isTouch()?" cursor":"")+(i===popIdx?" pop":"");
+ c.innerHTML=t>=0?ITEMS[t].e+`<small>${t+1}</small>`:"";c.setAttribute("aria-label",t>=0?ITEMS[t].n:"empty");c.onclick=()=>tap(i);b.appendChild(c)});hud()}
+function emptyCells(){return board.map((t,i)=>t<0?i:-1).filter(i=>i>=0)}
+function spawn(free){if(!playing||platformPaused)return false;const e=emptyCells();if(!e.length){msg("Board full! Merge something!");beep(160,.2,"sawtooth");checkEnd();return false}
+ if(!free){if(moves<=0){checkEnd();return false}moves--}
+ const i=e[Math.floor(Math.random()*e.length)];board[i]=Math.random()<.72?0:1;beep(440,.06);render(i);checkEnd();return true}
+function deliver(i){board[i]=-1;sel=-1;orderDone++;const reward=25+orderTier*15;coins+=reward;score+=reward*2;msg(`🚢 Delivered! +${reward} 🪙`);beep(784,.14,"triangle",.15);setTimeout(()=>beep(1046,.16,"triangle",.13),90);render(i);
+ if(orderDone>=orderNeed)levelUp();else checkEnd()}
+function tap(i){if(!playing||platformPaused)return;cursor=i;
+ if(sel<0){if(board[i]>=0){sel=i;beep(560,.05);render()}return}
+ if(i===sel){ // second tap on selected: deliver if it matches order
+   if(board[i]===orderTier){deliver(i)}else{sel=-1;msg("Merge two equal items, or deliver the order item!");render()}return}
+ if(board[i]===board[sel]&&board[i]>=0){ // merge
+   if(board[i]>=maxTier()){msg("🔒 Next tier unlocks at a higher level!");beep(200,.15,"square");sel=-1;render();return}
+   if(moves<=0){checkEnd();return}
+   moves--;const nt=board[i]+1;board[i]=nt;board[sel]=-1;sel=-1;const pts=(nt+1)*20;score+=pts;coins+=nt+1;
+   msg(nt===orderTier?`✨ ${ITEMS[nt].e} ${ITEMS[nt].n} ready — tap it twice to deliver!`:`✨ Merged into ${ITEMS[nt].e} ${ITEMS[nt].n}! +${pts}`);
+   beep(520+nt*90,.12,"triangle",.14);render(i);updateBest();checkEnd();return}
+ if(board[i]<0){board[i]=board[sel];board[sel]=-1;sel=i;beep(380,.05);render();return}
+ sel=i;beep(560,.05);render()}
+function hasMerge(){const c={};board.forEach(t=>{if(t>=0&&t<maxTier())c[t]=(c[t]||0)+1});return Object.values(c).some(v=>v>=2)}
+function hasOrder(){return board.includes(orderTier)}
+function checkEnd(){if(!playing)return;
+ if(moves<=0&&!hasOrder()){gameOver("👣 Out of moves!");return}
+ if(!emptyCells().length&&!hasMerge()&&!hasOrder())gameOver("🧩 Board stuck!")}
+function confetti(){for(let i=0;i<30;i++){const s=document.createElement("div");s.className="confetti";s.style.left=Math.random()*100+"vw";s.style.background=["#ffd23f","#ff8c42","#7bf1a8","#4cc9f0"][i%4];s.style.animationDelay=(Math.random()*.3)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2000)}}
+function levelUp(){playing=false;const bonus=moves*5;score+=bonus;coins+=20+level*5;persist();sendMsg("level_completed",{level:String(level)});showInterstitial("level_completed");confetti();beep(784,.2,"triangle",.15);setTimeout(()=>beep(1175,.22,"triangle",.14),140);
+ const stars=moves>=12?"★★★":moves>=6?"★★☆":"★☆☆";
+ const unlock=maxTier()+1<ITEMS.length?`🔓 Next unlock: ${ITEMS[maxTier()+1].e} ${ITEMS[maxTier()+1].n} at Level ${maxTier()-1}`:"👑 Every tier unlocked!";
+ showCard(`<div class="stars">${stars}</div><h2>Level ${level} complete!</h2><p>Order filled! Move bonus +${bonus}<br>Score <b>${score}</b> • 🪙 ${coins}<br>${unlock}</p><button class="btn" onclick="nextLevel()">Next Level ▶</button>`)}
+function nextLevel(){level++;startLevel()}
+function startLevel(){board=Array(N*N).fill(-1);sel=-1;orderDone=0;
+ orderTier=Math.min(maxTier(),2+Math.ceil(level/2));orderNeed=level>=4?3:2;moves=26+level*2;playing=true;
+ $("overlay").style.display="none";
+ for(let k=0;k<9;k++){const e=emptyCells();board[e[Math.floor(Math.random()*e.length)]]=Math.random()<.6?0:Math.random()<.8?1:2}
+ render();msg(`Fill the order: ${ITEMS[orderTier].e} × ${orderNeed}`);sendMsg("level_started",{level:String(level)})}
+function gameOver(title){playing=false;persist();sendMsg("level_failed",{level:String(level)});beep(196,.35,"triangle",.14);
+ const canRevive=!reviveUsed&&bridgeReady&&window.bridge&&bridge.advertisement&&bridge.advertisement.isRewardedSupported;
+ showCard(`<h2>${title}</h2><p>Score: <b>${score}</b> • 🪙 ${coins}<br>Reached level ${level}</p>`+(canRevive?`<button class="btn" onclick="watchRevive()">📺 Watch ad: +8 moves & clear space</button>`:"")+`<button class="btn" onclick="restart()">Play Again ▶</button>`);
+ showInterstitial("game_over")}
+let revivePending=false;
+function watchRevive(){if(!bridgeReady||reviveUsed)return;revivePending=true;try{bridge.advertisement.showRewarded("extra_moves")}catch(e){revivePending=false}}
+function grantRevive(){reviveUsed=true;revivePending=false;moves+=8;let cleared=0;
+ for(let t=0;t<=1&&cleared<3;t++)for(let i=0;i<board.length&&cleared<3;i++)if(board[i]===t){board[i]=-1;cleared++}
+ playing=true;$("overlay").style.display="none";render();msg("✨ +8 moves — keep merging!")}
+function restart(){score=0;level=1;reviveUsed=false;startLevel()}
+function showCard(html){$("card").innerHTML=html;$("overlay").style.display="flex"}
+function menu(){showCard(`<h2>⚓ Harbor Merge</h2><p>Tap an item, then tap an equal item to merge it into something better:<br>🌾+🌾➜🥚 &nbsp; 🥚+🥚➜🧈 &nbsp; 🧈+🧈➜🍞 …<br>Fill the 🚢 harbor order before moves run out.<br>Tap the order item twice to deliver it.</p><button class="btn" onclick="restart()">▶ Play</button>`)}
+$("spawnBtn").onclick=()=>spawn(false);
+$("hintBtn").onclick=()=>{if(!playing)return;const seen={};let pair=null;board.forEach((t,i)=>{if(t>=0&&t<maxTier()){if(seen[t]!==undefined)pair=[seen[t],i];seen[t]=i}});
+ if(hasOrder())msg(`💡 Tap ${ITEMS[orderTier].e} twice to deliver!`);
+ else if(pair){sel=pair[0];render();msg(`💡 Merge the two ${ITEMS[board[pair[0]]].e}!`)}
+ else msg("💡 Add a new item and build pairs!");beep(990,.08)};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 Sound":"🔇 Muted";persist()};
+document.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();if(playing)spawn(false);else restart();return}
+ const r=Math.floor(cursor/N),c=cursor%N;
+ if(e.key==="ArrowUp"||e.key==="w")cursor=Math.max(0,r-1)*N+c;
+ else if(e.key==="ArrowDown"||e.key==="s")cursor=Math.min(N-1,r+1)*N+c;
+ else if(e.key==="ArrowLeft"||e.key==="a")cursor=r*N+Math.max(0,c-1);
+ else if(e.key==="ArrowRight"||e.key==="d")cursor=r*N+Math.min(N-1,c+1);
+ else if(e.key==="Enter")tap(cursor);else return;
+ e.preventDefault();render()});
+document.addEventListener("contextmenu",e=>e.preventDefault());
+async function boot(){
+ try{
+  if(window.bridge&&bridge.initialize){
+   await Promise.race([bridge.initialize(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("bridge timeout")),4000))]);
+   bridgeReady=true;
+   const lang=(bridge.platform&&bridge.platform.language)||"en";document.documentElement.lang=lang;
+   platformAudio=!(bridge.platform&&bridge.platform.isAudioEnabled===false);
+   if(bridge.platform&&bridge.platform.on&&bridge.EVENT_NAME){
+    bridge.platform.on(bridge.EVENT_NAME.AUDIO_STATE_CHANGED,en=>{platformAudio=!!en});
+    bridge.platform.on(bridge.EVENT_NAME.PAUSE_STATE_CHANGED,p=>{platformPaused=!!p});
+   }
+   if(bridge.advertisement&&bridge.advertisement.on&&bridge.EVENT_NAME){
+    bridge.advertisement.on(bridge.EVENT_NAME.REWARDED_STATE_CHANGED,st=>{if(st==="rewarded"&&revivePending)grantRevive();else if((st==="closed"||st==="failed")&&revivePending)revivePending=false});
+   }
+   if(bridge.storage){const d=await bridge.storage.get(["hm_best","hm_best_day","hm_best_date","hm_sound","hm_coins"]).catch(()=>null);
+    if(d){bestAll=+d[0]||0;bestToday=+d[1]||0;bestDate=d[2]||"";coins=+d[4]||0;if(d[3]==="0"){sound=false;$("soundBtn").textContent="🔇 Muted"}if(bestDate!==todayKey()){bestDate=todayKey();bestToday=0}}}
+   if(bridge.setGameLoadingProgress)bridge.setGameLoadingProgress(100);
+  }
+ }catch(e){bridgeReady=false/* safe fallback: runs standalone locally */}
+ render();showBest();menu();sendMsg("game_ready");
+}
+boot();
+</script></body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head><script>/* TechLeadFlow local save shim: no Playgama SDK/ads on own site */
+window.bridge={initialize:async()=>{},setGameLoadingProgress:()=>{},
+EVENT_NAME:{AUDIO_STATE_CHANGED:"audio",PAUSE_STATE_CHANGED:"pause",REWARDED_STATE_CHANGED:"rewarded"},
+platform:{language:"en",isAudioEnabled:true,on:()=>{},sendMessage:()=>{}},
+device:{type:matchMedia("(pointer:coarse)").matches?"mobile":"desktop"},
+advertisement:{isInterstitialSupported:false,isRewardedSupported:false,on:()=>{},showInterstitial:()=>{},showRewarded:()=>{}},
+storage:{get:async ks=>ks.map(k=>{try{return localStorage.getItem("tlf_"+k)}catch(e){return null}}),
+set:async(ks,vs)=>{ks.forEach((k,i)=>{try{localStorage.setItem("tlf_"+k,String(vs[i]))}catch(e){}})}}};
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Harbor Word Quest — Free Online Game | TechLeadFlow</title><meta name="description" content="Play Harbor Word Quest free in your browser. No download, works on phone and desktop."><meta name="robots" content="noindex,follow"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#07304a;color:#fff;overflow:hidden}
+#app{max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative}
+header{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;background:#05263c}
+h1{font-size:18px;margin:0}.pill{background:#0b4a6e;border-radius:20px;padding:4px 10px;font-size:14px;white-space:nowrap}
+#hud{display:flex;gap:6px;padding:6px 10px;background:#06405f;flex-wrap:wrap;align-items:center}
+button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;background:#ffb703;color:#3a2400}
+button:active{transform:scale(.96)}#soundBtn{background:#0b4a6e;color:#fff}
+#stage{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:linear-gradient(#8fd3f4 0 30%,#2a9d8f 30% 48%,#14607e 48% 100%)}
+.sun{position:absolute;top:3%;right:6%;font-size:48px}.cloud{position:absolute;font-size:40px;opacity:.95}
+.boat{position:absolute;font-size:54px;bottom:8%;left:4%;animation:bob 2.6s ease-in-out infinite}
+.wave{position:absolute;font-size:26px;opacity:.8;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#cat{background:rgba(5,38,60,.85);border-radius:18px;padding:6px 16px;font-size:15px;font-weight:700;z-index:2}
+#clue{font-size:84px;line-height:1;z-index:2;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite}
+#word{display:flex;gap:6px;z-index:2;flex-wrap:wrap;justify-content:center}
+.tile{width:44px;height:54px;border-radius:10px;background:#fff;color:#07304a;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.tile.blank{background:#ffe9a8;color:#b8860b;border:3px dashed #ffb703}
+.tile.filled{background:#2ec4b6;color:#fff;animation:pop .4s}
+.tile.current{outline:4px solid #ff5d8f;outline-offset:2px}
+@keyframes pop{40%{transform:scale(1.25) rotate(-4deg)}}
+#choices{display:flex;gap:10px;z-index:2;flex-wrap:wrap;justify-content:center}
+.choice{width:62px;height:62px;border-radius:16px;font-size:30px;font-weight:900;background:#ffb703;color:#3a2400;box-shadow:0 5px 0 #b87e00}
+.choice:disabled{opacity:.35;box-shadow:none}
+.choice.wrong{background:#ff5566;color:#fff;animation:shake .3s}
+.choice.right{background:#2ec4b6;color:#fff}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#dots{display:flex;gap:6px;z-index:2}.dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dot.done{background:#2ec4b6}.dot.now{background:#ffb703;transform:scale(1.3)}
+#msg{min-height:22px;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);z-index:2;text-align:center}
+.spark{position:absolute;font-size:28px;pointer-events:none;animation:fadeUp .85s forwards;z-index:10}
+@keyframes fadeUp{to{transform:translateY(-52px);opacity:0}}
+.confetti{position:absolute;width:10px;height:14px;z-index:11;pointer-events:none;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(560deg);opacity:.2}}
+#overlay{position:absolute;inset:0;background:rgba(3,25,40,.85);display:none;align-items:center;justify-content:center;z-index:20;text-align:center;padding:20px}
+.card{background:#073a57;border-radius:18px;padding:24px;max-width:370px;width:100%}
+.card h2{margin:0 0 8px}.stars{font-size:42px;letter-spacing:6px}.card button{margin:6px 4px 0;font-size:16px}
+@media(max-width:400px){.tile{width:36px;height:46px;font-size:24px}.choice{width:54px;height:54px;font-size:26px}#clue{font-size:66px}}
+</style></head><body>
+<div id="app">
+<header><h1>🔤 Harbor Word Quest</h1><span class="pill">🪙 <span id="coins">0</span></span></header>
+<div id="hud">
+<span class="pill">Level <b id="level">1</b></span>
+<span class="pill">⏰ <b id="time">90</b>s</span>
+<span class="pill">⭐ <b id="score">0</b></span>
+<span class="pill">🔥 <b id="streak">0</b></span>
+<button id="hintBtn">💡 Hint (<span id="hints">3</span>)</button>
+<button id="soundBtn">🔊</button>
+</div>
+<div id="stage">
+<div class="sun">☀️</div>
+<div id="cat">🐾 Animals</div>
+<div id="clue">🐱</div>
+<div id="word"></div>
+<div id="choices"></div>
+<div id="dots"></div>
+<div id="msg"></div>
+<div id="overlay"><div class="card">
+<h2 id="ovTitle"></h2><div class="stars" id="ovStars"></div><p id="ovText"></p>
+<button id="ovMain">▶ Play</button><button id="ovReward" style="display:none;background:#2ec4b6;color:#003">🎬 +30s &amp; Hint</button>
+</div></div>
+</div>
+</div>
+<script>
+"use strict";
+// ---------- Playgama Bridge (safe fallback: game runs standalone) ----------
+let bridgeReady=false,platformPaused=false,platformAudio=true,rewardPending=false,rewardUsed=false;
+function sendMsg(m,p){if(bridgeReady&&window.bridge&&bridge.platform){try{bridge.platform.sendMessage(m,p)}catch(e){}}}
+function showInterstitial(p){if(bridgeReady&&window.bridge&&bridge.advertisement&&bridge.advertisement.isInterstitialSupported){try{bridge.advertisement.showInterstitial(p)}catch(e){}}}
+function rewardedSupported(){return bridgeReady&&window.bridge&&bridge.advertisement&&bridge.advertisement.isRewardedSupported}
+// ---------- Words (original list of common English words) ----------
+const CATS=[
+["🐾 Animals",[["CAT","🐱"],["DOG","🐶"],["FISH","🐟"],["BIRD","🐦"],["LION","🦁"],["TIGER","🐯"],["HORSE","🐴"],["MONKEY","🐵"],["RABBIT","🐰"],["TURTLE","🐢"],["DOLPHIN","🐬"],["ELEPHANT","🐘"],["PENGUIN","🐧"],["BUTTERFLY","🦋"],["FROG","🐸"],["BEAR","🐻"]]],
+["🍎 Food",[["APPLE","🍎"],["BANANA","🍌"],["PIZZA","🍕"],["BURGER","🍔"],["CHEESE","🧀"],["CARROT","🥕"],["ORANGE","🍊"],["GRAPE","🍇"],["LEMON","🍋"],["BREAD","🍞"],["CAKE","🎂"],["HONEY","🍯"],["MANGO","🥭"],["PEACH","🍑"],["COOKIE","🍪"],["SALAD","🥗"]]],
+["✈️ Travel",[["TRAIN","🚂"],["PLANE","✈️"],["HOTEL","🏨"],["MAP","🗺️"],["CAMERA","📷"],["TICKET","🎟️"],["BEACH","🏖️"],["ISLAND","🏝️"],["BRIDGE","🌉"],["CASTLE","🏰"],["BICYCLE","🚲"],["BUS","🚌"],["TENT","⛺"],["MOUNTAIN","⛰️"],["FOREST","🌲"],["DESERT","🏜️"]]],
+["⚓ Harbor",[["BOAT","⛵"],["SHIP","🚢"],["ANCHOR","⚓"],["COMPASS","🧭"],["TREASURE","💎"],["CAPTAIN","🧑‍✈️"],["WAVE","🌊"],["SHELL","🐚"],["CRAB","🦀"],["HARBOR","🌅"],["SAILOR","⛵"],["LIGHTHOUSE","🗼"],["ISLAND","🏝️"],["OCEAN","🌊"],["PEARL","🦪"],["ROPE","🪢"]]]
+];
+let level=1,score=0,coins=0,hints=3,timeLeft=90,timer=null,playing=false,sound=true;
+let queue=[],qi=0,cur=null,blanks=[],filled={},streak=0,mistakes=0,bestToday=0,bestAll=0,bestDate="";
+const $=id=>document.getElementById(id),stage=$("stage");
+const todayStr=()=>new Date().toISOString().slice(0,10);
+function persist(){if(score>bestAll)bestAll=score;if(bestDate!==todayStr()){bestDate=todayStr();bestToday=0}if(score>bestToday)bestToday=score;
+ if(bridgeReady&&window.bridge&&bridge.storage){try{bridge.storage.set(["hwq_best","hwq_best_day","hwq_best_date","hwq_sound","hwq_coins"],[String(bestAll),String(bestToday),bestDate,sound?"1":"0",String(coins)]).catch(()=>{})}catch(e){}}}
+// ---------- Sound ----------
+let AC=null;function beep(f,d,type){if(!sound||!platformAudio)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const sGood=()=>{beep(880,.12);setTimeout(()=>beep(1320,.16),90)},sBad=()=>beep(160,.22,"sawtooth"),sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22),i*130));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// ---------- Level build ----------
+function levelTime(){return Math.max(50,100-level*5)}
+function wordsPerLevel(){return Math.min(5+Math.floor((level-1)/2),8)}
+function missingCount(word){if(level>=4&&word.length>=6)return 2;if(level>=7&&word.length>=5)return 2;return 1}
+function buildQueue(){
+ const cat=CATS[(level-1)%CATS.length];
+ let pool=shuffle(cat[1].slice());
+ // prefer short words early, long words later
+ pool.sort((a,b)=>level<=2?a[0].length-b[0].length:b[0].length-a[0].length);
+ queue=pool.slice(0,wordsPerLevel()).map(w=>({word:w[0],icon:w[1],cat:cat[0]}));
+ qi=0;
+}
+function nextWord(){
+ if(qi>=queue.length)return levelComplete();
+ cur=queue[qi];filled={};
+ const idx=shuffle([...cur.word].map((_,i)=>i).filter(i=>i>0||cur.word.length<=3));
+ blanks=idx.slice(0,Math.min(missingCount(cur.word),cur.word.length-1)).sort((a,b)=>a-b);
+ renderWord();renderChoices();renderDots();
+ $("cat").textContent=cur.cat;$("clue").textContent=cur.icon;
+ $("msg").textContent="Complete the word!";
+}
+function currentBlank(){return blanks.find(b=>!(b in filled))}
+function renderWord(){
+ $("word").innerHTML=[...cur.word].map((ch,i)=>{
+  if(blanks.includes(i)){
+   if(i in filled)return `<div class="tile filled">${ch}</div>`;
+   return `<div class="tile blank${i===currentBlank()?" current":""}">?</div>`;
+  }
+  return `<div class="tile">${ch}</div>`;
+ }).join("");
+}
+function renderChoices(){
+ const need=cur.word[currentBlank()];
+ const letters=new Set([need]);
+ const alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+ while(letters.size<4){const L=alpha[Math.floor(Math.random()*26)];if(!cur.word.includes(L)||L===need)letters.add(L)}
+ $("choices").innerHTML="";
+ shuffle([...letters]).forEach(L=>{
+  const b=document.createElement("button");b.className="choice";b.textContent=L;b.dataset.letter=L;
+  b.onclick=()=>pick(L,b);$("choices").appendChild(b);
+ });
+}
+function renderDots(){
+ $("dots").innerHTML=queue.map((_,i)=>`<div class="dot${i<qi?" done":i===qi?" now":""}"></div>`).join("");
+}
+function sparkle(txt){
+ const s=document.createElement("div");s.className="spark";s.textContent=txt;
+ s.style.left=(35+Math.random()*30)+"%";s.style.top="38%";stage.appendChild(s);
+ setTimeout(()=>s.remove(),900);
+}
+function confetti(){
+ const cols=["#ffb703","#2ec4b6","#ff5d8f","#8fd3f4","#ffe600"];
+ for(let i=0;i<36;i++){const c=document.createElement("div");c.className="confetti";
+  c.style.left=Math.random()*100+"%";c.style.top="-20px";c.style.background=cols[i%cols.length];
+  c.style.animationDelay=(Math.random()*.5)+"s";stage.appendChild(c);setTimeout(()=>c.remove(),2100)}
+}
+function pick(L,btn){
+ if(!playing||platformPaused||!cur)return;
+ const b=currentBlank();if(b===undefined)return;
+ if(L===cur.word[b]){
+  filled[b]=L;streak++;sGood();
+  const pts=20+Math.min(streak,10)*5;score+=pts;coins+=1;
+  if(btn){btn.classList.add("right");btn.disabled=true}
+  sparkle("✨+"+pts);renderWord();updateHud();
+  if(currentBlank()===undefined){
+   const bonus=30+cur.word.length*5;score+=bonus;coins+=3;
+   $("msg").textContent="🎉 "+cur.word+"  +"+bonus;confetti();updateHud();
+   qi++;renderDots();playing=false;
+   setTimeout(()=>{if(timeLeft>0){playing=true;nextWord()}},950);
+  }else{
+   $("msg").textContent=streak>=3?"🔥 Streak x"+streak+"!":"Great! One more letter…";
+   setTimeout(renderChoices,260);
+  }
+ }else{
+  mistakes++;streak=0;timeLeft=Math.max(0,timeLeft-3);sBad();
+  if(btn){btn.classList.add("wrong");btn.disabled=true}
+  $("msg").textContent="✖ Not that letter! -3s";updateHud();
+  if(timeLeft<=0)gameOver();
+ }
+}
+document.addEventListener("keydown",ev=>{
+ if(!playing||platformPaused)return;
+ const k=ev.key.toUpperCase();
+ if(/^[A-Z]$/.test(k)){
+  const btn=[...document.querySelectorAll(".choice")].find(b=>b.dataset.letter===k&&!b.disabled);
+  pick(k,btn||null);
+ }else if(/^[1-4]$/.test(k)){
+  const btns=[...document.querySelectorAll(".choice")].filter(b=>!b.disabled);
+  const btn=btns[+k-1];if(btn)pick(btn.dataset.letter,btn);
+ }
+});
+// ---------- Flow ----------
+function updateHud(){$("level").textContent=level;$("time").textContent=timeLeft;$("score").textContent=score;
+ $("coins").textContent=coins;$("hints").textContent=hints;$("streak").textContent=streak;
+ $("time").style.color=timeLeft<=10?"#ff5566":"#fff"}
+function startTimer(){
+ clearInterval(timer);
+ timer=setInterval(()=>{if(!playing||platformPaused)return;timeLeft--;updateHud();
+  if(timeLeft<=10&&timeLeft>0)beep(700,.07);if(timeLeft<=0)gameOver()},1000);
+}
+function startLevel(){
+ playing=true;rewardUsed=false;hints=3;streak=0;mistakes=0;timeLeft=levelTime();
+ buildQueue();$("overlay").style.display="none";updateHud();nextWord();
+ sendMsg("level_started",{level});startTimer();
+}
+function starsFor(){const t=levelTime();return timeLeft>t*.45&&mistakes<=2?3:timeLeft>t*.2?2:1}
+function levelComplete(){
+ playing=false;clearInterval(timer);sWin();confetti();
+ const st=starsFor(),bonus=st*50+timeLeft*2;score+=bonus;coins+=st*5;persist();updateHud();
+ sendMsg("level_completed",{level,stars:st,score});
+ showInterstitial("level_completed");
+ showOverlay("🎉 Level "+level+" Complete!","⭐".repeat(st)+"☆".repeat(3-st),
+  `Bonus +${bonus} · Score ${score}<br>Best today ${bestToday} · All-time ${bestAll}`,"▶ Level "+(level+1),()=>{level++;startLevel()});
+}
+function gameOver(){
+ if(!playing&&qi>=queue.length)return;playing=false;clearInterval(timer);beep(220,.4,"sawtooth");persist();updateHud();
+ sendMsg("level_failed",{level,score});
+ showInterstitial("game_over");
+ showOverlay("⏰ Time's Up!","",`You completed ${qi} of ${queue.length} words on Level ${level}.<br>Score ${score} · Best today ${bestToday}`,"↻ Try Again",()=>startLevel());
+}
+function showOverlay(title,stars,html,btn,fn){
+ $("ovTitle").textContent=title;$("ovStars").textContent=stars;$("ovText").innerHTML=html;
+ const m=$("ovMain");m.textContent=btn;m.onclick=fn;
+ const r=$("ovReward");
+ if(rewardedSupported()&&!rewardUsed){r.style.display="";r.onclick=()=>{rewardPending=true;try{bridge.advertisement.showRewarded("extra_hint")}catch(e){rewardPending=false}}}
+ else r.style.display="none";
+ $("overlay").style.display="flex";
+}
+function grantReward(){ // rewarded: +30s and +1 hint, resume level
+ rewardUsed=true;timeLeft+=30;hints+=1;playing=true;$("overlay").style.display="none";updateHud();
+ $("msg").textContent="+30s and a hint added!";startTimer();
+}
+$("hintBtn").onclick=()=>{
+ if(!playing||!cur)return;
+ const b=currentBlank();if(b===undefined)return;
+ if(hints<=0){$("msg").textContent="No hints left!";sBad();return}
+ hints--;beep(990,.15);
+ $("msg").textContent="💡 The missing letter is "+cur.word[b];
+ const btn=[...document.querySelectorAll(".choice")].find(x=>x.dataset.letter===cur.word[b]);
+ if(btn){btn.style.outline="4px solid #2ec4b6";setTimeout(()=>btn.style.outline="",1600)}
+ updateHud();
+};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊":"🔇";persist()};
+// decoration
+[["☁️",6,5],["☁️",40,3],["☁️",68,7]].forEach(c=>{const d=document.createElement("div");d.className="cloud";d.textContent=c[0];d.style.left=c[1]+"%";d.style.top=c[2]+"%";stage.appendChild(d)});
+const bt=document.createElement("div");bt.className="boat";bt.textContent="⛵";stage.appendChild(bt);
+for(let i=0;i<5;i++){const w=document.createElement("div");w.className="wave";w.textContent="🌊";w.style.left=(4+i*20)+"%";w.style.bottom=(2+(i%2)*3)+"%";stage.appendChild(w)}
+// ---------- Init ----------
+(async function init(){
+ try{
+  if(window.bridge&&bridge.initialize){
+   await Promise.race([bridge.initialize(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("bridge timeout")),4000))]);
+   bridgeReady=true;
+   const lang=(bridge.platform&&bridge.platform.language)||"en";document.documentElement.lang=lang;
+   platformAudio=!(bridge.platform&&bridge.platform.isAudioEnabled===false);
+   if(bridge.platform&&bridge.platform.on&&bridge.EVENT_NAME){
+    bridge.platform.on(bridge.EVENT_NAME.AUDIO_STATE_CHANGED,en=>{platformAudio=!!en});
+    bridge.platform.on(bridge.EVENT_NAME.PAUSE_STATE_CHANGED,p=>{platformPaused=!!p});
+   }
+   if(bridge.advertisement&&bridge.advertisement.on&&bridge.EVENT_NAME){
+    bridge.advertisement.on(bridge.EVENT_NAME.REWARDED_STATE_CHANGED,st=>{if(st==="rewarded"&&rewardPending){rewardPending=false;grantReward()}else if((st==="closed"||st==="failed")&&rewardPending)rewardPending=false});
+   }
+   if(bridge.storage){const d=await bridge.storage.get(["hwq_best","hwq_best_day","hwq_best_date","hwq_sound","hwq_coins"]).catch(()=>null);
+    if(d){bestAll=+d[0]||0;bestToday=+d[1]||0;bestDate=d[2]||"";sound=d[3]!=="0";coins=+d[4]||0;
+     if(bestDate!==todayStr()){bestDate=todayStr();bestToday=0}}}
+   if(bridge.setGameLoadingProgress)bridge.setGameLoadingProgress(100);
+   sendMsg("game_ready");
+  }
+ }catch(e){bridgeReady=false/* safe fallback: runs standalone locally */}
+ $("soundBtn").textContent=sound?"🔊":"🔇";updateHud();
+ buildQueue();nextWord();playing=false;
+ showOverlay("🔤 Harbor Word Quest","","A letter is missing! Look at the picture, then tap the right letter to complete the English word. Finish all words before time runs out — build a streak for bonus points!","▶ Start Level 1",()=>startLevel());
+})();
+</script></body></html>
