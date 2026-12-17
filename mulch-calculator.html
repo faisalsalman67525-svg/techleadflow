@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQL5R9WFE7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQL5R9WFE7');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mulch Calculator — Cubic Yards & Bags for Beds and Paths | TechLeadFlow</title>
+<link rel="canonical" href="https://techleadflow.net/mulch-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechLeadFlow">
+<meta property="og:title" content="Mulch Calculator — Cubic Yards & Bags for Beds and Paths | TechLeadFlow">
+<meta property="og:description" content="Free mulch and gravel calculator: enter bed size and depth to get cubic yards, 2/3 cu ft bag counts, weight in tons and cost for mulch, gravel, soil or sand.">
+<meta property="og:url" content="https://techleadflow.net/mulch-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Free mulch and gravel calculator: enter bed size and depth to get cubic yards, 2/3 cu ft bag counts, weight in tons and cost for mulch, gravel, soil or sand.">
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
+  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav .sep { color:#c9a86a; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .grid2{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
+  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
+  .result table { margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  code, .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  ol.steps li { margin-bottom:6px; }
+  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  .guides li { margin-bottom:8px; }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mulch & Gravel Calculator", "url": "https://techleadflow.net/mulch-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much mulch for a 20x5 ft bed?", "acceptedAnswer": {"@type": "Answer", "text": "At 3 inches deep: 20 x 5 x 0.25 = 25 cubic feet, about 0.93 cubic yards. With 10% extra, order 1 cubic yard bulk or about 14 bags of 2 cubic feet."}}, {"@type": "Question", "name": "How many bags of mulch in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "A cubic yard is 27 cubic feet, so about 13.5 bags of 2 cu ft, or 9 bags of 3 cu ft."}}, {"@type": "Question", "name": "How deep should mulch be?", "acceptedAnswer": {"@type": "Answer", "text": "2-3 inches for landscape beds. Keep it a few inches away from trunks and stems, and top up about 1 inch per year as it decomposes."}}, {"@type": "Question", "name": "How much does a cubic yard of gravel weigh?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 2,700-3,000 lb (about 1.4 tons) depending on stone type and moisture. Sand is similar. Check your vehicle payload before hauling it yourself."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/paint-calculator.html">Paint Calculator</a>
+      <a href="/concrete-calculator.html">Concrete Calculator</a>
+      <a href="/mulch-calculator.html">Mulch Calculator</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Mulch & Gravel Calculator</h1>
+  <p class="lead">How much mulch, gravel, soil or sand do you need? Get cubic yards, bag counts and weight from your bed or path size.</p>
+</div>
+<section>
+  <div class="wrap">
+    
+<h2>Calculate your mulch or gravel</h2>
+<p class="sub">Enter the bed or path size and depth — get cubic yards for bulk delivery, bag counts for the store, and weight for gravel and stone.</p>
+<div class="tool">
+  <div class="grid3">
+    <div><label for="material">Material</label><select id="material"><option value="mulch">Mulch</option><option value="gravel">Gravel / crushed stone</option><option value="soil">Topsoil / compost</option><option value="sand">Sand</option></select></div>
+    <div><label for="len">Length (ft)</label><input type="number" id="len" value="20" min="0" step="any"></div>
+    <div><label for="wid">Width (ft)</label><input type="number" id="wid" value="5" min="0" step="any"></div>
+  </div>
+  <div class="grid3" style="margin-top:14px;">
+    <div><label for="depth">Depth (inches)</label><input type="number" id="depth" value="3" min="0" step="any"></div>
+    <div><label for="areas">Number of beds / areas</label><input type="number" id="areas" value="1" min="1" step="1"></div>
+    <div><label for="waste">Extra for settling (%)</label><input type="number" id="waste" value="10" min="0" step="any"></div>
+  </div>
+  <div class="grid2">
+    <div><label for="priceYd">Bulk price per cubic yard ($) — optional</label><input type="number" id="priceYd" value="" min="0" step="any" placeholder="e.g. 45"></div>
+    <div><label for="priceBag">Price per 2 cu ft bag ($) — optional</label><input type="number" id="priceBag" value="" min="0" step="any" placeholder="e.g. 4"></div>
+  </div>
+  <div class="btns"><button class="btn btn-gold" id="calcBtn">Calculate mulch</button></div>
+  <div class="result" id="result"><div class="big" id="resultBig"></div><table id="resultTable"></table></div>
+</div>
+
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap body">
+    
+<h2>How much mulch do I need?</h2>
+<p class="sub">Cubic yards, bags, and the depth that actually suppresses weeds.</p>
+<p>Mulch, gravel, topsoil and sand are all sold the same way — by volume — so one formula covers all of them: area times depth. The confusion starts with units. Beds are measured in feet, depth in inches, bulk material in cubic yards and bags in cubic feet. This calculator converts between all of them, adds a settling allowance, and for stone and sand also estimates weight, because a cubic yard of gravel weighs well over a ton and that matters for delivery, wheelbarrows and whether your truck bed can carry it.</p>
+<span class="formula">Volume (cu ft) = length (ft) × width (ft) × depth (in) ÷ 12
+Cubic yards = cubic feet ÷ 27
+2 cu ft bags = cubic feet ÷ 2 · 3 cu ft bags = cubic feet ÷ 3</span>
+<p>Worked example: a 20 × 5 ft bed mulched 3 inches deep needs 20 × 5 × (3 ÷ 12) = 25 cubic feet, which is 0.93 cubic yards. With 10% extra for settling and uneven edges, order about 1 cubic yard in bulk, or 14 bags of 2 cubic feet. That comparison is the real decision: bagged mulch is convenient for small beds and exact quantities, but per cubic yard it usually costs two to three times the bulk price. Once you pass about 2 cubic yards, bulk delivery almost always wins even after a delivery fee — enter both prices in the calculator and compare for your exact amount.</p>
+<h2>How deep should mulch be?</h2>
+<p>Two to three inches is the sweet spot for most landscape beds: enough to suppress weeds, hold moisture and insulate roots, not so much that it suffocates plants or sheds water. One inch looks tidy for a week and then weeds push through. Four inches or more, especially piled against trunks — the famous mulch volcano — traps moisture against bark, invites rot and pests, and can turn hydrophobic, repelling the rain it was meant to conserve. Keep mulch a few inches away from stems and trunks, and top up annually rather than re-applying a full depth: most beds need about an inch a year to replace what decomposes.</p>
+<h2>Gravel, stone and sand: weight is the catch</h2>
+<p>Gravel and crushed stone weigh roughly 2,700–3,000 lb per cubic yard depending on type and moisture; sand is similar, around 2,600–3,000 lb. A half-ton pickup can legally carry far less than a yard of stone, which is why the calculator shows estimated tons alongside volume. For paths, 2–3 inches of gravel over landscape fabric and a compacted base is typical; for driveways and parking pads, plan 4–6 inches total, often in layers of larger base stone topped with finer material. Depth mistakes here are expensive in both directions — too thin and it ruts and mixes with soil, too thick and you have paid to haul stone you did not need.</p>
+<h2>Topsoil and compost</h2>
+<p>For new beds and lawn leveling, topsoil is usually spread 2–4 inches deep; compost as a top-dressing is thinner, about 1/2–1 inch, worked or watered in. Both settle noticeably — fresh topsoil can compact 10–20% after the first rains — so the settling allowance in the calculator matters more here than for mulch. If you are filling raised beds, measure the inside dimensions of the bed, not the outside, and remember that a blend of topsoil and compost is usually better than either alone: pure compost shrinks fast and can be too rich, pure topsoil can be heavy and poorly draining.</p>
+<h2>Measuring odd-shaped beds</h2>
+<p>Real beds curve. Break an irregular bed into rectangles and triangles, calculate each, and add them — or measure the longest length and average width and accept a small error, which the settling allowance will absorb. For a ring around a tree, treat it as a circle: area = π × radius². When in doubt, order slightly more mulch rather than less: extra mulch keeps for next season or fills the thin spots, while running one bag short on a Saturday afternoon is its own special frustration.</p>
+<p>Building the hardscape to go with the beds? The <a href="/concrete-calculator.html">Concrete Calculator</a> sizes slabs and footings, the <a href="/board-foot-calculator.html">Board Foot Calculator</a> prices lumber for raised beds and fences, and the <a href="/paint-calculator.html">Paint Calculator</a> covers the fence or shed once it is built.</p>
+
+  </div>
+</section>
+<section>
+  <div class="wrap faq">
+    <h2>Frequently asked questions</h2>
+    <h3>How much mulch for a 20x5 ft bed?</h3><p>At 3 inches deep: 20 x 5 x 0.25 = 25 cubic feet, about 0.93 cubic yards. With 10% extra, order 1 cubic yard bulk or about 14 bags of 2 cubic feet.</p><h3>How many bags of mulch in a cubic yard?</h3><p>A cubic yard is 27 cubic feet, so about 13.5 bags of 2 cu ft, or 9 bags of 3 cu ft.</p><h3>How deep should mulch be?</h3><p>2-3 inches for landscape beds. Keep it a few inches away from trunks and stems, and top up about 1 inch per year as it decomposes.</p><h3>How much does a cubic yard of gravel weigh?</h3><p>Roughly 2,700-3,000 lb (about 1.4 tons) depending on stone type and moisture. Sand is similar. Check your vehicle payload before hauling it yourself.</p>
+    <h2 style="margin-top:28px;">More free calculators</h2>
+    <ul class="guides">
+      <li><a href="/paint-calculator.html">Paint Calculator</a> — gallons for any room, doors and windows deducted.</li>
+      <li><a href="/concrete-calculator.html">Concrete Calculator</a> — cubic yards and 40/60/80 lb bags for slabs and footings.</li>
+      <li><a href="/mulch-calculator.html">Mulch &amp; Gravel Calculator</a> — cubic yards, bags and tons for beds and paths.</li>
+      <li><a href="/epoxy-calculator.html">Epoxy Calculator</a> — exact resin amounts for river tables and tabletops.</li>
+      <li><a href="/resin-calculator.html">Resin Calculator</a> — mold volumes in ml, ounces and grams.</li>
+      <li><a href="/board-foot-calculator.html">Board Foot Calculator</a> — lumber volume and cost the way yards charge.</li>
+      <li><a href="/candle-wax-calculator.html">Candle Wax Calculator</a> — wax and fragrance oil per jar and per batch.</li>
+    </ul>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/paint-calculator.html">Paint Calculator</a>
+      <a href="/concrete-calculator.html">Concrete Calculator</a>
+      <a href="/mulch-calculator.html">Mulch Calculator</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+<script>
+function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?0:x;}
+var density={mulch:600,gravel:2800,soil:2200,sand:2700};
+function calculate(){
+  var mat=document.getElementById('material').value;
+  var cuft=v('len')*v('wid')*(v('depth')/12)*Math.max(1,v('areas'));
+  var order=cuft*(1+v('waste')/100), yards=order/27;
+  var rows=[["Neat volume",cuft.toFixed(1)+" cu ft ("+(cuft/27).toFixed(2)+" cu yd)"],
+    ["Order quantity (+"+v('waste')+"% extra)",order.toFixed(1)+" cu ft"],
+    ["2 cu ft bags",Math.ceil(order/2)+" bags"],
+    ["3 cu ft bags",Math.ceil(order/3)+" bags"],
+    ["Estimated weight",(yards*density[mat]).toFixed(0)+" lb ("+(yards*density[mat]/2000).toFixed(2)+" tons)"]];
+  var py=document.getElementById('priceYd').value, pb=document.getElementById('priceBag').value;
+  if(py!==""&&parseFloat(py)>0)rows.push(["Bulk cost estimate","$"+(yards*parseFloat(py)).toFixed(2)]);
+  if(pb!==""&&parseFloat(pb)>0)rows.push(["2 cu ft bags cost estimate","$"+(Math.ceil(order/2)*parseFloat(pb)).toFixed(2)]);
+  document.getElementById('resultBig').textContent="Order "+yards.toFixed(2)+" cubic yards";
+  document.getElementById('resultTable').innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>";}).join("");
+  document.getElementById('result').style.display="block";
+}
+document.getElementById('calcBtn').addEventListener('click',calculate);
+["material","len","wid","depth","areas","waste","priceYd","priceBag"].forEach(function(id){document.getElementById(id).addEventListener('input',calculate);document.getElementById(id).addEventListener('change',calculate);});
+calculate();
+</script>
+</body>
+</html>

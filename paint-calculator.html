@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQL5R9WFE7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQL5R9WFE7');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paint Calculator — How Much Paint Do I Need for a Room? | TechLeadFlow</title>
+<link rel="canonical" href="https://techleadflow.net/paint-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechLeadFlow">
+<meta property="og:title" content="Paint Calculator — How Much Paint Do I Need for a Room? | TechLeadFlow">
+<meta property="og:description" content="Free paint calculator: enter room size, doors, windows and coats to get exactly how many gallons and quarts of paint and primer to buy. No sign-up.">
+<meta property="og:url" content="https://techleadflow.net/paint-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Free paint calculator: enter room size, doors, windows and coats to get exactly how many gallons and quarts of paint and primer to buy. No sign-up.">
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
+  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav .sep { color:#c9a86a; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .grid2{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
+  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
+  .result table { margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  code, .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  ol.steps li { margin-bottom:6px; }
+  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  .guides li { margin-bottom:8px; }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paint Calculator", "url": "https://techleadflow.net/paint-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much paint for a 12x12 room?", "acceptedAnswer": {"@type": "Answer", "text": "About 2 gallons for two coats on the walls. A 12 x 12 ft room with 8 ft walls has roughly 333 sq ft of paintable wall after one door and two windows; 333 x 2 coats / 350 sq ft per gallon = 1.9 gallons, so buy 2 gallons plus a quart for touch-ups."}}, {"@type": "Question", "name": "How many square feet does a gallon of paint cover?", "acceptedAnswer": {"@type": "Answer", "text": "Most interior paints cover 350-400 sq ft per gallon on smooth, previously painted walls. Textured walls, bare drywall and masonry cover less, often 250-300 sq ft per gallon. Always check the coverage printed on your can."}}, {"@type": "Question", "name": "Do I need primer before painting?", "acceptedAnswer": {"@type": "Answer", "text": "Use primer on bare drywall, patches, stains, glossy surfaces and big color changes (dark to light). Repainting a similar color over sound paint usually needs no primer."}}, {"@type": "Question", "name": "How many coats of paint do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Two coats is standard for a color change. One coat can work repainting the same color. Dark-to-light changes, especially reds and yellows, often need a tinted primer plus two coats."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/paint-calculator.html">Paint Calculator</a>
+      <a href="/concrete-calculator.html">Concrete Calculator</a>
+      <a href="/mulch-calculator.html">Mulch Calculator</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+      <a href="/board-foot-calculator.html">Board Foot Calculator</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Paint Calculator</h1>
+  <p class="lead">How much paint do you need? Enter your room size — get gallons and quarts to buy, with doors, windows, ceiling and primer handled.</p>
+</div>
+<section>
+  <div class="wrap">
+    
+<h2>Calculate your paint</h2>
+<p class="sub">Enter your room size, doors, windows and coats — get gallons and quarts to buy, with primer if you need it.</p>
+<div class="tool">
+  <div class="grid3">
+    <div><label for="len">Room length (ft)</label><input type="number" id="len" value="12" min="0" step="any"></div>
+    <div><label for="wid">Room width (ft)</label><input type="number" id="wid" value="12" min="0" step="any"></div>
+    <div><label for="hei">Wall height (ft)</label><input type="number" id="hei" value="8" min="0" step="any"></div>
+  </div>
+  <div class="grid3" style="margin-top:14px;">
+    <div><label for="doors">Doors</label><input type="number" id="doors" value="1" min="0" step="1"></div>
+    <div><label for="wins">Windows</label><input type="number" id="wins" value="2" min="0" step="1"></div>
+    <div><label for="coats">Coats of paint</label><input type="number" id="coats" value="2" min="1" step="1"></div>
+  </div>
+  <div class="grid3" style="margin-top:14px;">
+    <div><label for="cov">Coverage (sq ft / gallon)</label><input type="number" id="cov" value="350" min="1" step="any"></div>
+    <div><label for="ceil">Include ceiling?</label><select id="ceil"><option value="0">No — walls only</option><option value="1">Yes — add ceiling</option></select></div>
+    <div><label for="primer">Primer coats</label><input type="number" id="primer" value="0" min="0" step="1"></div>
+  </div>
+  <div class="grid2">
+    <div><label for="price">Price per gallon ($) — optional</label><input type="number" id="price" value="" min="0" step="any" placeholder="e.g. 45"></div>
+    <div><label for="waste">Extra / waste (%)</label><input type="number" id="waste" value="10" min="0" step="any"></div>
+  </div>
+  <div class="btns"><button class="btn btn-gold" id="calcBtn">Calculate paint</button></div>
+  <div class="result" id="result"><div class="big" id="resultBig"></div><table id="resultTable"></table></div>
+</div>
+
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap body">
+    
+<h2>How much paint do I need for a room?</h2>
+<p class="sub">The honest way to work it out — wall area first, then coats, then coverage.</p>
+<p>Buying paint by guessing is how people end up back at the store mid-project with a wet roller in one hand, or with two unopened gallons they cannot return because the color was custom-tinted. The good news is that paint quantity is simple geometry. You need three numbers: the paintable wall area, the number of coats, and the coverage printed on the can. Multiply area by coats, divide by coverage, and you have gallons. Everything else — doors, windows, ceilings, primer — is just adjusting the area honestly before you do that division.</p>
+<p>Start with the walls. For a rectangular room, wall area is the perimeter times the height: 2 × (length + width) × height. A 12 × 12 ft room with 8 ft walls has a perimeter of 48 ft, so gross wall area is 384 square feet. Then subtract what you will not paint. A standard door is about 21 square feet and an average window about 15 square feet, so one door and two windows remove roughly 51 square feet, leaving about 333 square feet of paintable wall. If you are painting the ceiling too, add length × width — another 144 square feet in this example. The calculator above does all of this for you, but knowing the steps means you can sanity-check any estimate a store gives you.</p>
+<span class="formula">Wall area = 2 × (length + width) × height − (doors × 21) − (windows × 15)
+Gallons = wall area × coats ÷ coverage per gallon</span>
+<h2>Coverage: the number on the can matters</h2>
+<p>Most interior latex paints cover 350–400 square feet per gallon on smooth, previously painted drywall. That is the figure manufacturers print, and it assumes a normal coat applied with a roller — not a dry-rolled, stretched coat. Rough surfaces drink more paint: textured walls, bare drywall, raw wood and masonry can drop real coverage to 250–300 square feet per gallon or less. Dark-to-light color changes also effectively reduce coverage, because the first coat is busy hiding the old color instead of building the new one. If your walls are textured or you are covering a strong color, set coverage to 300 in the calculator and plan on the extra coat rather than hoping one heavy coat will do it.</p>
+<p>Worked example: our 12 × 12 room, 333 square feet of wall, two coats at 350 square feet per gallon needs 333 × 2 ÷ 350 = 1.9 gallons. Add a sensible 10% for roller loading, cutting-in and touch-ups and you are at about 2.1 gallons — so buy two gallons and a quart, or three gallons if the color is one you will reuse elsewhere in the house. Buying slightly more than the math says is deliberate: paint from the same batch matches perfectly, while a second trip for a freshly tinted gallon can dry a shade different, and leftover paint is exactly what you want for future scuffs and nail holes.</p>
+<h2>How many coats do you really need?</h2>
+<p>Two coats is the standard for a color change and for any wall that gets real light, because one coat almost never hides evenly — thin spots show as flashing when light rakes across the wall. One coat can be enough when repainting the same color in good condition, and premium paint-and-primer products sometimes manage it over a similar shade, but test a section and look at it dry, in daylight, before committing the whole room. Three coats are common when going from a dark or saturated color to a light one, or from red and yellow pigments, which are notoriously transparent. In those cases a tinted primer first is usually cheaper and faster than a third coat of finish paint.</p>
+<h2>Primer: when it saves money</h2>
+<p>Primer is not just thin paint. It seals porous surfaces so the finish coat sits on top instead of soaking in unevenly, it blocks stains, and it gives new drywall a uniform surface so joints and patches do not flash through. Use primer on bare drywall, patches and repairs, water or smoke stains (a shellac or oil stain-blocker for those), glossy surfaces you cannot sand, and dramatic color changes. Primer typically covers about 300 square feet per gallon, slightly less than finish paint. The calculator lets you add primer coats so you can price the whole job, not just the color.</p>
+<h2>Common mistakes that waste paint and money</h2>
+<p>The first is measuring only two walls and doubling — fine for a rectangle, wrong for L-shaped rooms, alcoves and stairwells; measure each wall run separately there. The second is forgetting that closets, and the wall inside them, still need paint if the door opens. The third is trusting the coverage number on rough or unprimed surfaces. The fourth is buying exactly the calculated amount with no waste allowance: rollers, trays, cutting-in and the inevitable spill all consume paint, which is why the calculator adds 10% by default. Finally, keep the leftover: label the can with the room and date, store it where it will not freeze, and you will thank yourself at the first scuff mark.</p>
+<p>Planning a bigger refresh? Our <a href="/concrete-calculator.html">Concrete Calculator</a> sizes a patio or slab pour, the <a href="/mulch-calculator.html">Mulch &amp; Gravel Calculator</a> handles the garden beds outside, and if you are refinishing a tabletop while the paint dries, the <a href="/epoxy-calculator.html">Epoxy Calculator</a> works out exact resin amounts.</p>
+
+  </div>
+</section>
+<section>
+  <div class="wrap faq">
+    <h2>Frequently asked questions</h2>
+    <h3>How much paint for a 12x12 room?</h3><p>About 2 gallons for two coats on the walls. A 12 x 12 ft room with 8 ft walls has roughly 333 sq ft of paintable wall after one door and two windows; 333 x 2 coats / 350 sq ft per gallon = 1.9 gallons, so buy 2 gallons plus a quart for touch-ups.</p><h3>How many square feet does a gallon of paint cover?</h3><p>Most interior paints cover 350-400 sq ft per gallon on smooth, previously painted walls. Textured walls, bare drywall and masonry cover less, often 250-300 sq ft per gallon. Always check the coverage printed on your can.</p><h3>Do I need primer before painting?</h3><p>Use primer on bare drywall, patches, stains, glossy surfaces and big color changes (dark to light). Repainting a similar color over sound paint usually needs no primer.</p><h3>How many coats of paint do I need?</h3><p>Two coats is standard for a color change. One coat can work repainting the same color. Dark-to-light changes, especially reds and yellows, often need a tinted primer plus two coats.</p>
+    <h2 style="margin-top:28px;">More free calculators</h2>
+    <ul class="guides">
+      <li><a href="/paint-calculator.html">Paint Calculator</a> — gallons for any room, doors and windows deducted.</li>
+      <li><a href="/concrete-calculator.html">Concrete Calculator</a> — cubic yards and 40/60/80 lb bags for slabs and footings.</li>
+      <li><a href="/mulch-calculator.html">Mulch &amp; Gravel Calculator</a> — cubic yards, bags and tons for beds and paths.</li>
+      <li><a href="/epoxy-calculator.html">Epoxy Calculator</a> — exact resin amounts for river tables and tabletops.</li>
+      <li><a href="/resin-calculator.html">Resin Calculator</a> — mold volumes in ml, ounces and grams.</li>
+      <li><a href="/board-foot-calculator.html">Board Foot Calculator</a> — lumber volume and cost the way yards charge.</li>
+      <li><a href="/candle-wax-calculator.html">Candle Wax Calculator</a> — wax and fragrance oil per jar and per batch.</li>
+    </ul>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/paint-calculator.html">Paint Calculator</a>
+      <a href="/concrete-calculator.html">Concrete Calculator</a>
+      <a href="/mulch-calculator.html">Mulch Calculator</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+<script>
+function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?0:x;}
+function calculate(){
+  var len=v('len'),wid=v('wid'),hei=v('hei'),doors=v('doors'),wins=v('wins'),coats=Math.max(1,v('coats')),cov=Math.max(1,v('cov')),primer=v('primer'),waste=v('waste');
+  var wall=2*(len+wid)*hei-(doors*21)-(wins*15);
+  if(document.getElementById('ceil').value==='1') wall+=len*wid;
+  wall=Math.max(0,wall);
+  var gal=wall*coats/cov*(1+waste/100);
+  var buyGal=Math.floor(gal), quarts=Math.ceil((gal-buyGal)*4);
+  if(quarts===4){buyGal+=1;quarts=0;}
+  var rows=[["Paintable area",wall.toFixed(0)+" sq ft"],["Paint needed (with "+waste+"% extra)",gal.toFixed(2)+" gallons"],["Buy",buyGal+" gallon(s)"+(quarts?" + "+quarts+" quart(s)":"")]];
+  if(primer>0){var pg=wall*primer/300*(1+waste/100);rows.push(["Primer needed",pg.toFixed(2)+" gallons (at 300 sq ft/gal)"]);}
+  var price=document.getElementById('price').value;
+  if(price!==""&&parseFloat(price)>0)rows.push(["Estimated paint cost","$"+(gal*parseFloat(price)).toFixed(2)]);
+  document.getElementById('resultBig').textContent="Buy about "+gal.toFixed(1)+" gallons";
+  document.getElementById('resultTable').innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>";}).join("");
+  document.getElementById('result').style.display="block";
+}
+document.getElementById('calcBtn').addEventListener('click',calculate);
+["len","wid","hei","doors","wins","coats","cov","ceil","primer","price","waste"].forEach(function(id){document.getElementById(id).addEventListener('input',calculate);document.getElementById(id).addEventListener('change',calculate);});
+calculate();
+</script>
+</body>
+</html>
