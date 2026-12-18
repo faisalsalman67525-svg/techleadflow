@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQL5R9WFE7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQL5R9WFE7');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Social Media Content Planner &amp; Calendar | TechLeadFlow</title>
+<link rel="canonical" href="https://techleadflow.net/social-media-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechLeadFlow">
+<meta property="og:title" content="Free Social Media Content Planner &amp; Calendar | TechLeadFlow">
+<meta property="og:description" content="Free social media planner: plan posts for Facebook, Instagram, LinkedIn, Pinterest and YouTube on a calendar, copy captions in one tap, and see the best times to post. No sign-up — your data stays in your browser.">
+<meta property="og:url" content="https://techleadflow.net/social-media-planner.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Free social media planner: plan posts for Facebook, Instagram, LinkedIn, Pinterest and YouTube on a calendar, copy captions in one tap, and see the best times to post. No sign-up — your data stays in your browser.">
+<style>
+  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
+  a { color:var(--burgundy); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { background:var(--burgundy); color:#fff; padding:14px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
+  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
+  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  header nav a:hover { color:#fff; }
+  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
+  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
+  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
+  .hero p.lead { max-width:640px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
+  section { padding:36px 0; }
+  section.alt { background:var(--cream); }
+  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
+  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
+  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
+  .tool select, .tool input, .tool textarea { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .grid2{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
+  .btns { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#fff; }
+  .btn-gold:hover { background:#8a6800; }
+  .btn-plain { background:#fff; color:var(--burgundy); border:1px solid var(--line); }
+  .smallbtn { font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; border:1px solid var(--line); background:#fff; color:var(--burgundy); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  .smallbtn:hover { background:var(--cream); }
+  .post { border:1px solid var(--line); border-radius:8px; padding:14px; margin-top:12px; background:#fff; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  .post .meta { color:var(--grey); font-size:13px; margin-bottom:6px; }
+  .post .cap { white-space:pre-wrap; margin-bottom:10px; }
+  .post .row { display:flex; flex-wrap:wrap; gap:8px; }
+  .badge { display:inline-block; font-size:12px; font-weight:bold; padding:2px 9px; border-radius:20px; color:#fff; }
+  .b-facebook{background:#1877f2;} .b-instagram{background:#c13584;} .b-linkedin{background:#0a66c2;}
+  .b-pinterest{background:#bd081c;} .b-youtube{background:#c00;} .b-threads{background:#444;} .b-x{background:#000;}
+  .b-scheduled{background:var(--gold);} .b-published{background:#2e7d32;} .b-draft{background:#888;}
+  .cal { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; font-family:Arial,Helvetica,sans-serif; }
+  .cal .dow { text-align:center; font-size:12px; font-weight:bold; color:var(--grey); text-transform:uppercase; padding:4px 0; }
+  .cal .day { border:1px solid var(--line); border-radius:6px; min-height:64px; padding:6px; font-size:13px; background:#fff; }
+  .cal .day.today { border-color:var(--gold); background:var(--cream); }
+  .cal .day .n { font-weight:bold; color:var(--burgundy); }
+  .cal .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin:3px 2px 0 0; }
+  .calhead { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-family:Arial,Helvetica,sans-serif; }
+  .calhead strong { font-size:18px; color:var(--burgundy); }
+  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+  th { background:var(--burgundy); color:#fff; }
+  tr:nth-child(even) td { background:var(--cream); }
+  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
+  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
+  .body h3 { font-size:19px; margin:20px 0 6px; color:var(--dark); }
+  ol.steps, ul.tips { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
+  ol.steps li, ul.tips li { margin-bottom:6px; }
+  .empty { font-family:Arial,Helvetica,sans-serif; color:var(--grey); font-size:15px; padding:14px; border:1px dashed var(--line); border-radius:8px; text-align:center; margin-top:12px; }
+  .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:var(--dark); color:#fff; font-family:Arial,Helvetica,sans-serif; font-size:14px; padding:10px 18px; border-radius:8px; display:none; z-index:50; }
+  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
+  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
+  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} .cal .day{min-height:46px;} }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Social Media Content Planner", "url": "https://techleadflow.net/social-media-planner.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this social media planner really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The planner is completely free, needs no sign-up, and runs entirely in your browser. Your posts are saved in your browser's local storage on your own device — nothing is uploaded to a server."}}, {"@type": "Question", "name": "Does the planner post to Facebook or Instagram for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is a planning tool: you plan and write posts here, then copy the caption in one tap and paste it into Facebook, Instagram, LinkedIn, Pinterest or YouTube yourself. That keeps your accounts safe and avoids giving any third party access to them."}}, {"@type": "Question", "name": "What is the best time to post on social media?", "acceptedAnswer": {"@type": "Answer", "text": "As a starting point: Facebook 9am-12pm and 7-9pm, Instagram 11am-1pm and 7-9pm, LinkedIn Tuesday-Thursday 8-10am, Pinterest 8-11pm, YouTube 2-4pm on weekdays. These are general guidelines in your audience's time zone — check your own analytics after a few weeks and adjust."}}, {"@type": "Question", "name": "How often should a small business post?", "acceptedAnswer": {"@type": "Answer", "text": "Consistency beats volume. A realistic start is 3-5 posts a week on your main platform and 2-3 on a second one. Plan them in one sitting each week so you never stare at a blank screen on the day."}}, {"@type": "Question", "name": "Will my planned posts be saved if I close the page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on the same browser and device. Posts are stored in local storage, so they are still there when you come back. Clearing your browser data will remove them, so keep important captions backed up elsewhere too."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">TechLeadFlow</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/social-media-planner.html">Social Media Planner</a>
+      <a href="/google-ranking-checker.html">Ranking Checker</a>
+      <a href="/time-converter.html">Time Converter</a>
+      <a href="/paint-calculator.html">Paint Calculator</a>
+      <a href="/epoxy-calculator.html">Epoxy Calculator</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="eyebrow">Free Tool</div>
+  <h1>Social Media Content Planner</h1>
+  <p class="lead">Plan a week — or a month — of posts for Facebook, Instagram, LinkedIn, Pinterest and YouTube on one calendar. Write captions once, copy them in one tap, never miss a day. Free, no sign-up, your data stays in your browser.</p>
+</div>
+<section>
+  <div class="wrap">
+<h2>Plan your posts</h2>
+<p class="sub">Add a post below. It is saved in your browser automatically — come back any time and your plan is still here.</p>
+<div class="tool">
+  <div class="grid3">
+    <div><label for="platform">Platform</label>
+      <select id="platform">
+        <option value="facebook">Facebook</option>
+        <option value="instagram">Instagram</option>
+        <option value="linkedin">LinkedIn</option>
+        <option value="pinterest">Pinterest</option>
+        <option value="youtube">YouTube</option>
+        <option value="threads">Threads</option>
+        <option value="x">X (Twitter)</option>
+      </select></div>
+    <div><label for="date">Date</label><input type="date" id="date"></div>
+    <div><label for="time">Time</label><input type="time" id="time" value="09:00"></div>
+  </div>
+  <div style="margin-top:14px;"><label for="title">Post title / idea</label><input type="text" id="title" placeholder="e.g. Weekend offer announcement"></div>
+  <div style="margin-top:14px;"><label for="caption">Caption</label><textarea id="caption" rows="4" placeholder="Write the caption exactly as it will appear, hashtags included..."></textarea></div>
+  <div class="grid2">
+    <div><label for="status">Status</label>
+      <select id="status"><option value="draft">Draft / idea</option><option value="scheduled" selected>Scheduled</option></select></div>
+    <div><label for="link">Link (optional)</label><input type="text" id="link" placeholder="https://..."></div>
+  </div>
+  <div class="btns">
+    <button class="btn btn-gold" id="addBtn">Add post to plan</button>
+    <button class="btn btn-plain" id="sampleBtn">Load a sample week</button>
+  </div>
+  <div id="queue"></div>
+</div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+<h2>Your content calendar</h2>
+<p class="sub">Every planned post as a colored dot on its day. Click a day to see that day's posts.</p>
+<div class="tool">
+  <div class="calhead">
+    <button class="smallbtn" id="prevMonth">&larr; Prev</button>
+    <strong id="calTitle"></strong>
+    <button class="smallbtn" id="nextMonth">Next &rarr;</button>
+  </div>
+  <div class="cal" id="calendar"></div>
+  <div id="dayPosts"></div>
+</div>
+  </div>
+</section>
+<section>
+  <div class="wrap body">
+<h2>Best times to post</h2>
+<p class="sub">Starting points in your audience's time zone. Your own analytics beat any general guide — test, measure, adjust.</p>
+<table>
+<tr><th>Platform</th><th>Good starting times</th><th>Best days</th><th>Notes</th></tr>
+<tr><td>Facebook</td><td>9am–12pm, 7–9pm</td><td>Weekdays, Sunday evening</td><td>Video and reels reach far more people than photo posts. Reply to comments in the first hour.</td></tr>
+<tr><td>Instagram</td><td>11am–1pm, 7–9pm</td><td>Tue–Fri</td><td>Reels for reach, carousels for saves, Stories daily for staying visible.</td></tr>
+<tr><td>LinkedIn</td><td>8–10am</td><td>Tue–Thu</td><td>Lesson-style posts outperform sales pitches. One strong post beats three weak ones.</td></tr>
+<tr><td>Pinterest</td><td>8–11pm</td><td>Weekends</td><td>Static pins with a clear title in the image earn the clicks. Pin consistently, 2–3 a day.</td></tr>
+<tr><td>YouTube</td><td>2–4pm weekdays, 9–11am weekends</td><td>Thu–Sun</td><td>Shorts: hook in the first two seconds. Publish when your viewers are about to come online.</td></tr>
+</table>
+<p>Posting in another country's time zone? Use our <a href="/time-converter.html">time zone converter</a> to translate your audience's peak hours into your own clock, then set your plan to those times.</p>
+
+<h2>How to plan a week of content in 30 minutes</h2>
+<p>Most small businesses do not fail at social media because of bad content. They fail because posting depends on remembering, and busy days win. A planner fixes that by moving the thinking to one sitting a week. Here is the routine this tool is built for.</p>
+<ol class="steps">
+<li><strong>Pick your pillars.</strong> Choose three or four themes you can repeat forever — for a shop: products, customer stories, tips, behind the scenes. Every post idea must fit a pillar. This stops the blank-page problem.</li>
+<li><strong>Fill the calendar first, write second.</strong> Decide which days and platforms get a post, using the best-times table above. A realistic start is 3–5 posts a week on your main platform and 2–3 on a second one.</li>
+<li><strong>Write all captions in one batch.</strong> Add each post above with its caption and hashtags. Writing five captions together takes half the time of writing one a day, because you stay in the same headspace.</li>
+<li><strong>Prepare media in the same sitting.</strong> Photos, short videos and graphics for the week, named by date. When the day comes, posting takes two minutes: copy the caption from here, attach the media, publish.</li>
+<li><strong>Mark published and note the result.</strong> After a post goes live, mark it published here. Once a week, glance at which posts did well and plan more of that pillar, that format, that time slot.</li>
+</ol>
+
+<h3>What to post when you run out of ideas</h3>
+<p>Ideas rarely run out; systems do. Rotate these proven formats and you will never face an empty calendar: answer one real customer question; show one before-and-after; share one mistake and what it taught you; post one short video demonstrating your product or process; ask one simple either/or question your audience can answer in two seconds; repost your best performer from last month with a fresh caption. Questions and short video consistently earn the most comments, and comments are what the algorithms reward most.</p>
+<p>One honest warning: never buy followers, likes or views from so-called SMM panels. Fake engagement breaks every platform's rules, gets accounts restricted or removed, and poisons your analytics so you can no longer tell what real customers like. A hundred real followers who buy are worth more than ten thousand fake ones who never will. Growth that lasts comes from consistent, useful posts — exactly what a content calendar helps you ship.</p>
+
+<h3>A sample week for a small business</h3>
+<p>Monday: a tip post on LinkedIn or Facebook (your expertise, one useful idea). Tuesday: a product or service photo on Instagram with a question in the first line. Wednesday: a 30-second video showing how something is made or done. Thursday: a customer story or review, with permission. Friday: a weekend offer or a behind-the-scenes post. Weekend: one Pinterest pin or a reshared best performer. That is six touches a week across platforms, planned in one sitting — click "Load a sample week" above to see it in the planner and edit it into your own.</p>
+
+<h3>Why your data stays in your browser</h3>
+<p>This planner has no accounts and no server database. Your posts are stored in your browser's local storage on your own device, so nobody — including us — can see your content plan. The trade-off is that clearing browser data erases the plan, and it does not sync between phone and laptop. For a free planning tool, that privacy is worth it; keep a copy of important captions in your notes app as backup. When you are ready for automatic publishing, tools like Meta Business Suite (free for Facebook and Instagram) can schedule the posts you planned here.</p>
+<p>Planning content is only half the job — people also need to find you on Google. Pair this planner with our free <a href="/google-ranking-checker.html">Google Ranking Checker</a> to track where your website ranks for the keywords your customers search.</p>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap faq">
+<h2>Frequently asked questions</h2>
+<p class="sub">Quick answers about the planner and posting well.</p>
+<h3>Is this social media planner really free?</h3>
+<p>Yes. It is completely free, needs no sign-up, and runs entirely in your browser. Your posts are saved in local storage on your own device — nothing is uploaded to a server.</p>
+<h3>Does the planner post to Facebook or Instagram for me?</h3>
+<p>No. This is a planning tool: you plan and write posts here, then copy the caption in one tap and paste it into the platform yourself. That keeps your accounts safe and avoids giving any third party access to them. For automatic scheduling on Facebook and Instagram, Meta Business Suite is free.</p>
+<h3>What is the best time to post on social media?</h3>
+<p>As a starting point: Facebook 9am–12pm and 7–9pm, Instagram 11am–1pm and 7–9pm, LinkedIn Tuesday–Thursday 8–10am, Pinterest 8–11pm, YouTube 2–4pm on weekdays — all in your audience's time zone. After a few weeks, check your own analytics and adjust.</p>
+<h3>How often should a small business post?</h3>
+<p>Consistency beats volume. Start with 3–5 posts a week on your main platform and 2–3 on a second one, planned in one weekly sitting so busy days never break the streak.</p>
+<h3>Will my planned posts be saved if I close the page?</h3>
+<p>Yes, on the same browser and device. Clearing your browser data will remove them, so keep important captions backed up elsewhere too.</p>
+<h3>Can I plan for several platforms at once?</h3>
+<p>Yes — every post has its own platform, and the calendar shows them all together with color dots, so you can see your whole week across Facebook, Instagram, LinkedIn, Pinterest, YouTube, Threads and X at a glance.</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>TechLeadFlow — free tools and resources</div>
+    <div style="margin-top:8px;">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/refund.html">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+var KEY='tlfl-social-planner-v1';
+var posts=[];
+try{ posts=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ posts=[]; }
+var calCursor=new Date(); calCursor.setDate(1);
+var selectedDay=null;
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(posts)); }catch(e){} }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(function(){t.style.display='none';},2200); }
+function fmtDate(d){ var p=d.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function postHTML(p){
+  var h='<div class="post"><div class="meta"><span class="badge b-'+p.platform+'">'+esc(p.platform)+'</span> ';
+  h+='<span class="badge b-'+p.status+'">'+esc(p.status)+'</span> '+fmtDate(p.date)+' '+esc(p.time)+'</div>';
+  if(p.title) h+='<strong>'+esc(p.title)+'</strong>';
+  if(p.caption) h+='<div class="cap">'+esc(p.caption)+'</div>';
+  if(p.link) h+='<div class="cap"><a href="'+esc(p.link)+'" rel="nofollow noopener" target="_blank">'+esc(p.link)+'</a></div>';
+  h+='<div class="row">';
+  h+='<button class="smallbtn" onclick="copyCaption('+p.id+')">Copy caption</button>';
+  if(p.status!=='published') h+='<button class="smallbtn" onclick="markPublished('+p.id+')">Mark published</button>';
+  h+='<button class="smallbtn" onclick="duplicatePost('+p.id+')">Duplicate</button>';
+  h+='<button class="smallbtn" onclick="deletePost('+p.id+')">Delete</button>';
+  h+='</div></div>';
+  return h;
+}
+function sorted(){ return posts.slice().sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); }); }
+function renderQueue(){
+  var q=document.getElementById('queue');
+  var list=sorted();
+  if(!list.length){ q.innerHTML='<div class="empty">No posts planned yet. Add your first post above, or load the sample week.</div>'; return; }
+  var today=new Date().toISOString().slice(0,10);
+  var upcoming=list.filter(function(p){ return p.status!=='published' && p.date>=today; });
+  var rest=list.filter(function(p){ return !(p.status!=='published' && p.date>=today); });
+  var h='';
+  if(upcoming.length){ h+='<h3 style="margin-top:20px;">Coming up ('+upcoming.length+')</h3>'+upcoming.map(postHTML).join(''); }
+  if(rest.length){ h+='<h3 style="margin-top:20px;">Past &amp; published ('+rest.length+')</h3>'+rest.map(postHTML).join(''); }
+  q.innerHTML=h;
+}
+function renderCalendar(){
+  var y=calCursor.getFullYear(), m=calCursor.getMonth();
+  var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calTitle').textContent=names[m]+' '+y;
+  var first=new Date(y,m,1), startDay=(first.getDay()+6)%7;
+  var days=new Date(y,m+1,0).getDate();
+  var todayStr=new Date().toISOString().slice(0,10);
+  var colors={facebook:'#1877f2',instagram:'#c13584',linkedin:'#0a66c2',pinterest:'#bd081c',youtube:'#c00',threads:'#444',x:'#000'};
+  var h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){return '<div class="dow">'+d+'</div>';}).join('');
+  for(var i=0;i<startDay;i++) h+='<div class="day" style="visibility:hidden;"></div>';
+  for(var d=1;d<=days;d++){
+    var ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    var dayPosts=posts.filter(function(p){return p.date===ds;});
+    h+='<div class="day'+(ds===todayStr?' today':'')+'" onclick="selectDay(\''+ds+'\')" style="cursor:pointer;"><span class="n">'+d+'</span><br>';
+    h+=dayPosts.map(function(p){return '<span class="dot" style="background:'+(colors[p.platform]||'#888')+'" title="'+esc(p.platform)+'"></span>';}).join('');
+    h+='</div>';
+  }
+  document.getElementById('calendar').innerHTML=h;
+  renderDay();
+}
+function renderDay(){
+  var box=document.getElementById('dayPosts');
+  if(!selectedDay){ box.innerHTML=''; return; }
+  var list=sorted().filter(function(p){return p.date===selectedDay;});
+  box.innerHTML='<h3 style="margin-top:18px;">Posts on '+fmtDate(selectedDay)+'</h3>'+
+    (list.length? list.map(postHTML).join('') : '<div class="empty">No posts planned this day.</div>');
+}
+function selectDay(ds){ selectedDay=ds; renderDay(); }
+function render(){ renderQueue(); renderCalendar(); }
+function copyCaption(id){
+  var p=posts.filter(function(x){return x.id===id;})[0]; if(!p) return;
+  var text=(p.caption||p.title||'')+(p.link?'\n'+p.link:'');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast('Caption copied — paste it into '+p.platform);},function(){toast('Copy failed — select the caption manually');});
+  } else { toast('Copy not supported in this browser'); }
+}
+function markPublished(id){ posts.forEach(function(p){ if(p.id===id) p.status='published'; }); save(); render(); toast('Marked as published'); }
+function deletePost(id){ posts=posts.filter(function(p){return p.id!==id;}); save(); render(); toast('Post deleted'); }
+function duplicatePost(id){
+  var p=posts.filter(function(x){return x.id===id;})[0]; if(!p) return;
+  var c=JSON.parse(JSON.stringify(p)); c.id=Date.now()+Math.floor(Math.random()*1000); c.status='draft';
+  posts.push(c); save(); render(); toast('Duplicated as draft — edit the date by deleting and re-adding');
+}
+document.getElementById('addBtn').addEventListener('click',function(){
+  var date=document.getElementById('date').value;
+  var title=document.getElementById('title').value.trim();
+  var caption=document.getElementById('caption').value.trim();
+  if(!date){ toast('Pick a date first'); return; }
+  if(!title && !caption){ toast('Add a title or caption'); return; }
+  posts.push({ id:Date.now(), platform:document.getElementById('platform').value, date:date,
+    time:document.getElementById('time').value||'09:00', title:title, caption:caption,
+    link:document.getElementById('link').value.trim(), status:document.getElementById('status').value });
+  save(); render();
+  document.getElementById('title').value=''; document.getElementById('caption').value=''; document.getElementById('link').value='';
+  toast('Post added to your plan');
+});
+document.getElementById('sampleBtn').addEventListener('click',function(){
+  var base=new Date(); var dow=(base.getDay()+6)%7; base.setDate(base.getDate()-dow+7);
+  function ds(offset){ var d=new Date(base); d.setDate(d.getDate()+offset); return d.toISOString().slice(0,10); }
+  var sample=[
+    {platform:'linkedin',date:ds(0),time:'08:30',title:'Monday tip',caption:'One lesson from this week in our business — and what we changed because of it. What would you have done?',link:'',status:'scheduled'},
+    {platform:'instagram',date:ds(1),time:'12:00',title:'Product photo + question',caption:'Which one would you pick — A or B? Tell us in the comments. 👇',link:'',status:'scheduled'},
+    {platform:'facebook',date:ds(2),time:'19:00',title:'30-second how-it-works video',caption:'Watch how it works in 30 seconds. Questions? Ask below — we reply to every comment.',link:'',status:'scheduled'},
+    {platform:'instagram',date:ds(3),time:'19:30',title:'Customer story',caption:'A happy customer, in their own words. Thank you for trusting us!',link:'',status:'draft'},
+    {platform:'facebook',date:ds(4),time:'10:00',title:'Weekend offer',caption:'Weekend offer is live — this weekend only. Link in comments.',link:'',status:'draft'},
+    {platform:'pinterest',date:ds(5),time:'20:30',title:'Weekend pin',caption:'Save this idea for later — full guide on our website.',link:'',status:'draft'}
+  ];
+  sample.forEach(function(p,i){ p.id=Date.now()+i; posts.push(p); });
+  save(); render(); toast('Sample week loaded — edit it into your own');
+});
+document.getElementById('prevMonth').addEventListener('click',function(){ calCursor.setMonth(calCursor.getMonth()-1); renderCalendar(); });
+document.getElementById('nextMonth').addEventListener('click',function(){ calCursor.setMonth(calCursor.getMonth()+1); renderCalendar(); });
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+render();
+</script>
+</body>
+</html>
