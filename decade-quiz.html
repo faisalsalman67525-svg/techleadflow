@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which American Decade Do You Belong In? | American Past</title>
+<meta name="description" content="Answer 8 quick questions and find out which American decade you truly belong in — the 1950s, 60s, 70s, 80s or 90s.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#0b1e3a;color:#f5eeda;min-height:100vh;padding:16px}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;padding:24px 0 8px}
+.brand{letter-spacing:3px;font-size:13px;color:#d4af37;text-transform:uppercase}
+h1{font-size:32px;line-height:1.2;margin:10px 0;color:#fff}
+.sub{color:#c9d4e8;font-size:16px;line-height:1.5}
+.card{background:#12294d;border:2px solid #d4af37;border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.progress{height:8px;background:#0b1e3a;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar{height:100%;width:0;background:#d4af37;transition:width .3s}
+.qnum{color:#d4af37;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.qtext{font-size:23px;line-height:1.35;margin:8px 0 18px;color:#fff}
+.opt{display:block;width:100%;text-align:left;background:#0b1e3a;color:#f5eeda;border:1px solid #3a5a8a;border-radius:12px;padding:15px 16px;margin:10px 0;font-size:17px;font-family:inherit;cursor:pointer;transition:.15s}
+.opt:hover,.opt:active{border-color:#d4af37;background:#17325e}
+.result{text-align:center;display:none}
+.result .you{letter-spacing:3px;color:#d4af37;text-transform:uppercase;font-size:14px}
+.decade{font-size:64px;color:#fff;margin:8px 0}
+.tagline{font-size:19px;color:#f5eeda;line-height:1.5;margin-bottom:14px}
+.facts{text-align:left;background:#0b1e3a;border-radius:12px;padding:16px 18px;margin:16px 0;line-height:1.7;font-size:16px}
+.share{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.btn{flex:1;min-width:140px;border:none;border-radius:12px;padding:14px;font-size:16px;font-family:inherit;cursor:pointer;font-weight:bold}
+.fb{background:#1877f2;color:#fff}.x{background:#000;color:#fff;border:1px solid #555}.copy{background:#d4af37;color:#0b1e3a}
+.again{background:transparent;color:#d4af37;border:1px solid #d4af37;margin-top:12px;width:100%}
+footer{text-align:center;color:#8fa3c4;font-size:13px;padding:10px 0 24px;line-height:1.6}
+footer a{color:#d4af37}
+@media(max-width:480px){h1{font-size:26px}.decade{font-size:52px}.qtext{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">American Past</div>
+<h1>Which American Decade Do You Belong In?</h1>
+<p class="sub">8 quick questions. No wrong answers. Find your true decade — then share it and challenge your friends.</p>
+</header>
+
+<div class="card" id="quizCard">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qnum" id="qnum"></div>
+<div class="qtext" id="qtext"></div>
+<div id="opts"></div>
+</div>
+
+<div class="card result" id="resultCard">
+<div class="you">You belong in the</div>
+<div class="decade" id="decade"></div>
+<p class="tagline" id="tagline"></p>
+<div class="facts" id="facts"></div>
+<div class="share">
+<button class="btn fb" onclick="shareFB()">Share on Facebook</button>
+<button class="btn x" onclick="shareX()">Share on X</button>
+<button class="btn copy" onclick="copyResult()" id="copyBtn">Copy Result</button>
+</div>
+<button class="btn again" onclick="restart()">Take the Quiz Again</button>
+</div>
+
+<footer>
+A fun quiz from <a href="https://history.techleadflow.net/">American Past</a> — daily American history.<br>
+Try also: <a href="https://history.techleadflow.net/p/what-happened-on-your-birthday-in.html">What Happened on Your Birthday in American History?</a>
+</footer>
+</div>
+
+<script>
+var QUESTIONS=[
+{q:"Pick a Saturday night plan:",o:[
+["A drive-in movie and a milkshake","50s"],
+["A concert, barefoot, under the stars","60s"],
+["A disco floor and platform shoes","70s"],
+["An arcade, pockets full of quarters","80s"],
+["Renting movies and ordering pizza with friends","90s"]]},
+{q:"Your dream car:",o:[
+["A cherry-red '57 Chevy with fins","50s"],
+["A VW bus painted with flowers","60s"],
+["A muscle car with a roaring V8","70s"],
+["A DeLorean with gull-wing doors","80s"],
+["A Jeep with the top down, mixtape playing","90s"]]},
+{q:"Pick a song for the road:",o:[
+["Elvis Presley — Jailhouse Rock","50s"],
+["The Beatles — Hey Jude","60s"],
+["ABBA — Dancing Queen","70s"],
+["Michael Jackson — Billie Jean","80s"],
+["Backstreet Boys — I Want It That Way","90s"]]},
+{q:"How do you talk to friends?",o:[
+["On the kitchen wall phone, cord stretched around the corner","50s"],
+["Letters, and long talks on the porch","60s"],
+["CB radio — 'Breaker, breaker, good buddy'","70s"],
+["Passing folded notes in class","80s"],
+["AOL Instant Messenger — away message and all","90s"]]},
+{q:"Pick a snack:",o:[
+["A soda-shop float for a nickel","50s"],
+["Homemade granola and fresh bread","60s"],
+["Fondue night with the neighbors","70s"],
+["Pop Rocks and a juice box","80s"],
+["Bagel Bites and Surge soda","90s"]]},
+{q:"Your style:",o:[
+["Poodle skirt or a leather jacket","50s"],
+["Tie-dye and bell-bottoms","60s"],
+["Polyester, wide collars, gold chain","70s"],
+["Neon, leg warmers, big hair","80s"],
+["Flannel shirt and baggy jeans","90s"]]},
+{q:"Pick a TV night:",o:[
+["I Love Lucy with the whole family","50s"],
+["The moon landing, live","60s"],
+["All in the Family and M*A*S*H","70s"],
+["Saturday morning cartoons, then Knight Rider","80s"],
+["Friends, Seinfeld, and TGIF Fridays","90s"]]},
+{q:"Your perfect America feels like:",o:[
+["Small towns, diners, and Sunday drives","50s"],
+["Peace, music, and changing the world","60s"],
+["Big hair, bigger cars, endless summer","70s"],
+["Malls, mixtapes, and movie magic","80s"],
+["Blockbuster Fridays and dial-up dreams","90s"]]}
+];
+
+var RESULTS={
+"50s":{title:"1950s",tag:"You are a classic — diners, drive-ins, and a simpler, sweeter America.",facts:["In 1955, a gallon of gas cost about 29 cents.","The first McDonald's opened in 1955 in Des Plaines, Illinois.","I Love Lucy was America's favorite show — and nearly every home gathered around one TV."]},
+"60s":{title:"1960s",tag:"You are a free spirit — music, moonshots, and a generation that changed everything.",facts:["On July 20, 1969, Apollo 11 landed on the moon — 600 million people watched.","Woodstock in 1969 drew about 400,000 people for three days of music.","The Beatles' first Ed Sullivan appearance in 1964 drew 73 million viewers."]},
+"70s":{title:"1970s",tag:"You are pure groove — disco lights, muscle cars, and America at full volume.",facts:["Saturday Night Fever (1977) made disco a national craze.","The first Star Wars film opened in 1977 and changed movies forever.","In 1976, America celebrated its 200th birthday with tall ships and fireworks coast to coast."]},
+"80s":{title:"1980s",tag:"You are totally 80s — arcades, mixtapes, and Saturday mornings that felt like magic.",facts:["Pac-Man arrived in American arcades in 1980 and never really left.","MTV launched on August 1, 1981 — music was never the same.","In 1989, the Berlin Wall fell and a decade of change ended with hope."]},
+"90s":{title:"1990s",tag:"You are a 90s kid at heart — Blockbuster Fridays, dial-up tones, and the last analog decade.",facts:["At its peak, Blockbuster had over 9,000 stores — Friday night meant be kind, rewind.","The World Wide Web opened to the public in 1991.","Friends premiered in 1994 and defined a generation's Thursday nights."]}
+};
+
+var idx=0,scores={"50s":0,"60s":0,"70s":0,"80s":0,"90s":0},winner="80s";
+var qnum=document.getElementById('qnum'),qtext=document.getElementById('qtext'),opts=document.getElementById('opts'),bar=document.getElementById('bar');
+
+function render(){
+  var item=QUESTIONS[idx];
+  bar.style.width=(idx/QUESTIONS.length*100)+"%";
+  qnum.textContent="Question "+(idx+1)+" of "+QUESTIONS.length;
+  qtext.textContent=item.q;
+  opts.innerHTML="";
+  item.o.forEach(function(pair){
+    var b=document.createElement('button');
+    b.className="opt";b.textContent=pair[0];
+    b.onclick=function(){scores[pair[1]]++;idx++;idx<QUESTIONS.length?render():showResult();};
+    opts.appendChild(b);
+  });
+}
+function showResult(){
+  bar.style.width="100%";
+  winner=Object.keys(scores).sort(function(a,b){return scores[b]-scores[a];})[0];
+  var r=RESULTS[winner];
+  document.getElementById('quizCard').style.display="none";
+  var card=document.getElementById('resultCard');card.style.display="block";
+  document.getElementById('decade').textContent=r.title;
+  document.getElementById('tagline').textContent=r.tag;
+  document.getElementById('facts').innerHTML="<b>Your decade, in facts:</b><br>• "+r.facts.join("<br>• ");
+  window.scrollTo(0,0);
+}
+function shareText(){return "I belong in the "+RESULTS[winner].title+"! Which American decade do YOU belong in? Take the 8-question quiz:";}
+function shareURL(){return window.location.href.split('#')[0];}
+function shareFB(){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareURL())+"&quote="+encodeURIComponent(shareText()),"_blank","width=600,height=540");}
+function shareX(){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText())+"&url="+encodeURIComponent(shareURL()),"_blank","width=600,height=540");}
+function copyResult(){
+  var t=shareText()+" "+shareURL();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){document.getElementById('copyBtn').textContent="Copied!";});
+  }else{
+    var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);
+    document.getElementById('copyBtn').textContent="Copied!";
+  }
+}
+function restart(){
+  idx=0;scores={"50s":0,"60s":0,"70s":0,"80s":0,"90s":0};
+  document.getElementById('resultCard').style.display="none";
+  document.getElementById('quizCard').style.display="block";
+  document.getElementById('copyBtn').textContent="Copy Result";
+  render();
+}
+render();
+</script>
+</body>
+</html>
