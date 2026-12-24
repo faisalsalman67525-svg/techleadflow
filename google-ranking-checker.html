@@ -138,7 +138,7 @@
         </div>
       </div>
       <div class="btns">
-        <button class="btn btn-gold" id="searchBtn" type="button">Search on Google</button>
+        <p id="toolMsg" style="color:#c0392b;font-weight:bold"></p><button class="btn btn-gold" id="searchBtn" type="button">Search on Google</button>
         <button class="btn btn-plain" id="siteSearchBtn" type="button">Check indexing (site: search)</button>
       </div>
       <div class="note"><strong>Honest note:</strong> this tool does <strong>not</strong> fetch live rankings by itself — no free tool can do that reliably, and scraping Google breaks its terms of service. It opens a real Google search for you, so you see the same results a visitor sees. Google results are personalised by location and device, so the position you see is an estimate, not an exact number.</div>
@@ -376,8 +376,8 @@
   function needInputs() {
     var kw = $("keyword").value.trim();
     var dom = cleanDomain($("domain").value);
-    if (!kw) { alert("Please enter a keyword first."); return null; }
-    if (!dom) { alert("Please enter your domain first (e.g. example.com)."); return null; }
+    if (!kw) { showMsg("Please enter a keyword first."); return null; }
+    if (!dom) { showMsg("Please enter your domain first (e.g. example.com)."); return null; }
     return { kw: kw, dom: dom };
   }
   $("searchBtn").addEventListener("click", function() {
@@ -465,9 +465,9 @@
     var dom = cleanDomain($("tDomain").value);
     var pos = parseInt($("tPosition").value, 10);
     var date = $("tDate").value || todayStr();
-    if (!kw) { alert("Please enter a keyword."); return; }
-    if (!dom) { alert("Please enter a domain (e.g. example.com)."); return; }
-    if (!pos || pos < 1 || pos > 100) { alert("Please enter a position between 1 and 100."); return; }
+    if (!kw) { showMsg("Please enter a keyword."); return; }
+    if (!dom) { showMsg("Please enter a domain (e.g. example.com)."); return; }
+    if (!pos || pos < 1 || pos > 100) { showMsg("Please enter a position between 1 and 100."); return; }
     var entries = loadEntries();
     entries.push({ id: newId(), keyword: kw, domain: dom, position: pos, date: date });
     saveEntries(entries);
@@ -573,5 +573,5 @@
   updatePreview();
 })();
 </script>
-</body>
+<script>function showMsg(m){var e=document.getElementById("toolMsg");if(e){e.textContent=m;e.scrollIntoView({behavior:"smooth",block:"center"});}else{alert(m);}}</script></body>
 </html>
