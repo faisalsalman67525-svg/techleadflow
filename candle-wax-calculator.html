@@ -29,55 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much wax do I need for a candle?","acceptedAnswer":{"@type":"Answer","text":"Weigh the water your empty jar holds, then multiply by 0.86 — wax is lighter than water. An 8 oz jar (by water weight) needs about 6.9 oz of wax, plus fragrance oil on top."}},{"@type":"Question","name":"How much fragrance oil should I add?","acceptedAnswer":{"@type":"Answer","text":"Most soy waxes take 6-10% fragrance by weight. At 8% load, a candle with 6.9 oz of wax needs about 0.6 oz of fragrance oil. Always check the maximum load for your wax and the IFRA limit for the oil."}},{"@type":"Question","name":"What is fragrance load?","acceptedAnswer":{"@type":"Answer","text":"Fragrance load is the percentage of fragrance oil relative to the wax weight. 8% load means 8 g of fragrance oil for every 100 g of wax."}},{"@type":"Question","name":"Why is my candle sweating or not throwing scent?","acceptedAnswer":{"@type":"Answer","text":"Too much fragrance oil (over the wax's max load) causes sweating and poor burn. Too little, the wrong wick size, or burning before the cure time (about 2 weeks for soy) weakens scent throw."}}]}
 </script>
-<style>
-  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
-  a { color:var(--burgundy); }
-  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-  header { background:var(--burgundy); color:#fff; padding:14px 0; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
-  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-  header nav .sep { color:#c9a86a; }
-  header nav a:hover { color:#fff; }
-  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
-  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
-  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
-  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
-  section { padding:36px 0; }
-  section.alt { background:var(--cream); }
-  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
-  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
-  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
-  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
-  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
-  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
-  .btns { margin-top:16px; }
-  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
-  .btn-gold { background:var(--gold); color:#fff; }
-  .btn-gold:hover { background:#8a6800; }
-  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
-  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
-  .result table { margin-top:12px; }
-  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
-  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
-  th { background:var(--burgundy); color:#fff; }
-  tr:nth-child(even) td { background:var(--cream); }
-  .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
-  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
-  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
-  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
-  ol.steps li { margin-bottom:6px; }
-  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
-  .guides li { margin-bottom:8px; }
-  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
-  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
-  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
-</style>
+<link rel="stylesheet" href="style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -97,7 +49,7 @@
 
 <div class="hero">
   <div class="eyebrow">Free Tool</div>
-  <h1>Candle Wax Calculator</h1><p class="byline" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a5550;margin:10px 0 18px;">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
+  <h1>Candle Wax Calculator</h1><p class="byline">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
   <p class="lead">How much wax and fragrance oil do you need? Enter your jar size and fragrance load — get exact amounts per candle and per batch, in ounces, pounds and grams.</p>
 </div>
 
@@ -142,7 +94,7 @@
       </div>
       <div class="result" id="result">
         <div class="big" id="resultBig"></div>
-        <table id="resultTable"></table>
+        <div class="table-scroll"><table id="resultTable"></table></div>
       </div>
     </div>
   </div>
@@ -170,21 +122,21 @@ Batch amounts    = per-candle amounts × number of candles</span>
     <p>Fragrance load is a percentage of the wax weight, not of the finished candle. Take the 8 oz jar from the example above: 6.88 oz of wax at 8% load needs 6.88 × 0.08 = 0.55 oz of fragrance oil, and the finished fill weighs 6.88 + 0.55 = 7.43 oz. If you raise the load to 10% for a stronger scent, the oil becomes 0.69 oz per candle — and for the batch of twelve, 8.3 oz instead of 6.6 oz. At 8%, a 16 oz bottle of oil scents about 29 of these candles; at 10%, about 23. Always weigh fragrance oil — load percentages are by weight, and oils vary in density.</p>
     <h2 style="margin-top:28px;">Wax types and the right factor</h2>
     <p>The 0.86 factor is really a density comparison: melted candle wax weighs about 86% as much as the same volume of water. That holds well for soy and paraffin, but beeswax is noticeably denser, so a jar filled with beeswax needs more wax by weight than the default factor predicts. Enter the factor for your wax:</p>
-    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px">
-    <tr><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Wax</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Suggested factor</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Typical fragrance load</th></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Soy (container)</td><td style="border:1px solid var(--line);padding:8px 10px">0.86</td><td style="border:1px solid var(--line);padding:8px 10px">6–10%</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Paraffin (container)</td><td style="border:1px solid var(--line);padding:8px 10px">0.86</td><td style="border:1px solid var(--line);padding:8px 10px">6–10%</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Soy–paraffin / coconut blends</td><td style="border:1px solid var(--line);padding:8px 10px">0.86–0.88</td><td style="border:1px solid var(--line);padding:8px 10px">8–12% (check label)</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Beeswax</td><td style="border:1px solid var(--line);padding:8px 10px">About 0.95</td><td style="border:1px solid var(--line);padding:8px 10px">Often unscented; up to about 6%</td></tr></table>
+    <div class="table-scroll"><table>
+    <tr><th>Wax</th><th>Suggested factor</th><th>Typical fragrance load</th></tr>
+    <tr><td>Soy (container)</td><td>0.86</td><td>6–10%</td></tr>
+    <tr><td>Paraffin (container)</td><td>0.86</td><td>6–10%</td></tr>
+    <tr><td>Soy–paraffin / coconut blends</td><td>0.86–0.88</td><td>8–12% (check label)</td></tr>
+    <tr><td>Beeswax</td><td>About 0.95</td><td>Often unscented; up to about 6%</td></tr></table></div>
     <h2 style="margin-top:28px;">How many candles per pound of wax?</h2>
     <p>One pound is 16 oz of wax. Dividing by the wax per candle (at the 0.86 factor) gives a quick shopping guide — before fragrance, which is added on top:</p>
-    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px">
-    <tr><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Jar (water weight)</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Wax per candle</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Candles per 1 lb wax</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Fragrance at 8% each</th></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">4 oz tin</td><td style="border:1px solid var(--line);padding:8px 10px">3.44 oz</td><td style="border:1px solid var(--line);padding:8px 10px">About 4</td><td style="border:1px solid var(--line);padding:8px 10px">0.28 oz</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">6 oz jar</td><td style="border:1px solid var(--line);padding:8px 10px">5.16 oz</td><td style="border:1px solid var(--line);padding:8px 10px">About 3</td><td style="border:1px solid var(--line);padding:8px 10px">0.41 oz</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">8 oz jar</td><td style="border:1px solid var(--line);padding:8px 10px">6.88 oz</td><td style="border:1px solid var(--line);padding:8px 10px">About 2</td><td style="border:1px solid var(--line);padding:8px 10px">0.55 oz</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">12 oz jar</td><td style="border:1px solid var(--line);padding:8px 10px">10.32 oz</td><td style="border:1px solid var(--line);padding:8px 10px">About 1.5</td><td style="border:1px solid var(--line);padding:8px 10px">0.83 oz</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">16 oz jar</td><td style="border:1px solid var(--line);padding:8px 10px">13.76 oz</td><td style="border:1px solid var(--line);padding:8px 10px">About 1</td><td style="border:1px solid var(--line);padding:8px 10px">1.10 oz</td></tr></table>
+    <div class="table-scroll"><table>
+    <tr><th>Jar (water weight)</th><th>Wax per candle</th><th>Candles per 1 lb wax</th><th>Fragrance at 8% each</th></tr>
+    <tr><td>4 oz tin</td><td>3.44 oz</td><td>About 4</td><td>0.28 oz</td></tr>
+    <tr><td>6 oz jar</td><td>5.16 oz</td><td>About 3</td><td>0.41 oz</td></tr>
+    <tr><td>8 oz jar</td><td>6.88 oz</td><td>About 2</td><td>0.55 oz</td></tr>
+    <tr><td>12 oz jar</td><td>10.32 oz</td><td>About 1.5</td><td>0.83 oz</td></tr>
+    <tr><td>16 oz jar</td><td>13.76 oz</td><td>About 1</td><td>1.10 oz</td></tr></table></div>
     <h2 style="margin-top:28px;">Tips and common mistakes</h2>
     <p>The biggest beginner error is treating the jar's advertised size as the wax weight: an "8 oz candle" almost never contains 8 oz of wax, because the 8 oz describes the jar's volume and wax is lighter than water. The second is melting exactly the calculated amount with nothing spare — a little wax always stays in the pouring pitcher, so melt a few percent extra for a batch. Follow your wax supplier's temperatures for adding oil (commonly around 180–185 °F for soy), and let soy candles cure about two weeks before judging scent throw.</p>
     <h2 style="margin-top:28px;">Guides for this tool</h2>

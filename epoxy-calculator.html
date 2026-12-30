@@ -23,56 +23,7 @@
 <meta name="theme-color" content="#7a1f2b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="description" content="Free epoxy calculator: enter your pour size and depth to get exactly how much epoxy resin to mix — gallons, ounces, liters, resin/hardener split and layers. For river tables, tabletops and molds.">
-<style>
-  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
-  a { color:var(--burgundy); }
-  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-  header { background:var(--burgundy); color:#fff; padding:14px 0; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
-  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-  header nav .sep { color:#c9a86a; }
-  header nav a:hover { color:#fff; }
-  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
-  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
-  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
-  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
-  section { padding:36px 0; }
-  section.alt { background:var(--cream); }
-  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
-  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
-  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
-  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
-  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
-  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .grid2{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
-  .btns { margin-top:16px; }
-  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
-  .btn-gold { background:var(--gold); color:#fff; }
-  .btn-gold:hover { background:#8a6800; }
-  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
-  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
-  .result table { margin-top:12px; }
-  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
-  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
-  th { background:var(--burgundy); color:#fff; }
-  tr:nth-child(even) td { background:var(--cream); }
-  code, .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
-  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
-  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
-  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
-  ol.steps li { margin-bottom:6px; }
-  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
-  .guides li { margin-bottom:8px; }
-  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
-  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
-  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
-</style>
+<link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Epoxy Calculator","url":"https://techleadflow.net/epoxy-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
@@ -98,7 +49,7 @@
 
 <div class="hero">
   <div class="eyebrow">Free Tool</div>
-  <h1>Epoxy Calculator</h1><p class="byline" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a5550;margin:10px 0 18px;">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
+  <h1>Epoxy Calculator</h1><p class="byline">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
   <p class="lead">How much epoxy resin do you need? Enter your pour size and depth — get the exact amount to mix, split into resin and hardener, with layers and cost.</p>
 </div>
 
@@ -166,7 +117,7 @@
       </div>
       <div class="result" id="result">
         <div class="big" id="resultBig"></div>
-        <table id="resultTable"></table>
+        <div class="table-scroll"><table id="resultTable"></table></div>
       </div>
     </div>
   </div>
@@ -197,13 +148,13 @@ Resin    = Total × A ÷ (A + B)     Hardener = Total × B ÷ (A + B)</span>
     <p>A flood coat is a thin, self-leveling skin (about 1/8 inch) over a solid surface, so even a large top needs little epoxy. A river pour fills a deep void instead, and depth multiplies volume fast — doubling the depth doubles the epoxy.</p>
     <h3>Worked example: a 48 × 24 inch tabletop</h3>
     <p>Take a coffee-table top 48 inches long and 24 inches wide, and pour a generous 1/4-inch flood coat (0.25 in the depth field). Volume = 48 × 24 × 0.25 = 288 cubic inches. Add the default 10% waste allowance and you get 316.8 cubic inches, which the calculator reports as <strong>1.37 gallons</strong> (about 176 fl oz, or 5.19 liters). At $90 per gallon that is roughly $123 of epoxy. At the more typical 1/8 inch, the same top needs only about 0.69 gallon.</p>
-    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px">
-    <tr><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Pour depth</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Typical use</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Coverage per gallon</th></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">1/16 in (0.0625)</td><td style="border:1px solid var(--line);padding:8px 10px">Seal coat on bare wood</td><td style="border:1px solid var(--line);padding:8px 10px">About 25.7 sq ft</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">1/8 in (0.125)</td><td style="border:1px solid var(--line);padding:8px 10px">Standard flood coat</td><td style="border:1px solid var(--line);padding:8px 10px">About 12.8 sq ft</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">1/4 in (0.25)</td><td style="border:1px solid var(--line);padding:8px 10px">Thick flood coat, shallow tray</td><td style="border:1px solid var(--line);padding:8px 10px">About 6.4 sq ft</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">1 in</td><td style="border:1px solid var(--line);padding:8px 10px">Deep-pour layer, small casting</td><td style="border:1px solid var(--line);padding:8px 10px">About 1.6 sq ft</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">2 in</td><td style="border:1px solid var(--line);padding:8px 10px">River table (deep-pour resin)</td><td style="border:1px solid var(--line);padding:8px 10px">About 0.8 sq ft</td></tr></table>
+    <div class="table-scroll"><table>
+    <tr><th>Pour depth</th><th>Typical use</th><th>Coverage per gallon</th></tr>
+    <tr><td>1/16 in (0.0625)</td><td>Seal coat on bare wood</td><td>About 25.7 sq ft</td></tr>
+    <tr><td>1/8 in (0.125)</td><td>Standard flood coat</td><td>About 12.8 sq ft</td></tr>
+    <tr><td>1/4 in (0.25)</td><td>Thick flood coat, shallow tray</td><td>About 6.4 sq ft</td></tr>
+    <tr><td>1 in</td><td>Deep-pour layer, small casting</td><td>About 1.6 sq ft</td></tr>
+    <tr><td>2 in</td><td>River table (deep-pour resin)</td><td>About 0.8 sq ft</td></tr></table></div>
     <h3>Common mistakes that waste epoxy</h3>
     <p>Entering the slab thickness instead of the coat thickness is the classic error: a 1.5-inch-thick tabletop does not need a 1.5-inch flood coat. Measuring a river at its widest point instead of its average width also overbuys badly on a long table.</p>
     <h2 style="margin-top:28px;">Guides for this tool</h2>

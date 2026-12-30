@@ -29,55 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate how much resin I need for a mold?","acceptedAnswer":{"@type":"Answer","text":"Find the mold volume: length x width x depth for a rectangle, pi x radius squared x height for a cylinder. Convert to milliliters (1 cubic inch = 16.387 ml), add about 5-10% for waste, then split by your mix ratio."}},{"@type":"Question","name":"How much resin does a coaster mold take?","acceptedAnswer":{"@type":"Answer","text":"A typical 4-inch round coaster mold poured 3/8 inch deep holds about 4.7 cubic inches, roughly 77 ml (2.6 fl oz) of mixed resin."}},{"@type":"Question","name":"Should I measure resin by weight or volume?","acceptedAnswer":{"@type":"Answer","text":"Use whatever your product label says. Many craft resins are 1:1 by volume; some are 100:45 or similar by weight. Mixing by the wrong method is the top cause of soft, sticky cures."}},{"@type":"Question","name":"What is the water method for measuring a mold?","acceptedAnswer":{"@type":"Answer","text":"Fill the mold with water, pour it into a measuring cup, and read the volume. Water and resin take the same space, so that reading is exactly how much mixed resin the mold holds."}}]}
 </script>
-<style>
-  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
-  a { color:var(--burgundy); }
-  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-  header { background:var(--burgundy); color:#fff; padding:14px 0; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
-  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-  header nav .sep { color:#c9a86a; }
-  header nav a:hover { color:#fff; }
-  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
-  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
-  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
-  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
-  section { padding:36px 0; }
-  section.alt { background:var(--cream); }
-  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
-  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
-  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
-  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
-  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
-  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
-  .btns { margin-top:16px; }
-  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
-  .btn-gold { background:var(--gold); color:#fff; }
-  .btn-gold:hover { background:#8a6800; }
-  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
-  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
-  .result table { margin-top:12px; }
-  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
-  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
-  th { background:var(--burgundy); color:#fff; }
-  tr:nth-child(even) td { background:var(--cream); }
-  .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
-  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
-  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
-  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
-  ol.steps li { margin-bottom:6px; }
-  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
-  .guides li { margin-bottom:8px; }
-  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
-  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
-  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
-</style>
+<link rel="stylesheet" href="style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -97,7 +49,7 @@
 
 <div class="hero">
   <div class="eyebrow">Free Tool</div>
-  <h1>Resin Calculator</h1><p class="byline" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a5550;margin:10px 0 18px;">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
+  <h1>Resin Calculator</h1><p class="byline">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
   <p class="lead">How much resin does your mold need? Enter the mold size and get the exact amount to mix — in milliliters, ounces and grams, split into resin and hardener.</p>
 </div>
 
@@ -165,7 +117,7 @@
       </div>
       <div class="result" id="result">
         <div class="big" id="resultBig"></div>
-        <table id="resultTable"></table>
+        <div class="table-scroll"><table id="resultTable"></table></div>
       </div>
     </div>
   </div>
@@ -195,13 +147,13 @@ Resin = Total × A ÷ (A + B)     Hardener = Total × B ÷ (A + B)</span>
     <p>A rectangular tray mold 10 × 7 inches, poured 1/2 inch deep, holds 10 × 7 × 0.5 = 35 cubic inches. Multiply by 16.387 and that is about 574 ml of mixed resin; with 10% waste the calculator tells you to mix <strong>631 ml</strong> (about 21 fl oz, roughly 694 g at the default density of 1.1 g/ml). At a 1:1 ratio that is about 315 ml of resin and 315 ml of hardener.</p>
     <p>Batch planning works the same way: six of those 4-inch coasters need 6 × 77 ml = 462 ml before waste, about 510 ml with 10% extra. A 32 fl oz kit (about 946 ml) covers one set of six with room for a spare — but not two sets.</p>
     <h2 style="margin-top:28px;">Common mold sizes at a glance</h2>
-    <table style="border-collapse:collapse;width:100%;margin:14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px">
-    <tr><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Mold</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Size poured</th><th style="border:1px solid var(--line);padding:8px 10px;background:var(--cream);text-align:left">Mixed resin needed</th></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Round coaster</td><td style="border:1px solid var(--line);padding:8px 10px">4 in diameter × 3/8 in deep</td><td style="border:1px solid var(--line);padding:8px 10px">About 77 ml (2.6 fl oz)</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Square coaster / tile</td><td style="border:1px solid var(--line);padding:8px 10px">4 × 4 in × 3/8 in deep</td><td style="border:1px solid var(--line);padding:8px 10px">About 98 ml (3.3 fl oz)</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Small cylinder / votive</td><td style="border:1px solid var(--line);padding:8px 10px">3 in diameter × 1 in deep</td><td style="border:1px solid var(--line);padding:8px 10px">About 116 ml (3.9 fl oz)</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Sphere paperweight</td><td style="border:1px solid var(--line);padding:8px 10px">3 in diameter</td><td style="border:1px solid var(--line);padding:8px 10px">About 232 ml (7.8 fl oz)</td></tr>
-    <tr><td style="border:1px solid var(--line);padding:8px 10px">Serving tray</td><td style="border:1px solid var(--line);padding:8px 10px">10 × 7 in × 1/2 in deep</td><td style="border:1px solid var(--line);padding:8px 10px">About 574 ml (19.4 fl oz)</td></tr></table>
+    <div class="table-scroll"><table>
+    <tr><th>Mold</th><th>Size poured</th><th>Mixed resin needed</th></tr>
+    <tr><td>Round coaster</td><td>4 in diameter × 3/8 in deep</td><td>About 77 ml (2.6 fl oz)</td></tr>
+    <tr><td>Square coaster / tile</td><td>4 × 4 in × 3/8 in deep</td><td>About 98 ml (3.3 fl oz)</td></tr>
+    <tr><td>Small cylinder / votive</td><td>3 in diameter × 1 in deep</td><td>About 116 ml (3.9 fl oz)</td></tr>
+    <tr><td>Sphere paperweight</td><td>3 in diameter</td><td>About 232 ml (7.8 fl oz)</td></tr>
+    <tr><td>Serving tray</td><td>10 × 7 in × 1/2 in deep</td><td>About 574 ml (19.4 fl oz)</td></tr></table></div>
     <h2 style="margin-top:28px;">Odd-shaped molds: the water trick</h2>
     <p>Skulls, geode trays and other sculpted molds have no honest length × width × depth. Fill the mold with water to your pour line, tip it into a measuring cup or onto a kitchen scale (1 g of water = 1 ml), and read the volume directly. Add 5–10% for waste and split by your ratio. Dry the mold completely first — leftover drops can cloud resin. Embedding flowers or stones? Measure with them already in the mold, since they displace resin.</p>
     <h2 style="margin-top:28px;">Volume vs weight: the ratio trap</h2>

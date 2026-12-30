@@ -23,52 +23,7 @@
 <meta name="theme-color" content="#7a1f2b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="description" content="Free DIY and craft calculators that run in your browser: epoxy calculator, resin calculator, candle wax calculator, board foot calculator — with step-by-step guides for river tables, resin casting, candle making and lumber.">
-<style>
-  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
-  a { color:var(--burgundy); }
-  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-  header { background:var(--burgundy); color:#fff; padding:14px 0; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
-  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-  header nav .sep { color:#c9a86a; }
-  header nav a:hover { color:#fff; }
-  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:56px 20px 60px; }
-  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
-  .hero h1 { font-size:44px; line-height:1.15; margin:14px 0 10px; }
-  .hero .tagline { font-style:italic; font-size:20px; color:#ecdfC0; }
-  .hero p.lead { max-width:620px; margin:18px auto 0; color:#e6dcc8; font-size:17px; }
-  .buttons { margin-top:26px; }
-  .btn { display:inline-block; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:bold; text-decoration:none; padding:13px 28px; border-radius:6px; margin:6px; }
-  .btn-gold { background:var(--gold); color:#fff; }
-  .btn-gold:hover { background:#8a6800; }
-  .btn-outline { border:2px solid #fff; color:#fff; }
-  .btn-outline:hover { background:rgba(255,255,255,.12); }
-  section { padding:48px 0; }
-  section.alt { background:var(--cream); }
-  h2 { font-size:30px; color:var(--burgundy); margin-bottom:6px; }
-  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
-  .sub { color:var(--grey); margin-bottom:20px; font-size:17px; }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px 28px; }
-  @media (max-width:640px){ .cols{grid-template-columns:1fr;} .hero h1{font-size:32px;} }
-  .item h3 { font-size:18px; margin-bottom:2px; }
-  .item p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); }
-  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; margin-top:8px; }
-  th { background:var(--burgundy); color:#fff; text-align:left; padding:9px 10px; }
-  td { padding:8px 10px; border-bottom:1px solid var(--line); }
-  tr:nth-child(even) td { background:var(--cream); }
-  .callout { background:var(--cream); border-left:4px solid var(--gold); padding:16px 20px; font-size:17px; margin-top:20px; }
-  .book { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
-  .book .cover { flex:0 0 170px; background:var(--burgundy); color:#fff; text-align:center; padding:34px 14px; border-radius:4px; }
-  .book .cover .t { font-size:20px; font-weight:bold; line-height:1.3; }
-  .book .cover .p { color:#d9c48f; margin-top:10px; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-  footer { background:#221f1f; color:#b7aea4; padding:28px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-  footer a { color:#e8d9b0; }
-  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
-</style>
+<link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"TechLeadFlow — DIY & Craft Calculators","url":"https://techleadflow.net/","description":"Free DIY and craft calculators: epoxy, resin, candle wax and board foot calculators plus step-by-step guides for river tables, resin casting, candle making and lumber.","publisher":{"@type":"Person","name":"Muhammad Faisal Salman"}}
 </script>
@@ -108,31 +63,31 @@
     <h2>Free calculators</h2>
     <p class="sub">Pick your project — each calculator shows the formula, a worked example and answers to the common questions.</p>
     <div class="cols">
-      <div class="item">
+      <div class="item"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg>
         <h3><a href="/epoxy-calculator.html">Epoxy Calculator</a></h3>
         <p>How much epoxy resin do you need? Enter your pour size and depth for gallons, ounces, resin/hardener split, layers and cost — for river tables, tabletops and molds.</p>
       </div>
-      <div class="item">
+      <div class="item"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>
         <h3><a href="/resin-calculator.html">Resin Calculator</a></h3>
         <p>How much resin does your mold need? Exact amounts in ml, ounces and grams — with the resin/hardener split for coasters, jewelry and small castings.</p>
       </div>
-      <div class="item">
+      <div class="item"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3-2 4 0 7 2-3 4-1 3 2a3 3 0 1 1-6 0c-1-3 1-6 3-9zM6 21h12v-6H6z"/></svg>
         <h3><a href="/candle-wax-calculator.html">Candle Wax Calculator</a></h3>
         <p>How much wax and fragrance oil for your candles? Enter your jar size and fragrance load for exact per-candle and per-batch amounts.</p>
       </div>
-      <div class="item">
+      <div class="item"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M4 17V7h16v10M8 7v10M16 7v10"/></svg>
         <h3><a href="/board-foot-calculator.html">Board Foot Calculator</a></h3>
         <p>Board feet and lumber cost for any board size — with nominal vs actual sizes, waste allowance, and price per board foot.</p>
       </div>
-      <div class="item">
+      <div class="item"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v6H5zM12 10v4M9 21h6v-7H9z"/></svg>
         <h3><a href="/paint-calculator.html">Paint Calculator</a></h3>
         <p>How much paint for your room? Enter size, doors, windows and coats for exact gallons and quarts — primer and ceiling included.</p>
       </div>
-      <div class="item">
+      <div class="item"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6h12v6M6 14l6-8 6 8"/></svg>
         <h3><a href="/concrete-calculator.html">Concrete Calculator</a></h3>
         <p>How much concrete for a slab, footing or post holes? Cubic yards for the truck and 40/60/80 lb bag counts, with waste and cost.</p>
       </div>
-      <div class="item">
+      <div class="item"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-5-3-7-7-7-12 5 0 9 2 12 7-1 3-3 5-5 5z"/></svg>
         <h3><a href="/mulch-calculator.html">Mulch &amp; Gravel Calculator</a></h3>
         <p>How much mulch, gravel, soil or sand for your beds and paths? Cubic yards, bag counts, weight in tons and cost.</p>
       </div>
@@ -169,6 +124,7 @@
     <h2>Guides</h2>
     <p class="sub">Step-by-step how-tos that pair with the calculators — pour depths, fragrance loads, first batches and lumber pricing explained in plain language.</p>
     <div class="cols">
+      <h3 class="group-label">Epoxy / Resin</h3>
       <div class="item">
         <h3><a href="/guides/how-much-epoxy-for-river-table.html">How Much Epoxy Do You Need for a River Table?</a></h3>
         <p>Measure the river, allow for waste and soak-in, and buy the right amount the first time.</p>
@@ -189,6 +145,12 @@
         <h3><a href="/guides/resin-vs-epoxy.html">Resin vs Epoxy: What Is the Difference?</a></h3>
         <p>Which one for coasters, jewelry, tabletops and deep casts — and when to use each.</p>
       </div>
+      
+      <div class="item">
+        <h3><a href="/guides/epoxy-cost-per-square-foot.html">Epoxy Cost Per Square Foot: Planning Prices by Thickness</a></h3>
+        <p>Planning estimates for what a pour costs at 1/8 inch to 2 inches deep, with worked examples.</p>
+      </div>
+      <h3 class="group-label">Candles</h3>
       <div class="item">
         <h3><a href="/guides/candle-making-for-beginners.html">Candle Making for Beginners: Your First Batch, Step by Step</a></h3>
         <p>Wax, wicks and fragrance for a first batch that actually smells and burns well.</p>
@@ -197,13 +159,10 @@
         <h3><a href="/guides/candle-fragrance-load-guide.html">Candle Fragrance Load: How Much Fragrance Oil Is Too Much?</a></h3>
         <p>Safe fragrance percentages by wax type, and what happens when you overdo it.</p>
       </div>
+      <h3 class="group-label">Lumber</h3>
       <div class="item">
         <h3><a href="/guides/what-is-a-board-foot.html">What Is a Board Foot? The Woodworker&rsquo;s Guide to Lumber Pricing</a></h3>
         <p>The formula, nominal vs actual sizes, 4/4 and 8/4 quarters, and how yards price lumber.</p>
-      </div>
-      <div class="item">
-        <h3><a href="/guides/epoxy-cost-per-square-foot.html">Epoxy Cost Per Square Foot: Planning Prices by Thickness</a></h3>
-        <p>Planning estimates for what a pour costs at 1/8 inch to 2 inches deep, with worked examples.</p>
       </div>
       <div class="item">
         <h3></h3>

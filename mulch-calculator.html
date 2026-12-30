@@ -22,56 +22,7 @@
 <meta name="theme-color" content="#7a1f2b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="description" content="Free mulch and gravel calculator: enter bed size and depth to get cubic yards, 2/3 cu ft bag counts, weight in tons and cost for mulch, gravel, soil or sand.">
-<style>
-  :root { --burgundy:#7a1f2b; --gold:#a67c00; --dark:#232020; --grey:#5a5550; --cream:#f7f3ec; --line:#d8cdb8; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Georgia,'Times New Roman',serif; color:var(--dark); line-height:1.6; background:#fff; }
-  a { color:var(--burgundy); }
-  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
-  header { background:var(--burgundy); color:#fff; padding:14px 0; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-  header .brand { font-size:22px; font-weight:bold; letter-spacing:1px; color:#fff; text-decoration:none; }
-  header nav { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 18px; }
-  header nav a { color:#e8d9b0; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-  header nav .sep { color:#c9a86a; }
-  header nav a:hover { color:#fff; }
-  .hero { background:var(--burgundy); color:#fff; text-align:center; padding:40px 20px 44px; }
-  .hero .eyebrow { color:#d9c48f; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; }
-  .hero h1 { font-size:36px; line-height:1.15; margin:12px 0 8px; }
-  .hero p.lead { max-width:620px; margin:10px auto 0; color:#e6dcc8; font-size:17px; }
-  section { padding:36px 0; }
-  section.alt { background:var(--cream); }
-  h2 { font-size:26px; color:var(--burgundy); margin-bottom:6px; }
-  h2:after { content:""; display:block; width:56px; height:3px; background:var(--gold); margin-top:10px; }
-  .sub { color:var(--grey); margin-bottom:20px; font-size:16px; }
-  .tool { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-  .tool label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:var(--grey); margin:0 0 5px; text-transform:uppercase; letter-spacing:1px; }
-  .tool select, .tool input { width:100%; padding:11px; font-size:16px; font-family:Arial,Helvetica,sans-serif; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--dark); }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
-  @media (max-width:640px){ .grid3{grid-template-columns:1fr;} .grid2{grid-template-columns:1fr;} .hero h1{font-size:28px;} }
-  .btns { margin-top:16px; }
-  .btn { font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:bold; border:none; border-radius:6px; padding:12px 22px; cursor:pointer; }
-  .btn-gold { background:var(--gold); color:#fff; }
-  .btn-gold:hover { background:#8a6800; }
-  .result { margin-top:18px; background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:16px; display:none; }
-  .result .big { font-size:26px; color:var(--burgundy); font-weight:bold; text-align:center; }
-  .result table { margin-top:12px; }
-  table { width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
-  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
-  th { background:var(--burgundy); color:#fff; }
-  tr:nth-child(even) td { background:var(--cream); }
-  code, .formula { font-family:Consolas,Menlo,monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; display:block; font-size:14px; margin:12px 0; white-space:pre-wrap; }
-  .faq h3 { font-size:18px; margin:18px 0 4px; color:var(--dark); }
-  .faq p, .body p { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin-bottom:10px; }
-  ol.steps { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
-  ol.steps li { margin-bottom:6px; }
-  .guides { font-family:Arial,Helvetica,sans-serif; font-size:15px; color:var(--grey); margin:0 0 10px 22px; }
-  .guides li { margin-bottom:8px; }
-  footer { background:var(--dark); color:#cfc8bd; padding:26px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-align:center; }
-  footer a { color:#e8d9b0; text-decoration:none; margin:0 10px; }
-  @media (max-width:640px){ header .wrap{justify-content:center;} header nav{justify-content:center;} }
-</style>
+<link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mulch & Gravel Calculator", "url": "https://techleadflow.net/mulch-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much mulch for a 20x5 ft bed?", "acceptedAnswer": {"@type": "Answer", "text": "At 3 inches deep: 20 x 5 x 0.25 = 25 cubic feet, about 0.93 cubic yards. With 10% extra, order 1 cubic yard bulk or about 14 bags of 2 cubic feet."}}, {"@type": "Question", "name": "How many bags of mulch in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "A cubic yard is 27 cubic feet, so about 13.5 bags of 2 cu ft, or 9 bags of 3 cu ft."}}, {"@type": "Question", "name": "How deep should mulch be?", "acceptedAnswer": {"@type": "Answer", "text": "2-3 inches for landscape beds. Keep it a few inches away from trunks and stems, and top up about 1 inch per year as it decomposes."}}, {"@type": "Question", "name": "How much does a cubic yard of gravel weigh?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 2,700-3,000 lb (about 1.4 tons) depending on stone type and moisture. Sand is similar. Check your vehicle payload before hauling it yourself."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332807560538923" crossorigin="anonymous"></script>
@@ -92,7 +43,7 @@
 </header>
 <div class="hero">
   <div class="eyebrow">Free Tool</div>
-  <h1>Mulch & Gravel Calculator</h1><p class="byline" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a5550;margin:10px 0 18px;">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
+  <h1>Mulch & Gravel Calculator</h1><p class="byline">By <a href="/about.html">Muhammad Faisal Salman</a> · Last updated: 30 December 2026</p>
   <p class="lead">How much mulch, gravel, soil or sand do you need? Get cubic yards, bag counts and weight from your bed or path size.</p>
 </div>
 <section>
@@ -116,7 +67,7 @@
     <div><label for="priceBag">Price per 2 cu ft bag ($) — optional</label><input type="number" id="priceBag" value="" min="0" step="any" placeholder="e.g. 4"></div>
   </div>
   <div class="btns"><button class="btn btn-gold" id="calcBtn">Calculate mulch</button></div>
-  <div class="result" id="result"><div class="big" id="resultBig"></div><table id="resultTable"></table></div>
+  <div class="result" id="result"><div class="big" id="resultBig"></div><div class="table-scroll"><table id="resultTable"></table></div></div>
 </div>
 
   </div>
